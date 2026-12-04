@@ -42,7 +42,7 @@ sites/<name>/spec.md          reference spec from Gemini (<name> = short slug, e
 sites/<name>/assets/          images from Codex (exact filenames from the spec)
 themes/<theme>/               base theme built by Opus (<theme> = name slug)
 demos/<vertical>-<tone>/      theme re-skinned for one vertical (e.g. dental-clinic-premium)
-system/gem.md                 Gemini Gem instructions (copy into the Gem)
+system/gem.md                 Gemini skill instructions (copy into Gemini skill "visual-director")
 system/spec-template.md       spec format
 system/lessons.md             what worked / what to avoid (all agents read; Opus writes)
 queue.md                      work queue
@@ -53,7 +53,11 @@ Slugs: lowercase, digits, hyphens only.
 ## 6. Output contracts
 - Spec: must follow `system/spec-template.md` exactly.
 - Codex: images only, exact filenames and sizes from the spec's assets list. No text, logos, or watermarks inside images. Final message: list of files written.
-- Opus build: one self-contained `index.html` per theme and per demo (inline CSS/JS, Google Fonts allowed), mobile responsive, respects `prefers-reduced-motion`. Every motion `M#` and interaction `I#` in the spec must be implemented or listed in lessons as skipped with a reason.
+- Opus build: one self-contained `index.html` per theme and per demo (inline CSS/JS, Google Fonts allowed), mobile responsive, respects `prefers-reduced-motion`.
+  - Rebuild EVERY section `S#` in order, with the same type, composition, component anatomy, states, navigation and motion. Every `must preserve` item is mandatory.
+  - Only content changes: copy, images, names and brand are original. Structure and behavior are preserved.
+  - Every global interaction `G#` and component state must be implemented, or listed in `system/lessons.md` as skipped with a reason.
+  - Demos keep the theme's sections and behaviors; only content, imagery and (if needed) colors change per vertical.
 
 ## 7. Rules for every agent
 - Read `system/lessons.md` before working.
