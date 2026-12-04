@@ -6,13 +6,20 @@ This file is the single source of truth. Read it fully before any task. Never as
 Build a library of ORIGINAL website themes, re-skinned into demos for 20 business verticals x 3 tones, to sell to small business owners.
 Reference sites are inspiration for style, motion and feeling only. Never copy their logos, brand names, copy text, or images.
 
+## 1b. Architecture: three layers (never mix them)
+1. **Primitives** (`sections/`): one reusable section each (FAQ, hero, card carousel…). They preserve structure, component anatomy, states, navigation and motion from the spec. They are styled ONLY through CSS variables (tokens) and hold no hard-coded colors, fonts or copy.
+2. **Tokens** (`tokens/`): swappable skins (palette, fonts, radius, spacing, shadow, motion speed). They are ORIGINAL: never reuse a reference site's exact palette or font pairing.
+3. **Compositions** (`themes/`, `demos/`): a theme = one token set + an ordered list of primitives (they may come from different references). A demo = a theme + vertical content and images.
+
+What must survive from a reference: the primitives. What must change: colors, fonts and content.
+
 ## 2. Roles
 | Agent | Role | Writes to |
 |---|---|---|
 | Human | Records reference sites, approves demos, does outreach, pastes Gemini output into the repo | `sites/<name>/spec.md`, `queue.md` |
 | Gemini | Visual Director: watches a recording, writes the spec (emotion, audience, tokens, motion, interactions, fit PROPOSAL, asset list) | spec text only (human pastes it) |
 | Codex | Art: generates the images listed in a spec | `sites/<name>/assets/` |
-| Opus | Strategist + builder: decides final vertical fit, builds the theme and demos, keeps coverage, writes lessons | `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
+| Opus | Strategist + builder: extracts primitives, designs original token sets, composes themes, decides vertical fit, builds demos, keeps coverage, writes lessons | `sections/`, `tokens/`, `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
 
 Gemini only PROPOSES fit. Opus DECIDES fit and owns `coverage.md`.
 
@@ -22,7 +29,7 @@ Gemini only PROPOSES fit. Opus DECIDES fit and owns `coverage.md`.
 | Status | Set by | Next owner does |
 |---|---|---|
 | `spec` | Human (after pasting spec.md) | Codex: generate assets. If spec says `ASSETS NEEDED: 0`, Codex sets `assets` directly. |
-| `assets` | Codex | Opus: build theme + demos |
+| `assets` | Codex | Opus: extract primitives → new token set → compose theme → demos |
 | `built` | Opus | Human: review and approve |
 | `live` | Human | Opus: update coverage, nothing else |
 
@@ -40,8 +47,12 @@ Do not invent new verticals or tones. Opus may propose additions in `system/less
 ```
 sites/<name>/spec.md          reference spec from Gemini (<name> = short slug, e.g. calm-studio-01)
 sites/<name>/assets/          images from Codex (exact filenames from the spec)
-themes/<theme>/               base theme built by Opus (<theme> = name slug)
-demos/<vertical>-<tone>/      theme re-skinned for one vertical (e.g. dental-clinic-premium)
+sections/<type>/<id>/         primitive: index.html (standalone preview) + section.html (snippet) + meta.md
+                              <type> = spec section type (faq, hero, cards…); <id> = <type>-<source name>-<nn>, e.g. faq-calm-studio-01-01
+sections/index.md             catalog of all primitives: id | type | emphasis | tone fit | source | must-preserve summary
+tokens/<token-set>.css        :root CSS variables only (e.g. tokens/sage-serif.css); catalogued in tokens/index.md
+themes/<theme>/               composition: recipe.md (token set + ordered primitive ids) + built index.html
+demos/<vertical>-<tone>/      theme + vertical content/images (e.g. dental-clinic-premium)
 system/gem.md                 Gemini skill instructions (copy into Gemini skill "visual-director")
 system/spec-template.md       spec format
 system/lessons.md             what worked / what to avoid (all agents read; Opus writes)
@@ -53,11 +64,12 @@ Slugs: lowercase, digits, hyphens only.
 ## 6. Output contracts
 - Spec: must follow `system/spec-template.md` exactly.
 - Codex: images only, exact filenames and sizes from the spec's assets list. No text, logos, or watermarks inside images. Final message: list of files written.
-- Opus build: one self-contained `index.html` per theme and per demo (inline CSS/JS, Google Fonts allowed), mobile responsive, respects `prefers-reduced-motion`.
-  - Rebuild EVERY section `S#` in order, with the same type, composition, component anatomy, states, navigation and motion. Every `must preserve` item is mandatory.
-  - Only content changes: copy, images, names and brand are original. Structure and behavior are preserved.
+- Opus build:
+  - Primitives: extract EVERY spec section `S#` into `sections/`, preserving type, composition, component anatomy, states, navigation and motion. Every `must preserve` item is mandatory. Use only token variables for color/font/radius/shadow/speed; content via placeholders.
+  - Token contract (every primitive and token set uses these names): `--bg --surface --text --muted --accent --accent-2 --border --font-display --font-body --radius-sm --radius-md --radius-lg --space --shadow --ease --dur`.
+  - Tokens: each new reference gets at least one ORIGINAL token set that keeps the reference's emotion but not its exact colors or fonts.
+  - Themes and demos: one self-contained `index.html` each (inline CSS/JS, Google Fonts allowed), mobile responsive, respects `prefers-reduced-motion`. A theme may mix primitives from different sources.
   - Every global interaction `G#` and component state must be implemented, or listed in `system/lessons.md` as skipped with a reason.
-  - Demos keep the theme's sections and behaviors; only content, imagery and (if needed) colors change per vertical.
 
 ## 7. Rules for every agent
 - Read `system/lessons.md` before working.
