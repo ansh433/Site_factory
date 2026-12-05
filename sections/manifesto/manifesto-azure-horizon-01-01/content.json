@@ -1,0 +1,35 @@
+{
+  "anchor": "manifesto",
+  "p1": [
+    {
+      "t": "Most change programs arrive as slides.",
+      "cls": "soft"
+    },
+    {
+      "t": "We arrive as part of your team,",
+      "cls": "em"
+    },
+    {
+      "t": "inside your tools, on your schedule,",
+      "cls": "soft"
+    },
+    {
+      "t": "accountable to your numbers.",
+      "cls": "em"
+    }
+  ],
+  "p2": [
+    {
+      "t": "No rip-and-replace.",
+      "cls": "em"
+    },
+    {
+      "t": "No black boxes. Just steady, visible progress",
+      "cls": "soft"
+    },
+    {
+      "t": "you can audit week by week.",
+      "cls": "em"
+    }
+  ]
+}

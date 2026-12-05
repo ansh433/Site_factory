@@ -1,0 +1,27 @@
+{
+  "brand": "Northline",
+  "links": [
+    {
+      "label": "Platform",
+      "href": "#platform"
+    },
+    {
+      "label": "Process",
+      "href": "#process"
+    },
+    {
+      "label": "Industries",
+      "href": "#industries"
+    },
+    {
+      "label": "Results",
+      "href": "#results"
+    },
+    {
+      "label": "Company",
+      "href": "#trust"
+    }
+  ],
+  "cta": "Talk to us",
+  "cta_href": "#contact"
+}

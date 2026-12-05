@@ -1,0 +1,52 @@
+<style>
+/* credibility-azure-horizon-01-01 — inset dark monolith with dot-grid: milestone headline + CTA, 4 hairline-divided proof blocks, expandable compliance list */
+.sf-cred .mono{background:var(--accent-2);color:var(--on-accent);border-radius:var(--radius-lg);padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.sf-cred .head{display:grid;gap:26px;margin-bottom:clamp(36px,5vw,64px)}
+@media(min-width:900px){.sf-cred .head{grid-template-columns:2fr 1fr;align-items:end}.sf-cred .head .cta{justify-self:end}}
+.sf-cred .head h2{max-width:20ch}
+.sf-cred .head h2 span{color:var(--muted-on-dark)}
+.sf-cred .head h2 strong{font-weight:500;color:var(--on-accent)}
+.sf-cred .blocks{display:grid}
+@media(min-width:900px){.sf-cred .blocks{grid-template-columns:1fr 1fr;column-gap:56px}}
+.sf-cred .blk{border-top:1px solid rgba(255,255,255,.14);padding:26px 0;display:grid;gap:12px;align-content:start}
+.sf-cred .blk svg.ic{width:26px;height:26px;stroke-width:1.3}
+.sf-cred .blk h3{font-size:17px;font-weight:600;font-family:var(--font-body)}
+.sf-cred .blk p{color:var(--muted-on-dark);font-size:14.5px;max-width:44ch}
+.sf-cred .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sf-cred .marks span{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 8px;text-align:center;font-size:13px;font-weight:600;opacity:.85;letter-spacing:.02em}
+.sf-cred .marks span:nth-child(odd){font-family:var(--font-display);font-style:italic;font-weight:400;font-size:15px}
+.sf-cred .acc{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;justify-self:start;transition:opacity var(--dur-fast)}
+.sf-cred .acc:hover{opacity:.8}.sf-cred .acc:active{opacity:.7}
+.sf-cred .acc:focus-visible{outline-color:var(--on-accent)}
+.sf-cred .acc svg{transition:transform 280ms var(--ease)}
+.sf-cred .acc[aria-expanded=true] svg{transform:rotate(180deg)}
+.sf-cred .panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 280ms var(--ease),opacity 280ms var(--ease)}
+.sf-cred .panel.open{grid-template-rows:1fr;opacity:1}
+.sf-cred .panel>div{overflow:hidden}
+.sf-cred .panel ul{list-style:none;display:grid;gap:8px;padding-top:6px}
+.sf-cred .panel li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted-on-dark)}
+.sf-cred .panel li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--highlight)}
+</style>
+<section class="sec sf-cred" data-tone="light" id="{{anchor}}">
+  <div class="wrap">
+    <div class="mono dots on-dark" data-tone="dark">
+      <div class="head reveal">
+        <h2 class="h2"><strong>{{focal}}</strong> <span>{{headline_rest}}</span></h2>
+        <a class="cta" href="#">{{cta}}<span class="box">{{>ur}}</span></a>
+      </div>
+      <div class="blocks" data-stagger="80">
+        <div class="blk reveal">{{>i_coins}}<h3>{{b1_title}}</h3><div class="marks">{{#b1_marks}}<span>{{t}}</span>{{/b1_marks}}</div></div>
+        <div class="blk reveal">{{>i_grid}}<h3>{{b2_title}}</h3><div class="marks">{{#b2_marks}}<span>{{t}}</span>{{/b2_marks}}</div></div>
+        <div class="blk reveal">{{>i_users}}<h3>{{b3_title}}</h3><p>{{b3_body}}</p></div>
+        <div class="blk reveal">{{>i_shield}}<h3>{{b4_title}}</h3><p>{{b4_body}}</p>
+          <button class="acc" aria-expanded="false" aria-controls="sf-comp" data-acc>{{b4_toggle}} {{>chev}}</button>
+          <div class="panel" id="sf-comp"><div><ul>{{#b4_items}}<li>{{t}}</li>{{/b4_items}}</ul></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(() => { document.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
+  const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', o); })); })();
+</script>

@@ -1,0 +1,34 @@
+<style>
+/* press-azure-horizon-01-01 — split header + horizontal scroll-snap track of tall press cards (peek on mobile, 3-up desktop); section has rounded bottom over the footer */
+.sf-press{background:var(--bg);border-radius:0 0 var(--radius-lg) var(--radius-lg);position:relative;z-index:2}
+.sf-press .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.sf-press .track{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px;scrollbar-width:none;cursor:grab}
+.sf-press .track::-webkit-scrollbar{display:none}
+.sf-press .track.drag{cursor:grabbing;scroll-snap-type:none}
+@media(min-width:760px){.sf-press .track{grid-auto-columns:calc((100% - 32px)/3);padding:0;margin:0}}
+.sf-press .card{scroll-snap-align:start;background:var(--surface);border-radius:20px;border:1px solid var(--border);min-height:380px;padding:24px;display:grid;grid-template-rows:1fr auto auto;transition:transform 400ms var(--ease),box-shadow 400ms var(--ease)}
+.sf-press .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-float)}
+.sf-press .pub{display:grid;place-items:center;font-size:22px;color:var(--text)}
+.sf-press .card:nth-child(3n+1) .pub{font-family:var(--font-display);font-style:italic;font-size:28px}
+.sf-press .card:nth-child(3n+2) .pub{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:16px}
+.sf-press .card:nth-child(3n) .pub{font-family:var(--font-display);font-weight:600;letter-spacing:-.03em;font-size:26px}
+.sf-press .card p{font-size:16px;line-height:1.45;font-weight:500;max-width:28ch}
+.sf-press .card .go{justify-self:end;margin-top:20px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;transition:all var(--dur-fast) var(--ease)}
+.sf-press .card:hover .go{background:var(--accent-2);color:var(--on-accent);border-color:var(--accent-2)}
+.sf-press .card:hover .go svg{transform:translate(2px,-2px)}
+.sf-press .go svg{transition:transform var(--dur-fast) var(--ease)}
+</style>
+<section class="sec sf-press" data-tone="light" id="{{anchor}}">
+  <div class="wrap">
+    <div class="hd reveal"><h2 class="h2">{{headline}}</h2><a class="alink" href="#">{{link}} {{>r}}</a></div>
+    <div class="track" data-track data-stagger="80">{{#items}}<a class="card reveal" href="#"><span class="pub">{{pub}}</span><p>{{title}}</p><span class="go">{{>ur}}</span></a>{{/items}}</div>
+  </div>
+</section>
+<script>
+(() => { const tr = document.querySelector('[data-track]'); if (!tr) return; let down = false, x0, s0, moved = false;
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = tr.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; tr.classList.add('drag'); } tr.scrollLeft = s0 - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; tr.classList.remove('drag'); });
+  tr.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+})();
+</script>

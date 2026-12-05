@@ -1,0 +1,24 @@
+{
+  "anchor": "process",
+  "headline": "Three steps from first call to measurable results",
+  "steps": [
+    {
+      "n": "01",
+      "icon": "i_layers",
+      "title": "Map",
+      "body": "We spend a week inside your operation, mapping the work, the systems and the numbers that matter."
+    },
+    {
+      "n": "02",
+      "icon": "i_flow",
+      "title": "Embed",
+      "body": "Our team builds alongside yours, connecting tools and automating the steps that slow you down."
+    },
+    {
+      "n": "03",
+      "icon": "i_spark",
+      "title": "Prove",
+      "body": "Weekly reviews against an agreed baseline, so every improvement is visible and auditable."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+<style>
+/* nav-azure-horizon-01-01 — smart-reveal sticky header that adapts to the section beneath (data-tone) */
+.sf-nav{position:fixed;inset:0 0 auto;z-index:50;transition:transform 240ms var(--ease),background 240ms var(--ease),color 240ms var(--ease),box-shadow 240ms;color:var(--on-accent)}
+.sf-nav .bar{height:68px;display:flex;align-items:center;justify-content:space-between}
+.sf-nav .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px;font-weight:500;letter-spacing:-.01em}
+.sf-nav .mark{width:26px;height:26px}
+.sf-nav .links{display:none;gap:28px;font-size:14.5px;font-weight:500}
+.sf-nav .links a{opacity:.86;transition:opacity var(--dur-fast)}
+.sf-nav .links a:hover{opacity:1}
+.sf-nav .right{display:flex;align-items:center;gap:14px}
+.sf-nav .cta{display:none;padding:4px 4px 4px 14px;font-size:14px}
+.sf-nav .cta .box{width:30px;height:30px}
+.sf-nav .menu-btn{font-size:15px;font-weight:600;padding:8px 2px;transition:opacity var(--dur-fast)}
+.sf-nav .menu-btn:hover{opacity:.7}
+.sf-nav.hide{transform:translateY(-100%)}
+.sf-nav.solid.t-accent{background:var(--accent);color:var(--on-accent)}
+.sf-nav.solid.t-dark{background:var(--accent-2);color:var(--on-accent)}
+.sf-nav.solid.t-light{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);color:var(--text);box-shadow:0 1px 0 var(--border)}
+@media(min-width:900px){.sf-nav .links,.sf-nav .cta{display:flex}.sf-nav .menu-btn{display:none}}
+.sf-drawer{position:fixed;inset:0;z-index:60;background:var(--accent);color:var(--on-accent);padding:20px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform 500ms var(--ease);visibility:hidden}
+.sf-drawer.open{transform:none;visibility:visible}
+.sf-drawer .top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.sf-drawer nav{margin-top:48px;display:flex;flex-direction:column;gap:6px}
+.sf-drawer nav a{font-family:var(--font-display);font-size:34px;line-height:1.25;opacity:0;transform:translateY(12px);transition:opacity 400ms var(--ease),transform 400ms var(--ease)}
+.sf-drawer.open nav a{opacity:1;transform:none}
+.sf-drawer .cta{margin-top:auto;align-self:flex-start}
+</style>
+<header class="sf-nav" data-nav>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="{{brand}} home">{{>mark}}<span>{{brand}}</span></a>
+    <nav class="links" aria-label="Primary">{{#links}}<a href="{{href}}">{{label}}</a>{{/links}}</nav>
+    <div class="right">
+      <a class="cta" href="{{cta_href}}">{{cta}}<span class="box">{{>ur}}</span></a>
+      <button class="menu-btn" data-menu aria-expanded="false" aria-controls="sf-drawer">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-drawer" aria-hidden="true">
+  <div class="top"><span class="brand" style="display:flex;gap:10px;align-items:center;font-family:var(--font-display);font-size:20px">{{>mark}}{{brand}}</span><button class="menu-btn" data-close style="font-weight:600">Close</button></div>
+  <nav>{{#links}}<a href="{{href}}" data-close>{{label}}</a>{{/links}}</nav>
+  <a class="cta" href="{{cta_href}}" data-close>{{cta}}<span class="box">{{>ur}}</span></a>
+</div>
+<script>
+(() => {
+  const nav = document.querySelector('[data-nav]'); if (!nav) return;
+  let last = scrollY, ticking = false;
+  const toneAt = () => {
+    const y = 34; let tone = 'light';
+    document.querySelectorAll('[data-tone]').forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) tone = s.dataset.tone; });
+    return tone;
+  };
+  const update = () => {
+    const y = scrollY, down = y > last;
+    nav.classList.toggle('hide', down && y > 120);
+    nav.classList.toggle('solid', y > 40);
+    nav.classList.remove('t-accent', 't-dark', 't-light');
+    const t = y > 40 ? toneAt() : 'accent';
+    nav.classList.add('t-' + t);
+    nav.style.color = y > 40 ? '' : 'var(--on-accent)';
+    last = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+  const dr = document.getElementById('sf-drawer'), btn = nav.querySelector('[data-menu]');
+  const set = o => { dr.classList.toggle('open', o); dr.setAttribute('aria-hidden', !o); btn.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; dr.querySelectorAll('nav a').forEach((a, i) => a.style.transitionDelay = o ? (120 + i * 60) + 'ms' : '0ms'); };
+  btn.addEventListener('click', () => set(true));
+  dr.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+</script>

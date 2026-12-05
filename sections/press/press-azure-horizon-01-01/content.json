@@ -1,0 +1,23 @@
+{
+  "anchor": "press",
+  "headline": "In the news",
+  "link": "See all",
+  "items": [
+    {
+      "pub": "The Ledger",
+      "title": "The quiet rise of embedded operations teams"
+    },
+    {
+      "pub": "Workline",
+      "title": "Why mid-size operators are skipping the big-bang rollout"
+    },
+    {
+      "pub": "Fieldnote",
+      "title": "Six weeks to measurable savings: inside one regional hub"
+    },
+    {
+      "pub": "The Ledger",
+      "title": "Operators bet on calm, auditable automation"
+    }
+  ]
+}

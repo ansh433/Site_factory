@@ -1,0 +1,35 @@
+{
+  "anchor": "trust",
+  "focal": "$42M raised",
+  "headline_rest": "and trusted by operators who can’t afford downtime.",
+  "cta": "Meet the team",
+  "b1_title": "Backed by long-term investors",
+  "b1_marks": [
+    "Fenwick",
+    "ORBIT",
+    "Saltmarsh",
+    "Kestrel",
+    "NOVA",
+    "Pinecrest"
+  ],
+  "b2_title": "Running inside leading operators",
+  "b2_marks": [
+    "Halden",
+    "CORVEL",
+    "Ostrava",
+    "Bramble",
+    "LUMEN",
+    "Tessaro"
+  ],
+  "b3_title": "Built by operators",
+  "b3_body": "Our team has run plants, depots and service networks. We build for the night shift, not the demo.",
+  "b4_title": "Secure by default",
+  "b4_body": "Your data stays in your environment. Every action is logged, permissioned and reversible.",
+  "b4_toggle": "Compliance details",
+  "b4_items": [
+    "SOC 2 Type II",
+    "ISO 27001",
+    "GDPR-ready data handling",
+    "Single sign-on & role-based access"
+  ]
+}

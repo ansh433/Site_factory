@@ -1,0 +1,18 @@
+<style>
+/* directory-azure-horizon-01-01 — muted intro + typographic list of large links with ↗, hairline rows; desktop: intro left, list right */
+.sf-dir .dir-in{display:grid;gap:22px}
+@media(min-width:900px){.sf-dir .dir-in{grid-template-columns:1fr 2fr;gap:40px}}
+.sf-dir .intro{color:var(--muted);font-size:15px;max-width:30ch}
+.sf-dir ul{list-style:none}
+.sf-dir li a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);font-family:var(--font-display);font-size:clamp(24px,2.8vw,34px);letter-spacing:-.015em;transition:color var(--dur-fast) var(--ease),padding var(--dur) var(--ease)}
+.sf-dir li:first-child a{border-top:1px solid var(--border)}
+.sf-dir li a svg{width:20px;height:20px;transition:transform var(--dur-fast) var(--ease)}
+.sf-dir li a:hover{color:var(--accent);padding-left:10px}
+.sf-dir li a:hover svg{transform:translate(3px,-3px)}
+</style>
+<section class="sec sf-dir grain" data-tone="light" id="{{anchor}}">
+  <div class="wrap dir-in">
+    <p class="intro reveal">{{intro}}</p>
+    <ul data-stagger="50">{{#items}}<li class="reveal"><a href="#">{{t}} {{>ur}}</a></li>{{/items}}</ul>
+  </div>
+</section>

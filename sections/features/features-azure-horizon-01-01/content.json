@@ -1,0 +1,63 @@
+{
+  "anchor": "platform",
+  "headline": "One calm system for the work that keeps you running",
+  "lead": "Four modules that plug into what you already use — each one live, visible and measurable from day one.",
+  "link": "Learn more",
+  "c1_window": "Today’s queue",
+  "c1_rows": [
+    {
+      "label": "Supplier intake",
+      "meta": "12 items · North site",
+      "pill_a": "Queued",
+      "pill_b": "Done"
+    },
+    {
+      "label": "Shift planning",
+      "meta": "Week 32",
+      "pill_a": "Review",
+      "pill_b": "Done"
+    },
+    {
+      "label": "Invoice match",
+      "meta": "48 lines",
+      "pill_a": "Running",
+      "pill_b": "Done"
+    }
+  ],
+  "c1_eyebrow": "Operations",
+  "c1_title": "Work that moves itself forward",
+  "c1_body": "Routine tasks route, run and close on their own, with a clear trail for every step.",
+  "c2_window": "Weekly outlook",
+  "c2_label": "Throughput index",
+  "c2_from": "15.2",
+  "c2_to": "16.4",
+  "c2_unit": "%",
+  "c2_strip": [
+    {
+      "k": "Cost / unit",
+      "v": "−6.1%"
+    },
+    {
+      "k": "On-time",
+      "v": "97.8%"
+    }
+  ],
+  "c2_eyebrow": "Insight",
+  "c2_title": "Numbers that turn into next steps",
+  "c2_body": "Live figures roll up into forward projections, so decisions happen before problems do.",
+  "c3_prompts": "Every Monday, flag orders running late and draft a note to the account lead|Summarise this week’s exceptions by site and owner|When stock dips below two days, open a reorder for review",
+  "c3_hint": "Describe a workflow",
+  "c3_eyebrow": "Automation",
+  "c3_title": "Write the workflow in plain words",
+  "c3_body": "Describe what should happen and when. We turn it into a reliable, reviewable routine.",
+  "c4_window": "Go-live checklist",
+  "c4_items": [
+    "Connect existing systems",
+    "Map approvals and owners",
+    "Run in shadow mode",
+    "Switch on, measure weekly"
+  ],
+  "c4_eyebrow": "Control",
+  "c4_title": "Every change approved by people",
+  "c4_body": "Nothing goes live without sign-off. Permissions, audit logs and rollbacks come standard."
+}

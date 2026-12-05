@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>credibility-azure-horizon-01-01</title><meta name="description" content="credibility-azure-horizon-01-01"><style>/* dawn-ridge — tone: premium — emotion: optimistic, calm authority, grounded confidence
+   Original skin (not the reference palette). Fonts: Fraunces (display) + Manrope (body). */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap');
+:root{
+  /* contract */
+  --bg:#F5F1EA;
+  --surface:#FFFFFF;
+  --text:#17192C;
+  --muted:#6E6C76;
+  --accent:#2E3B78;
+  --accent-2:#121428;
+  --border:#E4DED3;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Manrope',system-ui,sans-serif;
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --space:8px;
+  --shadow:0 2px 12px rgba(18,20,40,.05);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur:550ms;
+  /* extras */
+  --surface-2:#EFE9DF;
+  --on-accent:#FFFFFF;
+  --muted-on-accent:rgba(255,255,255,.74);
+  --muted-on-dark:#9A9DB3;
+  --highlight:#F2B38B;
+  --gold:#E9B872;
+  --sage:#7E9F78;
+  --sky-top:#23305E;
+  --sky-mid:#5A5F96;
+  --sky-low:#F2B38B;
+  --shadow-float:0 20px 48px rgba(18,20,40,.20);
+  --dur-fast:180ms;
+}
+:root{--img-hero:url('../../../sites/azure-horizon-01/assets/hero-hills.png');--img-clouds:url('../../../sites/azure-horizon-01/assets/cloud-border.png');--img-plate1:url('../../../sites/azure-horizon-01/assets/plate-1.png');--img-plate2:url('../../../sites/azure-horizon-01/assets/plate-2.png');--img-plate3:url('../../../sites/azure-horizon-01/assets/plate-3.png');--img-case:url('../../../sites/azure-horizon-01/assets/case-site.jpg')}/* Shared foundation for all primitives. Token variables only. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+.sec{padding:calc(var(--space)*8) 0;position:relative}
+@media(min-width:900px){.sec{padding:calc(var(--space)*14) 0}}
+.h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,6.4vw,72px);line-height:1.04;letter-spacing:-.025em}
+.h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.02em}
+.h3{font-family:var(--font-display);font-weight:500;font-size:clamp(20px,2vw,25px);line-height:1.22;letter-spacing:-.01em}
+.lead{font-size:clamp(15px,1.4vw,18px);color:var(--muted);max-width:56ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.small{font-size:13px;line-height:1.4}
+/* textures */
+.grain{position:relative;isolation:isolate}
+.grain::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dots{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:16px 16px}
+/* signature CTA: surface pill + dark arrow box */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:6px 6px 6px 18px;font-weight:600;font-size:15px;line-height:1;transition:background var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.cta .box{width:36px;height:36px;border-radius:8px;background:var(--accent-2);color:var(--on-accent);display:grid;place-items:center;overflow:hidden}
+.cta .box svg{transition:transform var(--dur-fast) var(--ease)}
+.cta:hover{background:color-mix(in srgb,var(--surface) 93%,var(--text))}
+.cta:hover .box svg{transform:translate(2px,-2px)}
+.cta:active{transform:scale(.98)}
+.on-accent .cta:focus-visible,.on-dark .cta:focus-visible{outline-color:var(--on-accent)}
+/* arrow links */
+.alink{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;transition:color var(--dur-fast) var(--ease),opacity var(--dur-fast)}
+.alink svg{transition:transform var(--dur-fast) var(--ease)}
+.alink:hover{color:var(--accent)}
+.alink:hover svg.r{transform:translateX(3px)}
+.alink:hover svg.ur{transform:translate(3px,-3px)}
+.alink:hover svg.d{transform:translateY(3px)}
+.alink:active{opacity:.6}
+/* outline button */
+.obtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),transform var(--dur-fast)}
+.obtn svg{transition:transform var(--dur-fast) var(--ease)}
+.obtn:hover{border-color:var(--text);background:var(--bg)}
+.obtn:hover svg{transform:translateX(3px)}
+.obtn:active{transform:scale(.98)}
+/* entrance */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 500ms var(--ease),transform 500ms var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* credibility-azure-horizon-01-01 — inset dark monolith with dot-grid: milestone headline + CTA, 4 hairline-divided proof blocks, expandable compliance list */
+.sf-cred .mono{background:var(--accent-2);color:var(--on-accent);border-radius:var(--radius-lg);padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.sf-cred .head{display:grid;gap:26px;margin-bottom:clamp(36px,5vw,64px)}
+@media(min-width:900px){.sf-cred .head{grid-template-columns:2fr 1fr;align-items:end}.sf-cred .head .cta{justify-self:end}}
+.sf-cred .head h2{max-width:20ch}
+.sf-cred .head h2 span{color:var(--muted-on-dark)}
+.sf-cred .head h2 strong{font-weight:500;color:var(--on-accent)}
+.sf-cred .blocks{display:grid}
+@media(min-width:900px){.sf-cred .blocks{grid-template-columns:1fr 1fr;column-gap:56px}}
+.sf-cred .blk{border-top:1px solid rgba(255,255,255,.14);padding:26px 0;display:grid;gap:12px;align-content:start}
+.sf-cred .blk svg.ic{width:26px;height:26px;stroke-width:1.3}
+.sf-cred .blk h3{font-size:17px;font-weight:600;font-family:var(--font-body)}
+.sf-cred .blk p{color:var(--muted-on-dark);font-size:14.5px;max-width:44ch}
+.sf-cred .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sf-cred .marks span{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 8px;text-align:center;font-size:13px;font-weight:600;opacity:.85;letter-spacing:.02em}
+.sf-cred .marks span:nth-child(odd){font-family:var(--font-display);font-style:italic;font-weight:400;font-size:15px}
+.sf-cred .acc{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;justify-self:start;transition:opacity var(--dur-fast)}
+.sf-cred .acc:hover{opacity:.8}.sf-cred .acc:active{opacity:.7}
+.sf-cred .acc:focus-visible{outline-color:var(--on-accent)}
+.sf-cred .acc svg{transition:transform 280ms var(--ease)}
+.sf-cred .acc[aria-expanded=true] svg{transform:rotate(180deg)}
+.sf-cred .panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 280ms var(--ease),opacity 280ms var(--ease)}
+.sf-cred .panel.open{grid-template-rows:1fr;opacity:1}
+.sf-cred .panel>div{overflow:hidden}
+.sf-cred .panel ul{list-style:none;display:grid;gap:8px;padding-top:6px}
+.sf-cred .panel li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted-on-dark)}
+.sf-cred .panel li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--highlight)}
+</style></head><body>
+<section class="sec sf-cred" data-tone="light" id="trust">
+  <div class="wrap">
+    <div class="mono dots on-dark" data-tone="dark">
+      <div class="head reveal">
+        <h2 class="h2"><strong>$42M raised</strong> <span>and trusted by operators who can’t afford downtime.</span></h2>
+        <a class="cta" href="#">Meet the team<span class="box"><svg class="ur" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M4 10 10 4M5 4h5v5"/></svg></span></a>
+      </div>
+      <div class="blocks" data-stagger="80">
+        <div class="blk reveal"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="13" cy="9" rx="8" ry="3.5"/><path d="M5 9v6c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V9"/><path d="M11 21.5c.6 1.7 3.9 3 8 3 4.4 0 8-1.5 8-3.5v-6c0-1.6-2.3-2.9-5.5-3.3"/></svg><h3>Backed by long-term investors</h3><div class="marks"><span>Fenwick</span><span>ORBIT</span><span>Saltmarsh</span><span>Kestrel</span><span>NOVA</span><span>Pinecrest</span></div></div>
+        <div class="blk reveal"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2"/></svg><h3>Running inside leading operators</h3><div class="marks"><span>Halden</span><span>CORVEL</span><span>Ostrava</span><span>Bramble</span><span>LUMEN</span><span>Tessaro</span></div></div>
+        <div class="blk reveal"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4.5"/><path d="M3.5 26c1-4.5 4.4-7 8.5-7s7.5 2.5 8.5 7"/><circle cx="23" cy="12" r="3.5"/><path d="M22 19c3.4 0 5.8 2 6.5 5.5"/></svg><h3>Built by operators</h3><p>Our team has run plants, depots and service networks. We build for the night shift, not the demo.</p></div>
+        <div class="blk reveal"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 5 7v8c0 7 4.7 11.8 11 14 6.3-2.2 11-7 11-14V7L16 3Z"/><path d="m11 16 3.5 3.5L21 13"/></svg><h3>Secure by default</h3><p>Your data stays in your environment. Every action is logged, permissioned and reversible.</p>
+          <button class="acc" aria-expanded="false" aria-controls="sf-comp" data-acc>Compliance details <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 5l4 4 4-4"/></svg></button>
+          <div class="panel" id="sf-comp"><div><ul><li>SOC 2 Type II</li><li>ISO 27001</li><li>GDPR-ready data handling</li><li>Single sign-on & role-based access</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>/* Shared behavior: reveal-on-scroll, in-view flags for looping widgets, reduced-motion flag. */
+window.SF = window.SF || {};
+SF.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+SF.onView = function (el, enter, leave, opts) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? enter(e.target) : leave && leave(e.target)), opts || { threshold: .25 });
+  io.observe(el); return io;
+};
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-stagger]').forEach(g => {
+    const step = +g.dataset.stagger || 80;
+    g.querySelectorAll(':scope > .reveal, :scope .reveal-item').forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', (i * step) + 'ms'); });
+  });
+  document.querySelectorAll('.reveal').forEach(el => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    io.observe(el);
+  });
+});
+
+(() => { document.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
+  const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', o); })); })();
+</script></body></html>

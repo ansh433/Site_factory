@@ -1,0 +1,28 @@
+<style>
+/* footer-azure-horizon-01-01 — accent sky closing CTA crowned by painterly clouds, dot texture, sitemap grid, hairline legal bar */
+.sf-foot{background:var(--accent);color:var(--on-accent);margin-top:calc(var(--radius-lg) * -1);padding-top:calc(var(--radius-lg) + clamp(120px,16vw,200px));position:relative;overflow:hidden}
+.sf-foot .clouds{position:absolute;inset:0 0 auto;height:clamp(140px,22vw,300px);background:var(--img-clouds,radial-gradient(60% 80% at 20% 0,rgba(255,255,255,.5),transparent 70%)) top center/cover no-repeat;pointer-events:none;opacity:.95}
+.sf-foot .wrap{position:relative}
+.sf-foot .close{display:grid;gap:24px;margin-bottom:clamp(56px,8vw,96px)}
+.sf-foot .close h2{max-width:16ch}
+.sf-foot .close .cta{justify-self:start}
+.sf-foot .map{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;padding-bottom:48px}
+@media(min-width:900px){.sf-foot .map{grid-template-columns:repeat(4,1fr)}}
+.sf-foot .map h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-accent);margin-bottom:14px}
+.sf-foot .map a{display:block;padding:4px 0;font-size:15px;opacity:.92;transition:opacity var(--dur-fast)}
+.sf-foot .map a:hover{opacity:.65}
+.sf-foot .bar{border-top:1px solid rgba(255,255,255,.16);padding:20px 0 28px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;font-size:12.5px}
+.sf-foot .bar .brand{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:16px}
+.sf-foot .bar .brand svg{width:20px;height:20px}
+.sf-foot .bar .util{opacity:.35;font-variant-numeric:tabular-nums}
+.sf-foot .bar nav{display:flex;gap:18px;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.sf-foot .bar nav a:hover{opacity:.7}
+</style>
+<footer class="sf-foot dots on-accent" data-tone="accent" id="{{anchor}}">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="close reveal"><h2 class="h2">{{headline}}</h2><a class="cta" href="#">{{cta}}<span class="box">{{>ur}}</span></a></div>
+    <div class="map" data-stagger="60">{{#groups}}<div class="reveal"><h4>{{label}}</h4>{{#links}}<a href="#">{{t}}</a>{{/links}}</div>{{/groups}}</div>
+    <div class="bar"><span class="brand">{{>mark}}{{brand}}</span><span>© {{year}} {{brand}}</span><span class="util">{{util}}</span><nav><a href="#">Privacy</a><a href="#">Terms</a></nav></div>
+  </div>
+</footer>

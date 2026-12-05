@@ -1,0 +1,43 @@
+{
+  "anchor": "contact",
+  "brand": "Northline",
+  "headline": "Ready to see it in your operation?",
+  "cta": "Book a conversation",
+  "year": "2026",
+  "util": "v4.0.4",
+  "groups": [
+    {
+      "label": "Platform",
+      "links": [
+        "Operations",
+        "Insight",
+        "Automation",
+        "Control"
+      ]
+    },
+    {
+      "label": "Company",
+      "links": [
+        "About",
+        "Careers",
+        "Press",
+        "Contact"
+      ]
+    },
+    {
+      "label": "Resources",
+      "links": [
+        "Case studies",
+        "Guides",
+        "Security"
+      ]
+    },
+    {
+      "label": "Social",
+      "links": [
+        "LinkedIn",
+        "YouTube"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>features-azure-horizon-01-01</title><meta name="description" content="features-azure-horizon-01-01"><style>/* dawn-ridge — tone: premium — emotion: optimistic, calm authority, grounded confidence
+   Original skin (not the reference palette). Fonts: Fraunces (display) + Manrope (body). */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap');
+:root{
+  /* contract */
+  --bg:#F5F1EA;
+  --surface:#FFFFFF;
+  --text:#17192C;
+  --muted:#6E6C76;
+  --accent:#2E3B78;
+  --accent-2:#121428;
+  --border:#E4DED3;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Manrope',system-ui,sans-serif;
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --space:8px;
+  --shadow:0 2px 12px rgba(18,20,40,.05);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur:550ms;
+  /* extras */
+  --surface-2:#EFE9DF;
+  --on-accent:#FFFFFF;
+  --muted-on-accent:rgba(255,255,255,.74);
+  --muted-on-dark:#9A9DB3;
+  --highlight:#F2B38B;
+  --gold:#E9B872;
+  --sage:#7E9F78;
+  --sky-top:#23305E;
+  --sky-mid:#5A5F96;
+  --sky-low:#F2B38B;
+  --shadow-float:0 20px 48px rgba(18,20,40,.20);
+  --dur-fast:180ms;
+}
+:root{--img-hero:url('../../../sites/azure-horizon-01/assets/hero-hills.png');--img-clouds:url('../../../sites/azure-horizon-01/assets/cloud-border.png');--img-plate1:url('../../../sites/azure-horizon-01/assets/plate-1.png');--img-plate2:url('../../../sites/azure-horizon-01/assets/plate-2.png');--img-plate3:url('../../../sites/azure-horizon-01/assets/plate-3.png');--img-case:url('../../../sites/azure-horizon-01/assets/case-site.jpg')}/* Shared foundation for all primitives. Token variables only. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+.sec{padding:calc(var(--space)*8) 0;position:relative}
+@media(min-width:900px){.sec{padding:calc(var(--space)*14) 0}}
+.h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,6.4vw,72px);line-height:1.04;letter-spacing:-.025em}
+.h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.02em}
+.h3{font-family:var(--font-display);font-weight:500;font-size:clamp(20px,2vw,25px);line-height:1.22;letter-spacing:-.01em}
+.lead{font-size:clamp(15px,1.4vw,18px);color:var(--muted);max-width:56ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.small{font-size:13px;line-height:1.4}
+/* textures */
+.grain{position:relative;isolation:isolate}
+.grain::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dots{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:16px 16px}
+/* signature CTA: surface pill + dark arrow box */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:6px 6px 6px 18px;font-weight:600;font-size:15px;line-height:1;transition:background var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.cta .box{width:36px;height:36px;border-radius:8px;background:var(--accent-2);color:var(--on-accent);display:grid;place-items:center;overflow:hidden}
+.cta .box svg{transition:transform var(--dur-fast) var(--ease)}
+.cta:hover{background:color-mix(in srgb,var(--surface) 93%,var(--text))}
+.cta:hover .box svg{transform:translate(2px,-2px)}
+.cta:active{transform:scale(.98)}
+.on-accent .cta:focus-visible,.on-dark .cta:focus-visible{outline-color:var(--on-accent)}
+/* arrow links */
+.alink{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;transition:color var(--dur-fast) var(--ease),opacity var(--dur-fast)}
+.alink svg{transition:transform var(--dur-fast) var(--ease)}
+.alink:hover{color:var(--accent)}
+.alink:hover svg.r{transform:translateX(3px)}
+.alink:hover svg.ur{transform:translate(3px,-3px)}
+.alink:hover svg.d{transform:translateY(3px)}
+.alink:active{opacity:.6}
+/* outline button */
+.obtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),transform var(--dur-fast)}
+.obtn svg{transition:transform var(--dur-fast) var(--ease)}
+.obtn:hover{border-color:var(--text);background:var(--bg)}
+.obtn:hover svg{transform:translateX(3px)}
+.obtn:active{transform:scale(.98)}
+/* entrance */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 500ms var(--ease),transform 500ms var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* features-azure-horizon-01-01 — 4 showcase modules: scenic rounded plate + floating live UI window, then eyebrow/H3/body/link */
+.sf-feat .intro{display:grid;gap:18px;margin-bottom:clamp(40px,6vw,72px)}
+@media(min-width:900px){.sf-feat .intro{grid-template-columns:1.2fr 1fr;align-items:end}}
+.sf-feat .grid{display:grid;gap:48px 28px}
+@media(min-width:760px){.sf-feat .grid{grid-template-columns:1fr 1fr}}
+.sf-feat .plate{position:relative;aspect-ratio:4/3.4;border-radius:var(--radius-sm);overflow:hidden;background:linear-gradient(180deg,var(--sky-top),var(--sky-low));display:grid;place-items:center;padding:clamp(18px,4vw,40px)}
+.sf-feat .plate .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s var(--ease)}
+.sf-feat .card:hover .plate .img{transform:scale(1.03)}
+.sf-feat .card:nth-child(1) .img{background-image:var(--img-plate1,none)}
+.sf-feat .card:nth-child(2) .img{background-image:var(--img-plate2,none)}
+.sf-feat .card:nth-child(3) .img{background-image:var(--img-plate3,none)}
+.sf-feat .card:nth-child(4) .img{background-image:var(--img-plate3,none);transform:scaleX(-1)}
+.sf-feat .card:nth-child(4):hover .img{transform:scaleX(-1) scale(1.03)}
+.sf-feat .win{position:relative;width:100%;max-width:380px;background:var(--surface);border-radius:var(--radius-md);box-shadow:var(--shadow-float);overflow:hidden;font-size:13px;color:var(--text)}
+.sf-feat .chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.sf-feat .chrome i{width:9px;height:9px;border-radius:50%;background:#E8857A}.sf-feat .chrome i:nth-child(2){background:#E9C46A}.sf-feat .chrome i:nth-child(3){background:#8DBF85}
+.sf-feat .chrome b{flex:1;text-align:center;font-weight:600;font-size:11.5px;color:var(--muted);margin-right:33px}
+.sf-feat .body{padding:14px}
+.sf-feat .meta{margin-top:20px;display:grid;gap:8px}
+.sf-feat .meta p{color:var(--muted);max-width:44ch}
+.sf-feat .meta .alink{margin-top:6px}
+/* C1 rows */
+.sf-feat .row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)}
+.sf-feat .row:last-child{border:0}
+.sf-feat .row small{display:block;color:var(--muted);font-size:11px}
+.sf-feat .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);transition:background 300ms var(--ease),color 300ms var(--ease)}
+.sf-feat .row.done .pill{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+/* C2 KPI */
+.sf-feat .kpi{position:relative;height:178px}
+.sf-feat .kpi .big{position:absolute;left:0;top:18px;transition:all 550ms var(--ease)}
+.sf-feat .kpi .big small{display:block;color:var(--muted);font-size:11px;font-weight:600;transition:font-size 550ms var(--ease)}
+.sf-feat .kpi .big b{font-family:var(--font-display);font-size:42px;font-weight:500;letter-spacing:-.02em;transition:font-size 550ms var(--ease)}
+.sf-feat .kpi .strip{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-left:38%}
+.sf-feat .kpi .strip div{opacity:0;transform:translateY(-6px);transition:all 450ms var(--ease)}
+.sf-feat .kpi .strip small{display:block;color:var(--muted);font-size:10.5px;font-weight:600}
+.sf-feat .kpi .strip b{font-size:15px}
+.sf-feat .kpi svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px}
+.sf-feat .kpi .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 700ms var(--ease)}
+.sf-feat .kpi .area{fill:var(--accent);opacity:0;transition:opacity 700ms var(--ease)}
+.sf-feat .kpi.p2 .big{top:0;width:34%}.sf-feat .kpi.p2 .big b{font-size:18px}.sf-feat .kpi.p2 .big small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-feat .kpi.p2 .strip div{opacity:1;transform:none}
+.sf-feat .kpi.p3 .line{stroke-dashoffset:0}.sf-feat .kpi.p3 .area{opacity:.09}
+/* C3 prompt */
+.sf-feat .prompt{min-height:116px;font-family:var(--font-display);font-size:18px;line-height:1.4}
+.sf-feat .prompt span{transition:color 350ms var(--ease)}
+.sf-feat .prompt span.new{color:var(--accent)}
+.sf-feat .send{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-size:11.5px}
+.sf-feat .send i{width:28px;height:28px;border-radius:50%;background:var(--accent-2);display:grid;place-items:center;color:var(--on-accent)}
+/* C4 checklist */
+.sf-feat .chk{display:flex;gap:10px;align-items:center;padding:8px 0}
+.sf-feat .chk i{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--border);display:grid;place-items:center;transition:all 300ms var(--ease);color:transparent}
+.sf-feat .chk.on i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sf-feat .chk span{transition:color 300ms}
+.sf-feat .chk.on span{color:var(--muted)}
+</style></head><body>
+<section class="sec sf-feat grain" data-tone="light" id="platform">
+  <div class="wrap">
+    <div class="intro reveal">
+      <h2 class="h2">One calm system for the work that keeps you running</h2>
+      <p class="lead">Four modules that plug into what you already use — each one live, visible and measurable from day one.</p>
+    </div>
+    <div class="grid" data-stagger="80">
+      <article class="card reveal">
+        <div class="plate"><div class="img"></div>
+          <div class="win" data-w1><div class="chrome"><i></i><i></i><i></i><b>Today’s queue</b></div>
+            <div class="body"><div class="row"><div>Supplier intake<small>12 items · North site</small></div><span class="pill" data-a="Queued" data-b="Done">Queued</span></div><div class="row"><div>Shift planning<small>Week 32</small></div><span class="pill" data-a="Review" data-b="Done">Review</span></div><div class="row"><div>Invoice match<small>48 lines</small></div><span class="pill" data-a="Running" data-b="Done">Running</span></div></div></div>
+        </div>
+        <div class="meta"><span class="eyebrow">Operations</span><h3 class="h3">Work that moves itself forward</h3><p>Routine tasks route, run and close on their own, with a clear trail for every step.</p><a class="alink" href="#">Learn more <svg class="r" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="card reveal">
+        <div class="plate"><div class="img"></div>
+          <div class="win"><div class="chrome"><i></i><i></i><i></i><b>Weekly outlook</b></div>
+            <div class="body"><div class="kpi" data-w2>
+              <div class="big"><small>Throughput index</small><b data-num data-from="15.2" data-to="16.4">15.2</b><b>%</b></div>
+              <div class="strip"><div><small>Cost / unit</small><b>−6.1%</b></div><div><small>On-time</small><b>97.8%</b></div></div>
+              <svg viewBox="0 0 300 110" preserveAspectRatio="none"><path class="area" d="M0 92 C40 88 60 70 95 72 S150 58 185 48 S240 36 300 14 L300 110 L0 110Z"/><path class="line" pathLength="1" d="M0 92 C40 88 60 70 95 72 S150 58 185 48 S240 36 300 14"/></svg>
+            </div></div></div>
+        </div>
+        <div class="meta"><span class="eyebrow">Insight</span><h3 class="h3">Numbers that turn into next steps</h3><p>Live figures roll up into forward projections, so decisions happen before problems do.</p><a class="alink" href="#">Learn more <svg class="r" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="card reveal">
+        <div class="plate"><div class="img"></div>
+          <div class="win"><div class="body"><div class="prompt" data-w3 data-lines="Every Monday, flag orders running late and draft a note to the account lead|Summarise this week’s exceptions by site and owner|When stock dips below two days, open a reorder for review"></div><div class="send"><span>Describe a workflow</span><i><svg class="ur" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M4 10 10 4M5 4h5v5"/></svg></i></div></div></div>
+        </div>
+        <div class="meta"><span class="eyebrow">Automation</span><h3 class="h3">Write the workflow in plain words</h3><p>Describe what should happen and when. We turn it into a reliable, reviewable routine.</p><a class="alink" href="#">Learn more <svg class="r" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+      </article>
+      <article class="card reveal">
+        <div class="plate"><div class="img"></div>
+          <div class="win" data-w4><div class="chrome"><i></i><i></i><i></i><b>Go-live checklist</b></div>
+            <div class="body"><div class="chk"><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></i><span>Connect existing systems</span></div><div class="chk"><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></i><span>Map approvals and owners</span></div><div class="chk"><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></i><span>Run in shadow mode</span></div><div class="chk"><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></i><span>Switch on, measure weekly</span></div></div></div>
+        </div>
+        <div class="meta"><span class="eyebrow">Control</span><h3 class="h3">Every change approved by people</h3><p>Nothing goes live without sign-off. Permissions, audit logs and rollbacks come standard.</p><a class="alink" href="#">Learn more <svg class="r" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>/* Shared behavior: reveal-on-scroll, in-view flags for looping widgets, reduced-motion flag. */
+window.SF = window.SF || {};
+SF.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+SF.onView = function (el, enter, leave, opts) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? enter(e.target) : leave && leave(e.target)), opts || { threshold: .25 });
+  io.observe(el); return io;
+};
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-stagger]').forEach(g => {
+    const step = +g.dataset.stagger || 80;
+    g.querySelectorAll(':scope > .reveal, :scope .reveal-item').forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', (i * step) + 'ms'); });
+  });
+  document.querySelectorAll('.reveal').forEach(el => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    io.observe(el);
+  });
+});
+
+(() => {
+  const loop = (el, fn) => { let on = false, timer; const tick = () => { if (!on) return; const next = fn(); timer = setTimeout(tick, next); };
+    SF.onView(el, () => { if (on) return; on = true; tick(); }, () => { on = false; clearTimeout(timer); }); };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // C1: rows flip to done one at a time, then reset
+  const w1 = document.querySelector('[data-w1]');
+  if (w1) { const rows = [...w1.querySelectorAll('.row')]; let i = 0;
+    loop(w1, () => { if (i === rows.length) { rows.forEach(r => { r.classList.remove('done'); const p = r.querySelector('.pill'); p.textContent = p.dataset.a; }); i = 0; return 900; }
+      const r = rows[i++]; r.classList.add('done'); const p = r.querySelector('.pill'); p.textContent = p.dataset.b; return i === rows.length ? 2200 : 1100; }); }
+  // C2: count up → compact strip (FLIP-like) → chart stroke → hold → reset
+  const w2 = document.querySelector('[data-w2]');
+  if (w2) { const n = w2.querySelector('[data-num]'), from = parseFloat(n.dataset.from), to = parseFloat(n.dataset.to), dec = (n.dataset.to.split('.')[1] || '').length;
+    let running = false;
+    const seq = async () => { if (running) return; running = true;
+      w2.classList.remove('p2', 'p3'); n.textContent = from.toFixed(dec); await wait(400);
+      const t0 = performance.now(); await new Promise(res => { const st = t => { const k = Math.min(1, (t - t0) / 800); n.textContent = (from + (to - from) * (1 - Math.pow(1 - k, 3))).toFixed(dec); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
+      await wait(300); w2.classList.add('p2'); await wait(850); w2.classList.add('p3'); await wait(700 + 1800); running = false; };
+    loop(w2, () => { seq(); return 5400; }); }
+  // C3: typing prompt, newest words in accent then settle to ink
+  const w3 = document.querySelector('[data-w3]');
+  if (w3) { const lines = w3.dataset.lines.split('|'); let li = 0, wi = 0, words = lines[0].split(' ');
+    loop(w3, () => { if (wi === 0) w3.innerHTML = '';
+      if (wi < words.length) { const s = document.createElement('span'); s.className = 'new'; s.textContent = words[wi++] + ' '; w3.appendChild(s); setTimeout(() => s.classList.remove('new'), 350); return 140; }
+      li = (li + 1) % lines.length; words = lines[li].split(' '); wi = 0; return 2000; }); }
+  // C4: checklist ticks sequentially
+  const w4 = document.querySelector('[data-w4]');
+  if (w4) { const it = [...w4.querySelectorAll('.chk')]; let k = 0;
+    loop(w4, () => { if (k === it.length) { it.forEach(x => x.classList.remove('on')); k = 0; return 700; } it[k++].classList.add('on'); return k === it.length ? 2000 : 750; }); }
+  if (SF.reduced) { document.querySelectorAll('[data-w2]').forEach(w => w.classList.add('p2', 'p3')); }
+})();
+</script></body></html>

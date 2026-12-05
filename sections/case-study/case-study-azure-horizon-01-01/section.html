@@ -1,0 +1,58 @@
+<style>
+/* case-study-azure-horizon-01-01 — one large surface card: nested stage (photo header + auto-cycling ops→KPI panel) + outcome copy + outline button */
+.sf-case .label{margin-bottom:18px;display:block}
+.sf-case .card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);padding:clamp(12px,1.6vw,18px);display:grid;gap:clamp(20px,3vw,40px)}
+@media(min-width:900px){.sf-case .card{grid-template-columns:1.05fr 1fr;align-items:center}}
+.sf-case .stage{background:var(--surface-2);border-radius:var(--radius-md);padding:12px;display:grid;gap:12px}
+.sf-case .head{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:var(--radius-sm);padding:8px}
+.sf-case .head .ph{width:92px;aspect-ratio:16/10;border-radius:8px;background:var(--img-case,linear-gradient(135deg,var(--sage),var(--gold))) center/cover;flex:none}
+.sf-case .head b{display:block;font-size:14px}.sf-case .head small{color:var(--muted);font-size:12px}
+.sf-case .panel{position:relative;background:var(--surface);border-radius:var(--radius-sm);min-height:220px;overflow:hidden}
+.sf-case .st{position:absolute;inset:0;padding:16px;transition:opacity 450ms var(--ease),transform 450ms var(--ease)}
+.sf-case .a .slot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sf-case .a .slot:last-child{border:0}
+.sf-case .a .slot small{color:var(--muted);display:block;font-size:12px}
+.sf-case .a .pill{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+.sf-case .b{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.sf-case .b .kpi{font-family:var(--font-display);font-size:clamp(52px,6vw,72px);line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.sf-case .b .kpi small{display:block;font-family:var(--font-body);font-size:13px;color:var(--muted);letter-spacing:0;margin-top:6px}
+.sf-case .b .subs{display:flex;gap:24px}
+.sf-case .b .subs div{opacity:0;transform:translateY(8px);transition:all 450ms var(--ease) 180ms}
+.sf-case .b .subs div+div{transition-delay:360ms}
+.sf-case .b .subs b{font-size:18px;display:block}.sf-case .b .subs small{color:var(--muted);font-size:12px}
+.sf-case .panel .b{opacity:0;transform:translateY(8px);pointer-events:none}
+.sf-case .panel.showB .a{opacity:0;transform:translateY(-6px)}
+.sf-case .panel.showB .b{opacity:1;transform:none}
+.sf-case .panel.showB .b .subs div{opacity:1;transform:none}
+.sf-case .copy{padding:clamp(8px,2vw,24px);display:grid;gap:14px;align-content:center}
+.sf-case .copy p{color:var(--muted);font-size:14.5px;max-width:46ch}
+.sf-case .copy .obtn{justify-self:start;margin-top:6px}
+</style>
+<section class="sec sf-case grain" data-tone="light" id="{{anchor}}">
+  <div class="wrap">
+    <span class="eyebrow label reveal">{{label}}</span>
+    <div class="card reveal">
+      <div class="stage">
+        <div class="head"><div class="ph" role="img" aria-label="{{site_alt}}"></div><div><b>{{site}}</b><small>{{site_meta}}</small></div></div>
+        <div class="panel" data-case>
+          <div class="st a">{{#slots}}<div class="slot"><div>{{time}}<small>{{what}}</small></div><span class="pill">{{count}}</span></div>{{/slots}}</div>
+          <div class="st b"><div class="kpi">{{kpi}}<small>{{kpi_label}}</small></div><div class="subs">{{#subs}}<div><b>{{v}}</b><small>{{k}}</small></div>{{/subs}}</div></div>
+        </div>
+      </div>
+      <div class="copy">
+        <h3 class="h2" style="font-size:clamp(26px,3vw,38px)">{{outcome}}</h3>
+        <p>{{note}}</p>
+        <a class="obtn" href="#">{{button}} {{>r}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const p = document.querySelector('[data-case]'); if (!p) return;
+  if (SF.reduced) { p.classList.add('showB'); return; }
+  let on = false, t;
+  const tick = () => { if (!on) return; p.classList.toggle('showB'); t = setTimeout(tick, 3500 + 450); };
+  SF.onView(p, () => { if (on) return; on = true; t = setTimeout(tick, 2500); }, () => { on = false; clearTimeout(t); });
+})();
+</script>

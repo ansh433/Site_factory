@@ -10,7 +10,7 @@ Cell = theme slug filling that slot, or `—` if empty. Empty cells decide what 
 | gym | — | — | — |
 | real-estate | — | — | — |
 | law | — | — | — |
-| accounting | — | — | — |
+| accounting | dawn-ridge-01 | — | — |
 | interiors | — | — | — |
 | contractor | — | — | — |
 | home-services | — | — | — |
@@ -20,9 +20,9 @@ Cell = theme slug filling that slot, or `—` if empty. Empty cells decide what 
 | hotel-travel | — | — | — |
 | boutique-shop | — | — | — |
 | coaching-education | — | — | — |
-| saas | — | — | — |
-| agency | — | — | — |
+| saas | dawn-ridge-01 | — | — |
+| agency | dawn-ridge-01 | — | — |
 | nonprofit | — | — | — |
 | medical-specialist | — | — | — |
 
-Filled: 0 / 60
+Filled: 3 / 60

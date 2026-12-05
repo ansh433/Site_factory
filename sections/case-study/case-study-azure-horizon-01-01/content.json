@@ -1,0 +1,39 @@
+{
+  "anchor": "results",
+  "label": "Case study",
+  "site": "Site 04 · Regional hub",
+  "site_meta": "Tuesday · 3 shifts",
+  "site_alt": "Operations building exterior at morning",
+  "slots": [
+    {
+      "time": "06:00 – 14:00",
+      "what": "Inbound & sorting",
+      "count": "18 crew"
+    },
+    {
+      "time": "14:00 – 22:00",
+      "what": "Picking & dispatch",
+      "count": "22 crew"
+    },
+    {
+      "time": "22:00 – 06:00",
+      "what": "Restock & audit",
+      "count": "9 crew"
+    }
+  ],
+  "kpi": "−18%",
+  "kpi_label": "Labour cost per order",
+  "subs": [
+    {
+      "v": "+11%",
+      "k": "Orders per hour"
+    },
+    {
+      "v": "6 wks",
+      "k": "Time to result"
+    }
+  ],
+  "outcome": "Smarter shift planning cut cost per order by 18% in six weeks",
+  "note": "Measured against a four-week baseline at the same site, with volumes normalised for seasonality.",
+  "button": "Read the case study"
+}

@@ -67,7 +67,8 @@ Slugs: lowercase, digits, hyphens only.
 - Codex: images only, exact filenames and sizes from the spec's assets list. No text, logos, or watermarks inside images. Final message: list of files written.
 - Opus build:
   - Primitives: extract EVERY spec section `S#` into `sections/`, preserving type, composition, component anatomy, states, navigation and motion. Every `must preserve` item is mandatory. Use only token variables for color/font/radius/shadow/speed; content via placeholders.
-  - Token contract (every primitive and token set uses these names): `--bg --surface --text --muted --accent --accent-2 --border --font-display --font-body --radius-sm --radius-md --radius-lg --space --shadow --ease --dur`.
+  - Token contract (every primitive and token set uses these names): `--bg --surface --text --muted --accent --accent-2 --border --font-display --font-body --radius-sm --radius-md --radius-lg --space --shadow --ease --dur`. Token sets may add extra variables; list them in `tokens/index.md`. Primitives must give every extra variable a fallback or rely only on documented extras.
+  - Build tool: `python3 tools/compose.py <themes/x | demos/x>` renders `recipe.md` → `index.html` (+ webp assets); `--previews` renders every primitive. Shared foundation: `sections/_base/`.
   - Tokens: each new reference gets at least one ORIGINAL token set that keeps the reference's emotion but not its exact colors or fonts.
   - Themes and demos: one self-contained `index.html` each (inline CSS/JS, Google Fonts allowed), mobile responsive, respects `prefers-reduced-motion`. A theme may mix primitives from different sources.
   - Every global interaction `G#` and component state must be implemented, or listed in `system/lessons.md` as skipped with a reason.

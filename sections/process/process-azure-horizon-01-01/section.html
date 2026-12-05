@@ -1,0 +1,23 @@
+<style>
+/* process-azure-horizon-01-01 — 3 equal tall cards stepping accent → dark → surface; icon top-left, index top-right, copy bottom */
+.sf-proc .h2{max-width:18ch;margin-bottom:clamp(36px,5vw,64px)}
+.sf-proc .row{display:grid;gap:16px}
+@media(min-width:900px){.sf-proc .row{grid-template-columns:repeat(3,1fr);gap:20px}}
+.sf-proc .card{border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,32px);min-height:clamp(340px,36vw,440px);display:flex;flex-direction:column;justify-content:space-between;transition:transform 400ms var(--ease)}
+.sf-proc .card:hover{transform:translateY(-4px)}
+.sf-proc .card:nth-child(1){background:var(--accent);color:var(--on-accent)}
+.sf-proc .card:nth-child(2){background:var(--accent-2);color:var(--on-accent)}
+.sf-proc .card:nth-child(3){background:var(--surface);color:var(--text);box-shadow:var(--shadow);border:1px solid var(--border)}
+.sf-proc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.sf-proc .top svg{width:34px;height:34px;stroke-width:1.2}
+.sf-proc .idx{font-family:var(--font-display);font-size:18px;opacity:.8}
+.sf-proc .card p{margin-top:12px;font-size:15px;opacity:.78;max-width:34ch}
+</style>
+<section class="sec sf-proc grain" data-tone="light" id="{{anchor}}">
+  <div class="wrap">
+    <h2 class="h2 reveal">{{headline}}</h2>
+    <div class="row" data-stagger="80">
+      {{#steps}}<article class="card reveal"><div class="top">{{>$icon}}<span class="idx">{{n}}.</span></div><div><h3 class="h3">{{title}}</h3><p>{{body}}</p></div></article>{{/steps}}
+    </div>
+  </div>
+</section>

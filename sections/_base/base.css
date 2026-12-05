@@ -1,0 +1,51 @@
+/* Shared foundation for all primitives. Token variables only. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+.sec{padding:calc(var(--space)*8) 0;position:relative}
+@media(min-width:900px){.sec{padding:calc(var(--space)*14) 0}}
+.h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,6.4vw,72px);line-height:1.04;letter-spacing:-.025em}
+.h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.02em}
+.h3{font-family:var(--font-display);font-weight:500;font-size:clamp(20px,2vw,25px);line-height:1.22;letter-spacing:-.01em}
+.lead{font-size:clamp(15px,1.4vw,18px);color:var(--muted);max-width:56ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.small{font-size:13px;line-height:1.4}
+/* textures */
+.grain{position:relative;isolation:isolate}
+.grain::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dots{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:16px 16px}
+/* signature CTA: surface pill + dark arrow box */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:6px 6px 6px 18px;font-weight:600;font-size:15px;line-height:1;transition:background var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.cta .box{width:36px;height:36px;border-radius:8px;background:var(--accent-2);color:var(--on-accent);display:grid;place-items:center;overflow:hidden}
+.cta .box svg{transition:transform var(--dur-fast) var(--ease)}
+.cta:hover{background:color-mix(in srgb,var(--surface) 93%,var(--text))}
+.cta:hover .box svg{transform:translate(2px,-2px)}
+.cta:active{transform:scale(.98)}
+.on-accent .cta:focus-visible,.on-dark .cta:focus-visible{outline-color:var(--on-accent)}
+/* arrow links */
+.alink{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;transition:color var(--dur-fast) var(--ease),opacity var(--dur-fast)}
+.alink svg{transition:transform var(--dur-fast) var(--ease)}
+.alink:hover{color:var(--accent)}
+.alink:hover svg.r{transform:translateX(3px)}
+.alink:hover svg.ur{transform:translate(3px,-3px)}
+.alink:hover svg.d{transform:translateY(3px)}
+.alink:active{opacity:.6}
+/* outline button */
+.obtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),transform var(--dur-fast)}
+.obtn svg{transition:transform var(--dur-fast) var(--ease)}
+.obtn:hover{border-color:var(--text);background:var(--bg)}
+.obtn:hover svg{transform:translateX(3px)}
+.obtn:active{transform:scale(.98)}
+/* entrance */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 500ms var(--ease),transform 500ms var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
