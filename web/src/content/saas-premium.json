@@ -1,0 +1,391 @@
+{
+  "slug": "saas-premium",
+  "title": "Clearpath — the calm operations platform",
+  "description": "Clearpath connects your tools, automates busywork and shows results in one calm dashboard.",
+  "tokens": "dawn-ridge",
+  "images": {
+    "hero": "/img/azure-horizon-01/hero-hills.webp",
+    "clouds": "/img/azure-horizon-01/cloud-border.webp",
+    "plate1": "/img/azure-horizon-01/plate-1.webp",
+    "plate2": "/img/azure-horizon-01/plate-2.webp",
+    "plate3": "/img/azure-horizon-01/plate-3.webp",
+    "case": "/img/azure-horizon-01/case-site.webp"
+  },
+  "sections": [
+    {
+      "id": "nav-azure-horizon-01-01",
+      "content": {
+        "brand": "Clearpath",
+        "links": [
+          {
+            "label": "Product",
+            "href": "#platform"
+          },
+          {
+            "label": "How it works",
+            "href": "#process"
+          },
+          {
+            "label": "Customers",
+            "href": "#results"
+          },
+          {
+            "label": "Security",
+            "href": "#trust"
+          },
+          {
+            "label": "Pricing",
+            "href": "#contact"
+          }
+        ],
+        "cta": "Book a demo",
+        "cta_href": "#contact"
+      }
+    },
+    {
+      "id": "hero-azure-horizon-01-01",
+      "content": {
+        "headline": "The operations platform your team will actually adopt",
+        "sub": "Clearpath connects the tools you already use, automates the busywork, and shows every result in one calm dashboard.",
+        "cta": "Book a demo",
+        "cta_href": "#contact",
+        "link": "See how it works",
+        "link_href": "#manifesto",
+        "proof": "Running inside 300+ product and ops teams",
+        "logos": [
+          {
+            "name": "Halden"
+          },
+          {
+            "name": "Corvel"
+          },
+          {
+            "name": "Marrow & Pike"
+          },
+          {
+            "name": "Ostrava"
+          },
+          {
+            "name": "Lumen Works"
+          },
+          {
+            "name": "Quietfield"
+          },
+          {
+            "name": "Bramble"
+          },
+          {
+            "name": "Tessaro"
+          }
+        ],
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "manifesto-azure-horizon-01-01",
+      "content": {
+        "anchor": "manifesto",
+        "p1": [
+          {
+            "t": "Most software asks you to change how you work.",
+            "cls": "soft"
+          },
+          {
+            "t": "Clearpath fits into the way you already work —",
+            "cls": "em"
+          },
+          {
+            "t": "your tools, your rules,",
+            "cls": "soft"
+          },
+          {
+            "t": "live in an afternoon.",
+            "cls": "em"
+          }
+        ],
+        "p2": [
+          {
+            "t": "No migrations.",
+            "cls": "em"
+          },
+          {
+            "t": "No six-month rollouts. Just steady wins",
+            "cls": "soft"
+          },
+          {
+            "t": "your whole team can see.",
+            "cls": "em"
+          }
+        ],
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "features-azure-horizon-01-01",
+      "content": {
+        "anchor": "platform",
+        "headline": "Everything your ops team needs, nothing it doesn’t",
+        "lead": "Four building blocks that work on their own and better together — each one live from day one.",
+        "link": "Learn more",
+        "c1_window": "Today’s queue",
+        "c1_rows": [
+          {
+            "label": "Supplier intake",
+            "meta": "12 items · North site",
+            "pill_a": "Queued",
+            "pill_b": "Done"
+          },
+          {
+            "label": "Shift planning",
+            "meta": "Week 32",
+            "pill_a": "Review",
+            "pill_b": "Done"
+          },
+          {
+            "label": "Invoice match",
+            "meta": "48 lines",
+            "pill_a": "Running",
+            "pill_b": "Done"
+          }
+        ],
+        "c1_eyebrow": "Workflows",
+        "c1_title": "Tasks that route and close themselves",
+        "c1_body": "Routine tasks route, run and close on their own, with a clear trail for every step.",
+        "c2_window": "Weekly outlook",
+        "c2_label": "Activation rate",
+        "c2_from": "41.8",
+        "c2_to": "46.2",
+        "c2_unit": "%",
+        "c2_strip": [
+          {
+            "k": "Churn",
+            "v": "−2.4%"
+          },
+          {
+            "k": "NPS",
+            "v": "61"
+          }
+        ],
+        "c2_eyebrow": "Analytics",
+        "c2_title": "Dashboards that predict, not just report",
+        "c2_body": "Live figures roll up into forward projections, so decisions happen before problems do.",
+        "c3_prompts": "When a trial account invites three teammates, alert the account owner|Every Friday, send a digest of blocked tickets by squad|If an invoice fails twice, pause the workspace and email billing",
+        "c3_hint": "Describe a workflow",
+        "c3_eyebrow": "AI assistant",
+        "c3_title": "Describe it. Clearpath builds it.",
+        "c3_body": "Describe what should happen and when. We turn it into a reliable, reviewable routine.",
+        "c4_window": "Rollout checklist",
+        "c4_items": [
+          "Connect Slack, Jira and HubSpot",
+          "Set roles and approvals",
+          "Pilot with one team",
+          "Roll out company-wide"
+        ],
+        "c4_eyebrow": "Governance",
+        "c4_title": "Admin controls your IT team will love",
+        "c4_body": "Nothing goes live without sign-off. Permissions, audit logs and rollbacks come standard.",
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "process-azure-horizon-01-01",
+      "content": {
+        "anchor": "process",
+        "headline": "Live in days, proven in weeks",
+        "steps": [
+          {
+            "n": "01",
+            "icon": "i_layers",
+            "title": "Connect",
+            "body": "Plug in your existing tools with one-click integrations. No engineering tickets required."
+          },
+          {
+            "n": "02",
+            "icon": "i_flow",
+            "title": "Automate",
+            "body": "Turn repeatable work into workflows with templates or plain-language prompts."
+          },
+          {
+            "n": "03",
+            "icon": "i_spark",
+            "title": "Measure",
+            "body": "Track time saved and outcomes against your baseline, right from week one."
+          }
+        ],
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "directory-azure-horizon-01-01",
+      "content": {
+        "anchor": "industries",
+        "intro": "Trusted by teams across every stage of growth.",
+        "items": [
+          "Product & engineering",
+          "Revenue operations",
+          "Customer success",
+          "Finance & billing",
+          "People operations",
+          "IT & security",
+          "Marketing operations"
+        ],
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "case-study-azure-horizon-01-01",
+      "content": {
+        "anchor": "results",
+        "label": "Customer story",
+        "site": "Northwind Labs · Series B",
+        "site_meta": "240 people · 6 squads",
+        "site_alt": "Modern office building at morning",
+        "slots": [
+          {
+            "time": "Week 1",
+            "what": "Integrations connected",
+            "count": "9 tools"
+          },
+          {
+            "time": "Week 3",
+            "what": "Workflows automated",
+            "count": "34 flows"
+          },
+          {
+            "time": "Week 6",
+            "what": "Teams onboarded",
+            "count": "6 squads"
+          }
+        ],
+        "kpi": "−31%",
+        "kpi_label": "Time spent on manual ops",
+        "subs": [
+          {
+            "v": "+19%",
+            "k": "Activation"
+          },
+          {
+            "v": "6 wks",
+            "k": "Payback"
+          }
+        ],
+        "outcome": "Northwind Labs gave every squad back a day a week",
+        "note": "Measured with in-product time tracking against a four-week pre-launch baseline.",
+        "button": "Read the story",
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "credibility-azure-horizon-01-01",
+      "content": {
+        "anchor": "trust",
+        "focal": "SOC 2 Type II",
+        "headline_rest": "and built for teams that answer to security reviews.",
+        "cta": "Visit trust center",
+        "b1_title": "Backed by product-first investors",
+        "b1_marks": [
+          "Fenwick",
+          "ORBIT",
+          "Saltmarsh",
+          "Kestrel",
+          "NOVA",
+          "Pinecrest"
+        ],
+        "b2_title": "Running inside leading operators",
+        "b2_marks": [
+          "Halden",
+          "CORVEL",
+          "Ostrava",
+          "Bramble",
+          "LUMEN",
+          "Tessaro"
+        ],
+        "b3_title": "Built by operators",
+        "b3_body": "Our founders scaled ops at fast-growing software companies. We build what we wished we had.",
+        "b4_title": "Enterprise-grade security",
+        "b4_body": "Encryption at rest and in transit, SSO, SCIM, audit logs and data residency options.",
+        "b4_toggle": "Compliance details",
+        "b4_items": [
+          "SOC 2 Type II",
+          "ISO 27001",
+          "GDPR & CCPA",
+          "SSO, SCIM & role-based access"
+        ],
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "press-azure-horizon-01-01",
+      "content": {
+        "anchor": "press",
+        "headline": "In the news",
+        "link": "See all",
+        "items": [
+          {
+            "pub": "The Ledger",
+            "title": "Clearpath raises to bring calm to operations software"
+          },
+          {
+            "pub": "Workline",
+            "title": "The ops platforms teams actually keep using"
+          },
+          {
+            "pub": "Fieldnote",
+            "title": "How one Series B team reclaimed a day a week"
+          },
+          {
+            "pub": "The Ledger",
+            "title": "Why plain-language automation is winning"
+          }
+        ],
+        "brand": "Clearpath"
+      }
+    },
+    {
+      "id": "footer-azure-horizon-01-01",
+      "content": {
+        "anchor": "contact",
+        "brand": "Clearpath",
+        "headline": "See Clearpath in your stack this week",
+        "cta": "Book a demo",
+        "year": "2026",
+        "util": "v4.0.4",
+        "groups": [
+          {
+            "label": "Product",
+            "links": [
+              "Workflows",
+              "Analytics",
+              "AI assistant",
+              "Governance"
+            ]
+          },
+          {
+            "label": "Company",
+            "links": [
+              "About",
+              "Careers",
+              "Press",
+              "Contact"
+            ]
+          },
+          {
+            "label": "Resources",
+            "links": [
+              "Docs",
+              "Templates",
+              "Trust center"
+            ]
+          },
+          {
+            "label": "Social",
+            "links": [
+              "LinkedIn",
+              "YouTube"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

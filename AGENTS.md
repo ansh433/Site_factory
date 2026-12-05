@@ -13,6 +13,13 @@ Reference sites are inspiration for style, motion and feeling only. Never copy t
 
 What must survive from a reference: the primitives. What must change: colors, fonts and content.
 
+## 1c. Stack (decided by the human, 2026-12-05)
+- **Production stack: Next.js (App Router) + Tailwind CSS v4 + Motion** in `web/`. This is the source of truth for primitives from now on.
+- Primitives = React components `web/src/sections/<primitive-id>.tsx`, registered in `web/src/sections/registry.ts`, styled only with token utilities (`bg-accent`, `text-muted`, `rounded-tk-lg`, `font-head`, `shadow-lift`…), animated with `motion/react`.
+- Tokens = `web/src/tokens/<set>.css` scoped by `[data-tokens="<set>"]`, mapped in `web/src/app/globals.css`.
+- Compositions = `web/src/content/<slug>.json` (each is a route `/<slug>/`). `themes/*/recipe.md` and `demos/*/recipe.md` remain the editable source; regenerate JSON with `python3 tools/export_next_content.py <dirs>`.
+- `sections/*/section.html` + `tools/compose.py` are the frozen v0 HTML prototypes behind the first published demo links. Do not add new HTML primitives.
+
 ## 2. Roles
 | Agent | Role | Writes to |
 |---|---|---|
@@ -48,7 +55,8 @@ Do not invent new verticals or tones. Opus may propose additions in `system/less
 ```
 sites/<name>/spec.md          reference spec from Gemini (<name> = short slug, e.g. calm-studio-01)
 sites/<name>/assets/          images from Codex (exact filenames from the spec)
-sections/<type>/<id>/         primitive: index.html (standalone preview) + section.html (snippet) + meta.md
+web/                          Next.js app (production): src/sections, src/tokens, src/content, public/img
+sections/<type>/<id>/         primitive catalog entry: meta.md (+ frozen v0 section.html / index.html)
                               <type> = spec section type (faq, hero, cards…); <id> = <type>-<source name>-<nn>, e.g. faq-calm-studio-01-01
 sections/index.md             catalog of all primitives: id | type | emphasis | tone fit | source | must-preserve summary
 tokens/<token-set>.css        :root CSS variables only (e.g. tokens/sage-serif.css); catalogued in tokens/index.md
@@ -70,7 +78,7 @@ Slugs: lowercase, digits, hyphens only.
   - Token contract (every primitive and token set uses these names): `--bg --surface --text --muted --accent --accent-2 --border --font-display --font-body --radius-sm --radius-md --radius-lg --space --shadow --ease --dur`. Token sets may add extra variables; list them in `tokens/index.md`. Primitives must give every extra variable a fallback or rely only on documented extras.
   - Build tool: `python3 tools/compose.py <themes/x | demos/x>` renders `recipe.md` → `index.html` (+ webp assets); `--previews` renders every primitive. Shared foundation: `sections/_base/`.
   - Tokens: each new reference gets at least one ORIGINAL token set that keeps the reference's emotion but not its exact colors or fonts.
-  - Themes and demos: one self-contained `index.html` each (inline CSS/JS, Google Fonts allowed), mobile responsive, respects `prefers-reduced-motion`. A theme may mix primitives from different sources.
+  - Themes and demos: one route each in `web/` (static export), mobile responsive, respects reduced motion (`MotionConfig reducedMotion="user"` + no looping widgets). A theme may mix primitives from different sources.
   - Every global interaction `G#` and component state must be implemented, or listed in `system/lessons.md` as skipped with a reason.
 
 ## 7. Rules for every agent

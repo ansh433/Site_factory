@@ -1,0 +1,31 @@
+/* dawn-ridge — premium — optimistic, calm authority. Same values as /tokens/dawn-ridge.css (HTML prototypes).
+   Fonts come from next/font (--font-fraunces, --font-manrope) set on <html>. */
+[data-tokens="dawn-ridge"] {
+  --bg: #F5F1EA;
+  --surface: #FFFFFF;
+  --text: #17192C;
+  --muted: #6E6C76;
+  --accent: #2E3B78;
+  --accent-2: #121428;
+  --border: #E4DED3;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --space: 8px;
+  --shadow: 0 2px 12px rgba(18, 20, 40, .05);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --dur: 550ms;
+  /* extras (documented in /tokens/index.md) */
+  --surface-2: #EFE9DF;
+  --on-accent: #FFFFFF;
+  --muted-on-accent: rgba(255, 255, 255, .74);
+  --muted-on-dark: #9A9DB3;
+  --highlight: #F2B38B;
+  --sky-top: #23305E;
+  --sky-mid: #5A5F96;
+  --sky-low: #F2B38B;
+  --shadow-float: 0 20px 48px rgba(18, 20, 40, .20);
+  --dur-fast: 180ms;
+}

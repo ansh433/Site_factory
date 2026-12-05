@@ -1,0 +1,383 @@
+{
+  "slug": "dawn-ridge-01",
+  "title": "Northline — steady operations",
+  "description": "Northline — steady operations",
+  "tokens": "dawn-ridge",
+  "images": {
+    "hero": "/img/azure-horizon-01/hero-hills.webp",
+    "clouds": "/img/azure-horizon-01/cloud-border.webp",
+    "plate1": "/img/azure-horizon-01/plate-1.webp",
+    "plate2": "/img/azure-horizon-01/plate-2.webp",
+    "plate3": "/img/azure-horizon-01/plate-3.webp",
+    "case": "/img/azure-horizon-01/case-site.webp"
+  },
+  "sections": [
+    {
+      "id": "nav-azure-horizon-01-01",
+      "content": {
+        "brand": "Northline",
+        "links": [
+          {
+            "label": "Platform",
+            "href": "#platform"
+          },
+          {
+            "label": "Process",
+            "href": "#process"
+          },
+          {
+            "label": "Industries",
+            "href": "#industries"
+          },
+          {
+            "label": "Results",
+            "href": "#results"
+          },
+          {
+            "label": "Company",
+            "href": "#trust"
+          }
+        ],
+        "cta": "Talk to us",
+        "cta_href": "#contact"
+      }
+    },
+    {
+      "id": "hero-azure-horizon-01-01",
+      "content": {
+        "headline": "Steady operations, built into the work you already do",
+        "sub": "We embed with your team, connect the systems you run today, and deliver measurable improvements in weeks — not quarters.",
+        "cta": "Book a conversation",
+        "cta_href": "#contact",
+        "link": "How it works",
+        "link_href": "#manifesto",
+        "proof": "Trusted by 140+ operating teams",
+        "logos": [
+          {
+            "name": "Halden"
+          },
+          {
+            "name": "Corvel"
+          },
+          {
+            "name": "Marrow & Pike"
+          },
+          {
+            "name": "Ostrava"
+          },
+          {
+            "name": "Lumen Works"
+          },
+          {
+            "name": "Quietfield"
+          },
+          {
+            "name": "Bramble"
+          },
+          {
+            "name": "Tessaro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "manifesto-azure-horizon-01-01",
+      "content": {
+        "anchor": "manifesto",
+        "p1": [
+          {
+            "t": "Most change programs arrive as slides.",
+            "cls": "soft"
+          },
+          {
+            "t": "We arrive as part of your team,",
+            "cls": "em"
+          },
+          {
+            "t": "inside your tools, on your schedule,",
+            "cls": "soft"
+          },
+          {
+            "t": "accountable to your numbers.",
+            "cls": "em"
+          }
+        ],
+        "p2": [
+          {
+            "t": "No rip-and-replace.",
+            "cls": "em"
+          },
+          {
+            "t": "No black boxes. Just steady, visible progress",
+            "cls": "soft"
+          },
+          {
+            "t": "you can audit week by week.",
+            "cls": "em"
+          }
+        ]
+      }
+    },
+    {
+      "id": "features-azure-horizon-01-01",
+      "content": {
+        "anchor": "platform",
+        "headline": "One calm system for the work that keeps you running",
+        "lead": "Four modules that plug into what you already use — each one live, visible and measurable from day one.",
+        "link": "Learn more",
+        "c1_window": "Today’s queue",
+        "c1_rows": [
+          {
+            "label": "Supplier intake",
+            "meta": "12 items · North site",
+            "pill_a": "Queued",
+            "pill_b": "Done"
+          },
+          {
+            "label": "Shift planning",
+            "meta": "Week 32",
+            "pill_a": "Review",
+            "pill_b": "Done"
+          },
+          {
+            "label": "Invoice match",
+            "meta": "48 lines",
+            "pill_a": "Running",
+            "pill_b": "Done"
+          }
+        ],
+        "c1_eyebrow": "Operations",
+        "c1_title": "Work that moves itself forward",
+        "c1_body": "Routine tasks route, run and close on their own, with a clear trail for every step.",
+        "c2_window": "Weekly outlook",
+        "c2_label": "Throughput index",
+        "c2_from": "15.2",
+        "c2_to": "16.4",
+        "c2_unit": "%",
+        "c2_strip": [
+          {
+            "k": "Cost / unit",
+            "v": "−6.1%"
+          },
+          {
+            "k": "On-time",
+            "v": "97.8%"
+          }
+        ],
+        "c2_eyebrow": "Insight",
+        "c2_title": "Numbers that turn into next steps",
+        "c2_body": "Live figures roll up into forward projections, so decisions happen before problems do.",
+        "c3_prompts": "Every Monday, flag orders running late and draft a note to the account lead|Summarise this week’s exceptions by site and owner|When stock dips below two days, open a reorder for review",
+        "c3_hint": "Describe a workflow",
+        "c3_eyebrow": "Automation",
+        "c3_title": "Write the workflow in plain words",
+        "c3_body": "Describe what should happen and when. We turn it into a reliable, reviewable routine.",
+        "c4_window": "Go-live checklist",
+        "c4_items": [
+          "Connect existing systems",
+          "Map approvals and owners",
+          "Run in shadow mode",
+          "Switch on, measure weekly"
+        ],
+        "c4_eyebrow": "Control",
+        "c4_title": "Every change approved by people",
+        "c4_body": "Nothing goes live without sign-off. Permissions, audit logs and rollbacks come standard."
+      }
+    },
+    {
+      "id": "process-azure-horizon-01-01",
+      "content": {
+        "anchor": "process",
+        "headline": "Three steps from first call to measurable results",
+        "steps": [
+          {
+            "n": "01",
+            "icon": "i_layers",
+            "title": "Map",
+            "body": "We spend a week inside your operation, mapping the work, the systems and the numbers that matter."
+          },
+          {
+            "n": "02",
+            "icon": "i_flow",
+            "title": "Embed",
+            "body": "Our team builds alongside yours, connecting tools and automating the steps that slow you down."
+          },
+          {
+            "n": "03",
+            "icon": "i_spark",
+            "title": "Prove",
+            "body": "Weekly reviews against an agreed baseline, so every improvement is visible and auditable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "directory-azure-horizon-01-01",
+      "content": {
+        "anchor": "industries",
+        "intro": "Built for operations where precision and pace both matter.",
+        "items": [
+          "Logistics & distribution",
+          "Manufacturing",
+          "Healthcare networks",
+          "Retail & consumer",
+          "Energy & utilities",
+          "Financial services",
+          "Public sector"
+        ]
+      }
+    },
+    {
+      "id": "case-study-azure-horizon-01-01",
+      "content": {
+        "anchor": "results",
+        "label": "Case study",
+        "site": "Site 04 · Regional hub",
+        "site_meta": "Tuesday · 3 shifts",
+        "site_alt": "Operations building exterior at morning",
+        "slots": [
+          {
+            "time": "06:00 – 14:00",
+            "what": "Inbound & sorting",
+            "count": "18 crew"
+          },
+          {
+            "time": "14:00 – 22:00",
+            "what": "Picking & dispatch",
+            "count": "22 crew"
+          },
+          {
+            "time": "22:00 – 06:00",
+            "what": "Restock & audit",
+            "count": "9 crew"
+          }
+        ],
+        "kpi": "−18%",
+        "kpi_label": "Labour cost per order",
+        "subs": [
+          {
+            "v": "+11%",
+            "k": "Orders per hour"
+          },
+          {
+            "v": "6 wks",
+            "k": "Time to result"
+          }
+        ],
+        "outcome": "Smarter shift planning cut cost per order by 18% in six weeks",
+        "note": "Measured against a four-week baseline at the same site, with volumes normalised for seasonality.",
+        "button": "Read the case study"
+      }
+    },
+    {
+      "id": "credibility-azure-horizon-01-01",
+      "content": {
+        "anchor": "trust",
+        "focal": "$42M raised",
+        "headline_rest": "and trusted by operators who can’t afford downtime.",
+        "cta": "Meet the team",
+        "b1_title": "Backed by long-term investors",
+        "b1_marks": [
+          "Fenwick",
+          "ORBIT",
+          "Saltmarsh",
+          "Kestrel",
+          "NOVA",
+          "Pinecrest"
+        ],
+        "b2_title": "Running inside leading operators",
+        "b2_marks": [
+          "Halden",
+          "CORVEL",
+          "Ostrava",
+          "Bramble",
+          "LUMEN",
+          "Tessaro"
+        ],
+        "b3_title": "Built by operators",
+        "b3_body": "Our team has run plants, depots and service networks. We build for the night shift, not the demo.",
+        "b4_title": "Secure by default",
+        "b4_body": "Your data stays in your environment. Every action is logged, permissioned and reversible.",
+        "b4_toggle": "Compliance details",
+        "b4_items": [
+          "SOC 2 Type II",
+          "ISO 27001",
+          "GDPR-ready data handling",
+          "Single sign-on & role-based access"
+        ]
+      }
+    },
+    {
+      "id": "press-azure-horizon-01-01",
+      "content": {
+        "anchor": "press",
+        "headline": "In the news",
+        "link": "See all",
+        "items": [
+          {
+            "pub": "The Ledger",
+            "title": "The quiet rise of embedded operations teams"
+          },
+          {
+            "pub": "Workline",
+            "title": "Why mid-size operators are skipping the big-bang rollout"
+          },
+          {
+            "pub": "Fieldnote",
+            "title": "Six weeks to measurable savings: inside one regional hub"
+          },
+          {
+            "pub": "The Ledger",
+            "title": "Operators bet on calm, auditable automation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer-azure-horizon-01-01",
+      "content": {
+        "anchor": "contact",
+        "brand": "Northline",
+        "headline": "Ready to see it in your operation?",
+        "cta": "Book a conversation",
+        "year": "2026",
+        "util": "v4.0.4",
+        "groups": [
+          {
+            "label": "Platform",
+            "links": [
+              "Operations",
+              "Insight",
+              "Automation",
+              "Control"
+            ]
+          },
+          {
+            "label": "Company",
+            "links": [
+              "About",
+              "Careers",
+              "Press",
+              "Contact"
+            ]
+          },
+          {
+            "label": "Resources",
+            "links": [
+              "Case studies",
+              "Guides",
+              "Security"
+            ]
+          },
+          {
+            "label": "Social",
+            "links": [
+              "LinkedIn",
+              "YouTube"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

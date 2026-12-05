@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "../tokens/dawn-ridge.css";
+
+/* Tailwind utilities mapped onto token variables. Theme keys use distinct names to avoid
+   self-referencing the token variables (e.g. font-head → --font-display). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-line: var(--border);
+  --color-on-accent: var(--on-accent);
+  --color-muted-on-accent: var(--muted-on-accent);
+  --color-muted-on-dark: var(--muted-on-dark);
+  --color-highlight: var(--highlight);
+  --font-head: var(--font-display);
+  --font-copy: var(--font-body);
+  --radius-tk-sm: var(--radius-sm);
+  --radius-tk-md: var(--radius-md);
+  --radius-tk-lg: var(--radius-lg);
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--shadow-float);
+  --ease-brand: var(--ease);
+}
+
+@utility wrap { max-width: 1200px; margin-inline: auto; padding-inline: 20px; @media (min-width: 900px) { padding-inline: 40px; } }
+@utility sec { position: relative; padding-block: 64px; @media (min-width: 900px) { padding-block: 112px; } }
+@utility h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -.025em; }
+@utility h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -.02em; }
+@utility h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2vw, 25px); line-height: 1.22; letter-spacing: -.01em; }
+@utility eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@utility dots { background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 16px 16px; }
+@utility grain {
+  position: relative; isolation: isolate;
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
