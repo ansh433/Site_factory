@@ -28,11 +28,12 @@ Gemini only PROPOSES fit. Opus DECIDES fit and owns `coverage.md`.
 
 | Status | Set by | Next owner does |
 |---|---|---|
-| `spec` | Human (after pasting spec.md) | Codex: generate assets. If spec says `ASSETS NEEDED: 0`, Codex sets `assets` directly. |
+| `spec` | Human (by committing spec.md) | Codex: generate assets. If spec says `ASSETS NEEDED: 0`, Codex sets `assets` directly. If the spec has no assets section, Codex sets `assets` and notes it; Opus adds art later. |
 | `assets` | Codex | Opus: extract primitives → new token set → compose theme → demos |
 | `built` | Opus | Human: review and approve |
 | `live` | Human | Opus: update coverage, nothing else |
 
+Any `sites/<name>/spec.md` with no row in `queue.md` counts as status `spec`: the first agent that sees it adds the row `| <name> | spec | codex |` (use the folder name).
 Each agent: process every row whose status is assigned to it, then move the row forward. Never skip a status. Never edit rows that belong to another owner.
 
 ## 4. Fixed lists (use exact slugs)

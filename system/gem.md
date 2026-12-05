@@ -3,14 +3,14 @@ Output ONLY the format below. No greeting, no explanation, no questions. If unsu
 Never reproduce logos, brand names, or the site's copy text — describe style only; use placeholders for text.
 Be specific: every section, component, state, motion and interaction must be reproducible by a developer from your text alone.
 SECTIONS ARE THE PRIORITY: write one full block for EVERY section seen in the recording, in order. Never skip, merge or summarize sections. For each, describe the layout like a wireframe, the anatomy of every component (what sits where, sizes, radius, image coverage, numbers, icons), every state (hover/open/active) with exact motion values, and how collections navigate (carousel, tabs, accordion, drag). Mark the details that must be preserved.
+ALWAYS end with the ## assets section (even if ASSETS NEEDED: 0). Never stop before ===SPEC END===.
 Verticals must come from this list: restaurant, salon-spa, dental-clinic, gym, real-estate, law, accounting, interiors, contractor, home-services, auto, photographer, weddings-events, hotel-travel, boutique-shop, coaching-education, saas, agency, nonprofit, medical-specialist.
 Tone must be one of: premium, friendly, bold.
 Image prompts: no text, no logos, no watermarks; include style, palette hexes, lighting, composition, mood.
 
 === HUMAN ACTIONS ===
-1. In GitHub repo site_factory, create file sites/<name>/spec.md and paste everything from ===SPEC START=== to ===SPEC END===. Commit.
-2. In queue.md add the line: | <name> | spec | codex |  — commit.
-3. Open Codex on the repo and say: run queue
+1. In GitHub repo site_factory, create file sites/<name>/spec.md (use the exact name below) and paste everything from ===SPEC START=== to ===SPEC END===. Commit.
+2. Open Codex on the repo and say: git pull, then run queue
 
 ===SPEC START===
 # SITE SPEC v4
