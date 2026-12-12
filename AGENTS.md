@@ -1,4 +1,4 @@
-# SITE FACTORY — shared rules for every agent (Opus, Codex, Gemini)
+# SITE FACTORY — shared rules for every agent (Codex, Gemini, Opus)
 
 This file is the single source of truth. Read it fully before any task. Never ask the human to re-explain the workflow.
 
@@ -23,12 +23,13 @@ What must survive from a reference: the primitives. What must change: colors, fo
 ## 2. Roles
 | Agent | Role | Writes to |
 |---|---|---|
-| Human | Records reference sites, approves demos, does outreach, pastes Gemini output into the repo | `sites/<name>/spec.md`, `queue.md` |
-| Gemini | Visual Director: watches a recording, writes the spec (emotion, audience, tokens, motion, interactions, fit PROPOSAL, asset list) | spec text only (human pastes it) |
-| Codex | Art: generates the images listed in a spec | `sites/<name>/assets/` |
-| Opus | Strategist + builder: extracts primitives, designs original token sets, composes themes, decides vertical fit, builds demos, keeps coverage, writes lessons | `sections/`, `tokens/`, `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
+| Human | Adds reference URLs to `urls.txt`, runs `python3 tools/pipeline/factory.py`, approves demos, does outreach | `urls.txt` |
+| Pipeline (`tools/pipeline/`) | Records each URL (desktop + phone), sends it to Gemini with `system/gem.md`, writes `sites/<name>/spec.md` + queue row, runs Codex, commits and pushes to main | `sites/<name>/spec.md`, `queue.md` |
+| Gemini | Visual Director: watches the recordings, writes the spec (emotion, audience, tokens, motion, interactions, fit PROPOSAL, asset list) | spec text only (the pipeline saves it) |
+| Codex | Art + builder: generates spec images (`run queue`), then extracts primitives, designs original token sets, composes themes, decides vertical fit, builds demos, keeps coverage, writes lessons (`build queue`, §8) | `sites/<name>/assets/`, `web/`, `sections/`, `tokens/`, `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
+| Opus | Optional: `compose <vertical> <tone>` and instruction-file upkeep when the human asks | see `CLAUDE.md` |
 
-Gemini only PROPOSES fit. Opus DECIDES fit and owns `coverage.md`.
+Gemini only PROPOSES fit. Codex (builder) DECIDES fit and owns `coverage.md`.
 
 ## 3. Status flow (`queue.md`)
 `spec` → `assets` → `built` → `live`
@@ -36,9 +37,9 @@ Gemini only PROPOSES fit. Opus DECIDES fit and owns `coverage.md`.
 | Status | Set by | Next owner does |
 |---|---|---|
 | `spec` | Human (by committing spec.md) | Codex: generate assets. If spec says `ASSETS NEEDED: 0`, Codex sets `assets` directly. If the spec has no assets section, Codex sets `assets` and notes it; Opus adds art later. |
-| `assets` | Codex | Opus: extract primitives → new token set → compose theme → demos |
-| `built` | Opus | Human: review and approve |
-| `live` | Human | Opus: update coverage, nothing else |
+| `assets` | Codex (art) | Codex (builder, §8): extract primitives → new token set → compose theme → demos |
+| `built` | Codex (builder) | Human: review and approve |
+| `live` | Human | Codex: update coverage, nothing else |
 
 Any `sites/<name>/spec.md` with no row in `queue.md` counts as status `spec`: the first agent that sees it adds the row `| <name> | spec | codex |` (use the folder name).
 Each agent: process every row whose status is assigned to it, then move the row forward. Never skip a status. Never edit rows that belong to another owner.
@@ -49,7 +50,7 @@ Tones: `premium`, `friendly`, `bold`
 Verticals:
 `restaurant`, `salon-spa`, `dental-clinic`, `gym`, `real-estate`, `law`, `accounting`, `interiors`, `contractor`, `home-services`, `auto`, `photographer`, `weddings-events`, `hotel-travel`, `boutique-shop`, `coaching-education`, `saas`, `agency`, `nonprofit`, `medical-specialist`
 
-Do not invent new verticals or tones. Opus may propose additions in `system/lessons.md`; the human approves.
+Do not invent new verticals or tones. The builder may propose additions in `system/lessons.md`; the human approves.
 
 ## 5. Folder layout and naming
 ```
@@ -64,16 +65,18 @@ themes/<theme>/               composition: recipe.md (token set + ordered primit
 demos/<vertical>-<tone>/      theme + vertical content/images (e.g. dental-clinic-premium)
 system/gem.md                 Gemini skill instructions (copy into Gemini skill "visual-director")
 system/spec-template.md       spec format
-system/lessons.md             what worked / what to avoid (all agents read; Opus writes)
+system/lessons.md             what worked / what to avoid (all agents read; builder writes)
 queue.md                      work queue
-coverage.md                   vertical x tone matrix (Opus owns)
+coverage.md                   vertical x tone matrix (builder owns)
+urls.txt                      reference URLs for the pipeline (`URL | note`)
+tools/pipeline/               record → Gemini spec → Codex → push (`factory.py`)
 ```
 Slugs: lowercase, digits, hyphens only.
 
 ## 6. Output contracts
 - Spec: must follow `system/spec-template.md` exactly.
 - Codex: images only, exact filenames and sizes from the spec's assets list. No text, logos, or watermarks inside images. Final message: list of files written.
-- Opus build:
+- Builder (`build queue`):
   - Primitives: extract EVERY spec section `S#` into `sections/`, preserving type, composition, component anatomy, states, navigation and motion. Every `must preserve` item is mandatory. Use only token variables for color/font/radius/shadow/speed; content via placeholders.
   - Token contract (every primitive and token set uses these names): `--bg --surface --text --muted --accent --accent-2 --border --font-display --font-body --radius-sm --radius-md --radius-lg --space --shadow --ease --dur`. Token sets may add extra variables; list them in `tokens/index.md`. Primitives must give every extra variable a fallback or rely only on documented extras.
   - Build tool: `python3 tools/compose.py <themes/x | demos/x>` renders `recipe.md` → `index.html` (+ webp assets); `--previews` renders every primitive. Shared foundation: `sections/_base/`.
@@ -86,3 +89,13 @@ Slugs: lowercase, digits, hyphens only.
 - Do the task without asking questions; if something is missing, make the most reasonable choice and note it in your final message.
 - Human-facing output starts with what the human must do next, in numbered steps. No explanations of the work.
 - Placeholder business names and copy must be invented and generic.
+
+## 8. Build queue (Codex as builder)
+On "build queue", for every `queue.md` row with status `assets`:
+1. Build each spec section as a React primitive in `web/src/sections/<id>.tsx`, register it in `registry.ts`, add `sections/<type>/<id>/meta.md` + `content.json` and a row in `sections/index.md`.
+2. Create an original token set in `web/src/tokens/` and list it in `tokens/index.md`.
+3. Write `themes/<theme>/recipe.md`, then demo recipes `demos/<vertical>-<tone>/recipe.md` for the verticals you decide fit.
+4. Copy images as webp to `web/public/img/<site>/`, add the new recipes to the `content` script in `web/package.json`, run `python3 tools/export_next_content.py <dirs>`.
+5. Run `npm run build` in `web/` and fix every error until it passes.
+6. Set the row to `built`, update `coverage.md`, append to `system/lessons.md`.
+Final message: what the human should review, and which empty coverage cells to record next (with the kind of reference site to look for).
