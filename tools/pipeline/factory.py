@@ -53,10 +53,7 @@ def main() -> None:
         return
 
     for prompt in CODEX_PROMPTS:
-        # network on: next/font downloads Google Fonts during `npm run build`
-        _run(["codex", "exec", "--full-auto",
-              "-c", "sandbox_workspace_write.network_access=true",
-              "--cd", str(REPO_ROOT), prompt])
+        _run(_codex_command(prompt))
 
     if not args.no_push:
         _commit_and_push(new_sites)
@@ -84,6 +81,19 @@ def _write_specs_for_new_urls() -> list[str]:
         lines[index] = f"# done {date.today()} -> {name} | {stripped}"
         URLS_PATH.write_text("\n".join(lines) + "\n")
     return names
+
+
+def _codex_command(prompt: str) -> list[str]:
+    """Model and effort come from .env; unset means your ~/.codex/config.toml defaults."""
+    command = ["codex", "exec", "--full-auto",
+               # network on: next/font downloads Google Fonts during `npm run build`
+               "-c", "sandbox_workspace_write.network_access=true",
+               "--cd", str(REPO_ROOT)]
+    if model := os.environ.get("CODEX_MODEL"):
+        command += ["--model", model]
+    if effort := os.environ.get("CODEX_REASONING_EFFORT"):
+        command += ["-c", f'model_reasoning_effort="{effort}"']
+    return command + [prompt]
 
 
 def _commit_and_push(new_sites: list[str]) -> None:

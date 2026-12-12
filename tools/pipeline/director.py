@@ -20,6 +20,7 @@ SITES_DIR = REPO_ROOT / "sites"
 
 DEFAULT_MODEL = "gemini-flash-latest"
 MAX_OUTPUT_TOKENS = 32_768
+MAX_CONTINUATIONS = 3  # if a spec is cut off, ask Gemini to carry on this many times
 FILE_POLL_SECONDS = 3
 SPEC_PATTERN = re.compile(r"===SPEC START===.*?===SPEC END===", re.S)
 
@@ -38,17 +39,16 @@ def write_spec(recordings: dict[str, Path], url: str, note: str | None, raw_outp
         _upload_and_wait(client, recordings["phone_video"]),
         _upload_and_wait(client, recordings["desktop_screenshot"]),
         _upload_and_wait(client, recordings["phone_screenshot"]),
-        _request_text(url, note),
+        _request_text(url, note, recordings.get("styles")),
     ]
-    response = client.models.generate_content(
+    chat = client.chats.create(
         model=model,
-        contents=inputs,
         config=types.GenerateContentConfig(
             system_instruction=GEM_PATH.read_text(),
             max_output_tokens=MAX_OUTPUT_TOKENS,
         ),
     )
-    answer = response.text or ""
+    answer = _complete_answer(chat, inputs)
     raw_output_path.write_text(answer)  # kept locally for debugging a bad spec
 
     spec_match = SPEC_PATTERN.search(answer)
@@ -63,15 +63,29 @@ def write_spec(recordings: dict[str, Path], url: str, note: str | None, raw_outp
     return name
 
 
-def _request_text(url: str, note: str | None) -> str:
+def _complete_answer(chat, inputs: list) -> str:
+    """Send the request; if the answer stops before ===SPEC END===, ask it to continue."""
+    answer = chat.send_message(inputs).text or ""
+    for _ in range(MAX_CONTINUATIONS):
+        if "===SPEC END===" in answer:
+            break
+        print("   spec was cut off, asking Gemini to continue...")
+        answer += chat.send_message(
+            "Continue exactly where you stopped. No repetition, no preamble."
+        ).text or ""
+    return answer
+
+
+def _request_text(url: str, note: str | None, styles_path: Path | None) -> str:
     lines = [
         "Attached: (1) desktop recording 1440x900, (2) phone recording 390x844,",
         "(3) desktop full-page screenshot, (4) phone full-page screenshot. Same site.",
-        "Use the phone recording and screenshot for every 'mobile' line.",
         f"URL: {url}",
     ]
     if note:
         lines.append(f"Notes: {note}")
+    if styles_path and styles_path.exists():
+        lines += ["", "MEASURED STYLES (desktop, from the live CSS):", styles_path.read_text()]
     return "\n".join(lines)
 
 

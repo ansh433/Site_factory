@@ -7,7 +7,7 @@ Build a library of ORIGINAL website themes, re-skinned into demos for 20 busines
 Reference sites are inspiration for style, motion and feeling only. Never copy their logos, brand names, copy text, or images.
 
 ## 1b. Architecture: three layers (never mix them)
-1. **Primitives** (`sections/`): one reusable section each (FAQ, hero, card carousel…). They preserve structure, component anatomy, states, navigation and motion from the spec. They are styled ONLY through CSS variables (tokens) and hold no hard-coded colors, fonts or copy.
+1. **Primitives** (`sections/`): one reusable section each (FAQ, hero, card carousel…). They preserve structure, component anatomy, states and navigation from the spec; motion is added by the builder (§8). They are styled ONLY through CSS variables (tokens) and hold no hard-coded colors, fonts or copy.
 2. **Tokens** (`tokens/`): swappable skins (palette, fonts, radius, spacing, shadow, motion speed). They are ORIGINAL: never reuse a reference site's exact palette or font pairing.
 3. **Compositions** (`themes/`, `demos/`): a theme = one token set + an ordered list of primitives (they may come from different references). A demo = a theme + vertical content and images.
 
@@ -25,7 +25,7 @@ What must survive from a reference: the primitives. What must change: colors, fo
 |---|---|---|
 | Human | Adds reference URLs to `urls.txt`, runs `python3 tools/pipeline/factory.py`, approves demos, does outreach | `urls.txt` |
 | Pipeline (`tools/pipeline/`) | Records each URL (desktop + phone), sends it to Gemini with `system/gem.md`, writes `sites/<name>/spec.md` + queue row, runs Codex, commits and pushes to main | `sites/<name>/spec.md`, `queue.md` |
-| Gemini | Visual Director: watches the recordings, writes the spec (emotion, audience, tokens, motion, interactions, fit PROPOSAL, asset list) | spec text only (the pipeline saves it) |
+| Gemini | Visual Director: watches the recordings, writes the spec (emotion, audience, tokens, structure, states, fit PROPOSAL, asset list; no motion) | spec text only (the pipeline saves it) |
 | Codex | Art + builder: generates spec images (`run queue`), then extracts primitives, designs original token sets, composes themes, decides vertical fit, builds demos, keeps coverage, writes lessons (`build queue`, §8) | `sites/<name>/assets/`, `web/`, `sections/`, `tokens/`, `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
 | Opus | Optional: `compose <vertical> <tone>` and instruction-file upkeep when the human asks | see `CLAUDE.md` |
 
@@ -36,7 +36,7 @@ Gemini only PROPOSES fit. Codex (builder) DECIDES fit and owns `coverage.md`.
 
 | Status | Set by | Next owner does |
 |---|---|---|
-| `spec` | Human (by committing spec.md) | Codex: generate assets. If spec says `ASSETS NEEDED: 0`, Codex sets `assets` directly. If the spec has no assets section, Codex sets `assets` and notes it; Opus adds art later. |
+| `spec` | Pipeline (or human) | Codex (`run queue`): create the site's original token set (§8 step 2), then generate assets in that palette. If spec says `ASSETS NEEDED: 0`, Codex sets `assets` directly. If the spec has no assets section, Codex sets `assets` and notes it; the builder adds art later. |
 | `assets` | Codex (art) | Codex (builder, §8): extract primitives → new token set → compose theme → demos |
 | `built` | Codex (builder) | Human: review and approve |
 | `live` | Human | Codex: update coverage, nothing else |
@@ -75,14 +75,14 @@ Slugs: lowercase, digits, hyphens only.
 
 ## 6. Output contracts
 - Spec: must follow `system/spec-template.md` exactly.
-- Codex: images only, exact filenames and sizes from the spec's assets list. No text, logos, or watermarks inside images. Final message: list of files written.
+- Codex art (`run queue`): first create the site's original token set (§8 step 2), then generate the images in the spec's assets list with exact filenames and sizes. Spec image prompts carry no colors: append the new token set's palette (hexes + roles) and mood to every prompt so all images match the skin. No text, logos, or watermarks inside images. Final message: list of files written.
 - Builder (`build queue`):
-  - Primitives: extract EVERY spec section `S#` into `sections/`, preserving type, composition, component anatomy, states, navigation and motion. Every `must preserve` item is mandatory. Use only token variables for color/font/radius/shadow/speed; content via placeholders.
+  - Primitives: extract EVERY spec section `S#` into `sections/`, preserving type, composition, component anatomy, states and navigation (motion: §8 step 5). Every `must preserve` item is mandatory. Use only token variables for color/font/radius/shadow/speed; content via placeholders.
   - Token contract (every primitive and token set uses these names): `--bg --surface --text --muted --accent --accent-2 --border --font-display --font-body --radius-sm --radius-md --radius-lg --space --shadow --ease --dur`. Token sets may add extra variables; list them in `tokens/index.md`. Primitives must give every extra variable a fallback or rely only on documented extras.
   - Build tool: `python3 tools/compose.py <themes/x | demos/x>` renders `recipe.md` → `index.html` (+ webp assets); `--previews` renders every primitive. Shared foundation: `sections/_base/`.
   - Tokens: each new reference gets at least one ORIGINAL token set that keeps the reference's emotion but not its exact colors or fonts.
   - Themes and demos: one route each in `web/` (static export), mobile responsive, respects reduced motion (`MotionConfig reducedMotion="user"` + no looping widgets). A theme may mix primitives from different sources.
-  - Every global interaction `G#` and component state must be implemented, or listed in `system/lessons.md` as skipped with a reason.
+  - Every global element `G#` and component state must be implemented, or listed in `system/lessons.md` as skipped with a reason.
 
 ## 7. Rules for every agent
 - Read `system/lessons.md` before working.
@@ -93,9 +93,10 @@ Slugs: lowercase, digits, hyphens only.
 ## 8. Build queue (Codex as builder)
 On "build queue", for every `queue.md` row with status `assets`:
 1. Build each spec section as a React primitive in `web/src/sections/<id>.tsx`, register it in `registry.ts`, add `sections/<type>/<id>/meta.md` + `content.json` and a row in `sections/index.md`.
-2. Create an original token set in `web/src/tokens/` and list it in `tokens/index.md`.
+2. Token set: use the one created in `run queue` (if missing, create an original set in `web/src/tokens/` and list it in `tokens/index.md`).
 3. Write `themes/<theme>/recipe.md`, then demo recipes `demos/<vertical>-<tone>/recipe.md` for the verticals you decide fit.
 4. Copy images as webp to `web/public/img/<site>/`, add the new recipes to the `content` script in `web/package.json`, run `python3 tools/export_next_content.py <dirs>`.
-5. Run `npm run build` in `web/` and fix every error until it passes.
-6. Set the row to `built`, update `coverage.md`, append to `system/lessons.md`.
+5. Motion: specs describe no motion. Add it with the installed motion skills (Emil Kowalski's) wherever it helps the section's purpose and the site's emotion; less is better. Use `motion/react`, honor reduced motion.
+6. Run `npm run build` in `web/` and fix every error until it passes.
+7. Set the row to `built`, update `coverage.md`, append to `system/lessons.md`.
 Final message: what the human should review, and which empty coverage cells to record next (with the kind of reference site to look for).
