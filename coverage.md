@@ -11,7 +11,7 @@ Cell = theme slug filling that slot, or `—` if empty. Empty cells decide what 
 | real-estate | — | — | — |
 | law | — | — | — |
 | accounting | dawn-ridge-01 | — | — |
-| interiors | — | — | — |
+| interiors | cinder-gallery-01 | — | — |
 | contractor | — | — | — |
 | home-services | — | — | — |
 | auto | — | — | — |

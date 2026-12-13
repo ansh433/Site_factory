@@ -85,7 +85,7 @@ def _write_specs_for_new_urls() -> list[str]:
 
 def _codex_command(prompt: str) -> list[str]:
     """Model and effort come from .env; unset means your ~/.codex/config.toml defaults."""
-    command = ["codex", "exec", "--full-auto",
+    command = ["codex", "exec", "--sandbox", "workspace-write",
                # network on: next/font downloads Google Fonts during `npm run build`
                "-c", "sandbox_workspace_write.network_access=true",
                "--cd", str(REPO_ROOT)]

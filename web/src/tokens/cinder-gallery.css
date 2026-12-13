@@ -1,0 +1,22 @@
+/* cinder-gallery — premium — refined architectural precision with warm mineral restraint. */
+[data-tokens="cinder-gallery"] {
+  --bg: #F3F0EA;
+  --surface: #FBFAF7;
+  --text: #242321;
+  --muted: #6E6961;
+  --accent: #A85F43;
+  --accent-2: #2F4A4A;
+  --border: rgba(36, 35, 33, .16);
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --space: 8px;
+  --shadow: none;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --dur: 520ms;
+  --surface-deep: #DED8CE;
+  --on-accent: #FBFAF7;
+  --muted-on-dark: #C9C1B5;
+}

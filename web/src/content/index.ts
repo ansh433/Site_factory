@@ -2,6 +2,8 @@ import theme from "./dawn-ridge-01.json";
 import saas from "./saas-premium.json";
 import accounting from "./accounting-premium.json";
 import agency from "./agency-premium.json";
+import interiors from "./interiors-premium.json";
+import cinderGallery from "./cinder-gallery-01.json";
 
 export type SectionData = { id: string; content: Record<string, any> };
 export type Page = {
@@ -9,5 +11,5 @@ export type Page = {
   images: Record<string, string>; sections: SectionData[];
 };
 
-export const pages: Page[] = [theme, saas, accounting, agency] as unknown as Page[];
+export const pages: Page[] = [theme, saas, accounting, agency, cinderGallery, interiors] as unknown as Page[];
 export const getPage = (slug: string) => pages.find((p) => p.slug === slug);

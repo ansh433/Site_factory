@@ -1,3 +1,5 @@
 # One reference site per line:  URL | optional note for Gemini (vertical, tone, what you liked)
 # The pipeline marks each line "# done <date> -> <site name>" after its spec is written.
-https://example.com | liked the hero motion; aim for dental-clinic, friendly
+# done 2026-12-13 -> architectural-surfaces-ceragres | https://ceragres.ca | liked the clean simple look , good typography and images and text content, suitable for a small business needing to display images
+
+https://orionedits.com | liked the avatar thing, our one will have a different one, liked the mobile representation of different output with consistent video

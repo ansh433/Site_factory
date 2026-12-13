@@ -1,0 +1,163 @@
+{
+  "slug": "cinder-gallery-01",
+  "title": "Atelier Matière — architectural surfaces",
+  "description": "Architectural tile, stone and finish materials for spaces with lasting presence.",
+  "tokens": "cinder-gallery",
+  "images": {
+    "hero": "/img/architectural-surfaces-ceragres/hero-cotto-bathroom.webp",
+    "project1": "/img/architectural-surfaces-ceragres/project-residence-terracotta.webp",
+    "project2": "/img/architectural-surfaces-ceragres/project-aquatic-complex.webp",
+    "project3": "/img/architectural-surfaces-ceragres/project-transport-centre.webp",
+    "project4": "/img/architectural-surfaces-ceragres/project-royalmount-mall.webp",
+    "category1": "/img/architectural-surfaces-ceragres/category-carreaux-tile.webp",
+    "category2": "/img/architectural-surfaces-ceragres/category-comptoirs-countertops.webp",
+    "category3": "/img/architectural-surfaces-ceragres/category-plomberie-fixtures.webp",
+    "category4": "/img/architectural-surfaces-ceragres/category-installation-tools.webp",
+    "category5": "/img/architectural-surfaces-ceragres/category-facade-cladding.webp",
+    "category6": "/img/architectural-surfaces-ceragres/category-piscine-pools.webp"
+  },
+  "sections": [
+    {
+      "id": "nav-architectural-surfaces-ceragres-01-01",
+      "content": {
+        "brand": "Atelier Matière",
+        "links": [
+          {
+            "label": "Projets",
+            "href": "#projects"
+          },
+          {
+            "label": "Notre offre",
+            "href": "#offer"
+          },
+          {
+            "label": "Showrooms",
+            "href": "#contact"
+          },
+          {
+            "label": "À propos",
+            "href": "#contact"
+          }
+        ],
+        "cta": "Parler à un expert",
+        "cta_href": "#contact"
+      }
+    },
+    {
+      "id": "hero-architectural-surfaces-ceragres-01-01",
+      "content": {
+        "badge": "Collection terre cuite",
+        "headline": "Concrétiser\nvos idées",
+        "manifesto": "Depuis 1990, nous réunissons des surfaces choisies et un savoir-faire de fabrication pour donner une présence durable aux espaces d'exception.",
+        "cta": "Découvrir notre histoire",
+        "cta_href": "#contact"
+      }
+    },
+    {
+      "id": "gallery-architectural-surfaces-ceragres-01-01",
+      "content": {
+        "headline": "Nos projets",
+        "link": "Voir tout",
+        "projects": [
+          {
+            "category": "Résidentiel",
+            "year": "2024",
+            "location": "Montréal",
+            "name": "Résidence Terra",
+            "image": "project1",
+            "alt": "Contemporary kitchen with terracotta tiled island"
+          },
+          {
+            "category": "Aquatique",
+            "year": "2023",
+            "location": "Québec",
+            "name": "Complexe Nord",
+            "image": "project2",
+            "alt": "Large indoor swimming complex with cyan pool"
+          },
+          {
+            "category": "Institutionnel",
+            "year": "2023",
+            "location": "Laval",
+            "name": "Centre Transit",
+            "image": "project3",
+            "alt": "Modern transport facility with yellow cladding"
+          },
+          {
+            "category": "Commercial",
+            "year": "2022",
+            "location": "Toronto",
+            "name": "Royalmount",
+            "image": "project4",
+            "alt": "Luxury retail atrium under a glass skylight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "services-architectural-surfaces-ceragres-01-01",
+      "content": {
+        "headline": "Notre offre",
+        "categories": [
+          {
+            "title": "Carreaux",
+            "image": "category1",
+            "alt": "Cream and taupe ceramic floor tiles"
+          },
+          {
+            "title": "Comptoirs",
+            "image": "category2",
+            "alt": "Dark veined marble countertop"
+          },
+          {
+            "title": "Fine plomberie",
+            "image": "category3",
+            "alt": "Minimalist dark bathroom vanity"
+          },
+          {
+            "title": "Produits d'installation",
+            "image": "category4",
+            "alt": "Professional tile installation tools"
+          },
+          {
+            "title": "Façade",
+            "image": "category5",
+            "alt": "Modular yellow architectural cladding"
+          },
+          {
+            "title": "Piscine",
+            "image": "category6",
+            "alt": "Pool coping and clear turquoise water"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact-architectural-surfaces-ceragres-01-01",
+      "content": {
+        "links": [
+          "Showrooms",
+          "Atelier de pierre",
+          "Programme pro",
+          "À propos",
+          "Carrières"
+        ],
+        "inquiryTitle": "Pour toutes questions sur nos produits et services",
+        "newsletterTitle": "Recevoir nos nouvelles",
+        "submit": "M'abonner"
+      }
+    },
+    {
+      "id": "footer-architectural-surfaces-ceragres-01-01",
+      "content": {
+        "brand": "Atelier Matière",
+        "links": [
+          "Confidentialité",
+          "Témoins",
+          "Conditions de vente"
+        ],
+        "copyright": "© 2026 Atelier Matière"
+      }
+    }
+  ]
+}

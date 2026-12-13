@@ -12,3 +12,9 @@
 | credibility-azure-horizon-01-01 | credibility | supporting | premium | azure-horizon-01 S7 | Inset dark dot-grid monolith; focal bright figure + muted headline + CTA; 4 hairline blocks (investor marks, client marks, pedigree, security) with chevron accordion. |
 | press-azure-horizon-01-01 | press | utility | premium | azure-horizon-01 S8 | Split header; horizontal scroll-snap track of tall press cards (80% peek mobile, 3-up desktop, mouse drag); publication mark centered top, headline, ↗ bottom-right; rounded bottom edge over footer. |
 | footer-azure-horizon-01-01 | footer | supporting | premium | azure-horizon-01 S9 | Accent canvas crowned by painterly clouds and dot texture; 2-line H2 + signature CTA; 4-col sitemap; hairline legal bar with brand, ©, faint utility code, uppercase links. |
+| nav-architectural-surfaces-ceragres-01-01 | nav | utility | premium | architectural-surfaces-ceragres G1/G2 | Transparent/solid responsive header, mobile menu, cookie consent dialog. |
+| hero-architectural-surfaces-ceragres-01-01 | hero | signature | premium | architectural-surfaces-ceragres S1 | Full-bleed tiled bathroom, giant uppercase headline, material teaser and manifesto CTA. |
+| gallery-architectural-surfaces-ceragres-01-01 | gallery | signature | premium | architectural-surfaces-ceragres S2 | 2x2 project grid with image, mono metadata, title and square arrow action. |
+| services-architectural-surfaces-ceragres-01-01 | services | supporting | premium | architectural-surfaces-ceragres S3 | Six square image categories with centered mono labels. |
+| contact-architectural-surfaces-ceragres-01-01 | form/nav | utility | premium | architectural-surfaces-ceragres S4/S5 | Quick links strip plus inquiry/newsletter split block and form states. |
+| footer-architectural-surfaces-ceragres-01-01 | footer | utility | premium | architectural-surfaces-ceragres S6/G3 | Editorial mark, legal row, language toggle and accessibility widget. |

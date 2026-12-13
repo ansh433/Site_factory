@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "content": "python3 ../tools/export_next_content.py ../themes/dawn-ridge-01 ../demos/saas-premium ../demos/accounting-premium ../demos/agency-premium"
+    "content": "cd .. && python3 tools/export_next_content.py themes/dawn-ridge-01 demos/saas-premium demos/accounting-premium demos/agency-premium themes/cinder-gallery-01 demos/interiors-premium"
   },
   "dependencies": {
     "motion": "^12.23.0",

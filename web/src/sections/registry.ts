@@ -10,6 +10,12 @@ import CaseStudy from "./case-study-azure-horizon-01-01";
 import Credibility from "./credibility-azure-horizon-01-01";
 import Press from "./press-azure-horizon-01-01";
 import Footer from "./footer-azure-horizon-01-01";
+import ArchitecturalNav from "./nav-architectural-surfaces-ceragres-01-01";
+import ArchitecturalHero from "./hero-architectural-surfaces-ceragres-01-01";
+import ArchitecturalGallery from "./gallery-architectural-surfaces-ceragres-01-01";
+import ArchitecturalServices from "./services-architectural-surfaces-ceragres-01-01";
+import ArchitecturalContact from "./contact-architectural-surfaces-ceragres-01-01";
+import ArchitecturalFooter from "./footer-architectural-surfaces-ceragres-01-01";
 
 export const registry: Record<string, ComponentType<{ c: any }>> = {
   "nav-azure-horizon-01-01": Nav,
@@ -22,4 +28,10 @@ export const registry: Record<string, ComponentType<{ c: any }>> = {
   "credibility-azure-horizon-01-01": Credibility,
   "press-azure-horizon-01-01": Press,
   "footer-azure-horizon-01-01": Footer,
+  "nav-architectural-surfaces-ceragres-01-01": ArchitecturalNav,
+  "hero-architectural-surfaces-ceragres-01-01": ArchitecturalHero,
+  "gallery-architectural-surfaces-ceragres-01-01": ArchitecturalGallery,
+  "services-architectural-surfaces-ceragres-01-01": ArchitecturalServices,
+  "contact-architectural-surfaces-ceragres-01-01": ArchitecturalContact,
+  "footer-architectural-surfaces-ceragres-01-01": ArchitecturalFooter,
 };
