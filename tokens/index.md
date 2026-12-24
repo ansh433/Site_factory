@@ -1,4 +1,4 @@
-# Token sets (owned by Opus) — original skins, never a reference's exact palette/fonts
+# Token sets (owned by the builder) — one per reference, built by AGENTS.md §9
 
 | token set | tone | emotion | display / body fonts | used by themes |
 |---|---|---|---|---|

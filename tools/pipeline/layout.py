@@ -7,19 +7,13 @@ from playwright.sync_api import Page
 
 MAX_ITEMS_PER_SECTION = 140
 
-MEASURE_LAYOUT_JS = r"""
-(maxItems) => {
-  const boxOf = (el) => {
-    const b = el.getBoundingClientRect();
-    return { x: Math.round(b.left), y: Math.round(b.top + scrollY), w: Math.round(b.width), h: Math.round(b.height) };
-  };
+# Numbers the sections (data-factory-section), so layout, design and assets all name the same section.
+MARK_SECTIONS_JS = r"""
+() => {
   const visible = (el) => {
     const b = el.getBoundingClientRect(), s = getComputedStyle(el);
     return b.width > 1 && b.height > 1 && s.visibility !== 'hidden' && s.display !== 'none';
   };
-  const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) =>
-    v && v !== 'none' && v !== 'normal' && v !== '0px' && v !== 'rgba(0, 0, 0, 0)' && v !== 'static'));
-
   // Elements with display: contents (Astro islands, some React wrappers) have no box; use what is inside them.
   const childrenOf = (el) => [...el.children].flatMap(k => getComputedStyle(k).display === 'contents' ? childrenOf(k) : [k]);
 
@@ -36,6 +30,24 @@ MEASURE_LAYOUT_JS = r"""
     const isOffscreenDrawer = b.left >= innerWidth || b.right <= 0;
     return el !== document.body && b.height > 24 && !isOffscreenDrawer;
   });
+  sections.forEach((el, i) => { el.dataset.factorySection = i + 1; });
+}
+"""
+
+MEASURE_LAYOUT_JS = r"""
+(maxItems) => {
+  const boxOf = (el) => {
+    const b = el.getBoundingClientRect();
+    return { x: Math.round(b.left), y: Math.round(b.top + scrollY), w: Math.round(b.width), h: Math.round(b.height) };
+  };
+  const visible = (el) => {
+    const b = el.getBoundingClientRect(), s = getComputedStyle(el);
+    return b.width > 1 && b.height > 1 && s.visibility !== 'hidden' && s.display !== 'none';
+  };
+  const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) =>
+    v && v !== 'none' && v !== 'normal' && v !== '0px' && v !== 'rgba(0, 0, 0, 0)' && v !== 'static'));
+
+  const sections = [...document.querySelectorAll('[data-factory-section]')];
 
   const describe = (el) => {
     const s = getComputedStyle(el);
@@ -50,10 +62,10 @@ MEASURE_LAYOUT_JS = r"""
     return {
       kind: isMedia ? tag : isControl ? 'control' : ownText ? 'text' : 'panel', tag, ...boxOf(el),
       ...(ownText && { chars: ownText.length, lines: lineHeight > 0 ? Math.max(1, Math.round(innerHeightPx / lineHeight)) : 0,
-        font: `${s.fontWeight} ${s.fontSize}/${s.lineHeight}`, align: s.textAlign,
+        font: `${s.fontWeight} ${s.fontSize}/${s.lineHeight}`, align: s.textAlign, family: s.fontFamily.split(',')[0].replace(/["']/g, ''), color: s.color,
         ...compact({ tracking: s.letterSpacing, case: s.textTransform }) }),
-      ...compact({ radius: s.borderRadius, padding: s.padding, shadow: s.boxShadow, position: s.position,
-        border: parseFloat(s.borderTopWidth) > 0 ? `${s.borderTopWidth} ${s.borderTopStyle}` : '',
+      ...compact({ background: s.backgroundImage.includes('gradient') ? s.backgroundImage.slice(0, 160) : s.backgroundColor, radius: s.borderRadius, padding: s.padding, shadow: s.boxShadow, position: s.position,
+        border: parseFloat(s.borderTopWidth) > 0 ? `${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor}` : '',
         fit: isMedia ? s.objectFit : '' }),
     };
   };
@@ -65,7 +77,7 @@ MEASURE_LAYOUT_JS = r"""
       const items = [...el.querySelectorAll('*')].filter(k => visible(k) && !k.closest('svg svg, svg > *'));
       const described = items.map(describe).filter(Boolean);
       return { order: i + 1, tag: el.tagName.toLowerCase(), ...boxOf(el),
-        ...compact({ position: s.position, padding: s.padding, display: s.display, gap: s.gap }),
+        ...compact({ background: s.backgroundImage !== 'none' ? s.backgroundImage.replace(/url\([^)]*\)/g, 'image').slice(0, 160) : s.backgroundColor, position: s.position, padding: s.padding, display: s.display, gap: s.gap }),
         items: described.slice(0, maxItems), ...(described.length > maxItems && { items_left_out: described.length - maxItems }) };
     }),
   };
@@ -73,5 +85,10 @@ MEASURE_LAYOUT_JS = r"""
 """
 
 
+def mark_sections(page: Page) -> None:
+    page.evaluate(MARK_SECTIONS_JS)
+
+
 def measure_layout(page: Page) -> dict:
+    mark_sections(page)
     return page.evaluate(MEASURE_LAYOUT_JS, MAX_ITEMS_PER_SECTION)

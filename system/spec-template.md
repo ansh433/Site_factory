@@ -17,10 +17,11 @@ reusable for: <what must change for other verticals: imagery, copy, colors>
 not for: <verticals where this would feel wrong>
 ## story (emotional flow top→bottom)
 S1 → <what visitor feels/learns> … SN → <final push>
-## tokens (from MEASURED STYLES when given; "~" only for values not in it)
-colors: bg #, surface #, text #, muted #, accent #, accent2 #, border #  (+ role of each)
-fonts: display <font + closest Google Font>, body <font + closest Google Font>, weights, letter-spacing, case
-type-scale(px): h1/h2/h3/body/small, desktop and phone
+## tokens (from design-phone.json; "~" only for values not in it)
+colors: bg #, surface #, text #, muted #, accent #, accent2 #, border #  (+ role and share of the page of each)
+color balance: <1 line: how much is neutral, dark, brand colour, imagery, and where the brand colour appears>
+fonts: display <font, loaded from, free? + closest free match>, body <same>, mono <same or none>
+text styles (one line each, biggest first): <name> | family | phone px / desktop px | weight | line height | tracking em | case | color | used for
 radius(px), spacing-unit(px), max-width(px), grid(columns/gap), density(airy/balanced/dense)
 shadows, borders, textures/gradients, image treatment (crop, filters, masks)
 ## global elements (site-wide)
@@ -44,6 +45,7 @@ must preserve: <2–5 details that make this section recognizable and must be re
 ## microdetails
 <non-motion signature details: sticky elements, counters, marquees, badges, textures, cursor style, easter eggs>
 ## assets
-ASSETS NEEDED: <n>
-A1 | filename | type(photo/illustration/icon/bg/texture) | where(S#/C#) | size px | aspect | mood | description | image prompt (no hex colors, no palette words: the builder adds the site's own palette)
+look: <one style line shared by every image: light, lens, colour grade, materials>
+ASSETS NEEDED: <n, at most 20>
+A1 | filename | replaces (R##, R##…) | type(photo/illustration/3D/texture) | where(S#/C#) | size px (2x its box) | aspect | subject and framing | light, background, finish | image prompt (no hex colors, no palette words: the builder adds the site's own palette)
 ===SPEC END===

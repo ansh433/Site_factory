@@ -1,7 +1,7 @@
 """Codex as Visual Director: screenshots and measurements in, sites/<name>/spec.md + queue row out.
 
 Codex reads images, not video, so it gets the page as screen-by-screen screenshots
-plus the measured layout and styles. Motion skips the spec: motion.json goes straight
+plus the measured layout, colours, typography and assets. Motion skips the spec: motion.json goes straight
 to the build step. Rules for the spec live in system/gem.md.
 """
 
@@ -44,8 +44,9 @@ def write_spec(recording: Recording, url: str, note: str | None, raw_output_path
     site_dir = SITES_DIR / name
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "spec.md").write_text(spec_text + "\n")
-    shutil.copy(recording.motion, site_dir / "motion.json")
-    shutil.copy(recording.phone_layout, site_dir / "layout-phone.json")
+    for measurement in (recording.phone_layout, recording.phone_design, recording.desktop_design,
+                        recording.phone_assets, recording.motion):
+        shutil.copy(measurement, site_dir / measurement.name)
     _add_queue_row(name)
     return name
 
@@ -60,9 +61,10 @@ def _request_text(recording: Recording, url: str, note: str | None) -> str:
         image_list,
         "",
         "Read these measurements first; they are ground truth:",
-        f"- {_relative(recording.phone_layout)}: every phone section and the exact box of each item",
-        f"- {_relative(recording.phone_styles)}: MEASURED STYLES, phone",
-        f"- {_relative(recording.desktop_styles)}: MEASURED STYLES, desktop",
+        f"- {_relative(recording.phone_design)}: phone colours by visible area, fonts, every text style, buttons",
+        f"- {_relative(recording.phone_assets)}: every image and video (R01, R02… match the asset sheets)",
+        f"- {_relative(recording.phone_layout)}: every phone section, the exact box and colours of each item",
+        f"- {_relative(recording.desktop_design)}: the same colour and type measurements on desktop",
         "",
         f"URL: {url}",
     ]

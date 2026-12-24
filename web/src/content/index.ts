@@ -9,6 +9,7 @@ export type SectionData = { id: string; content: Record<string, any> };
 export type Page = {
   slug: string; title: string; description: string; tokens: string;
   images: Record<string, string>; sections: SectionData[];
+  brand?: { accent: string; onAccent: string };
 };
 
 export const pages: Page[] = [theme, saas, accounting, agency, cinderGallery, interiors] as unknown as Page[];
