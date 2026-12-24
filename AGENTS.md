@@ -101,7 +101,7 @@ On "build queue", for every `queue.md` row with status `assets`:
 5. Motion: `sites/<name>/motion.json` is ground truth. Reproduce every movement in it; do not add, drop or restyle any.
    - `movements` is grouped by trigger: `load`, `scroll`, then one group per press or swipe (`menu-open`, `accordion-1`, `carousel-1`…). Match elements by `page_y` + `size` against `layout-phone.json`.
    - Copy `changes`, `duration_ms`, `delay_ms`, `easing`, `stagger_ms` (between `siblings`) and `starts_when_top_at` exactly. `~` marks a fitted value: use it, rounded to the nearest sensible number.
-   - `behaviour`: `scroll-linked` = tie to scroll position over `scroll_range_px` (`useScroll`), never a timed animation; `loops` = keep running at `speed_per_second` (or `duration_ms`).
+   - `behaviour`: `scroll-linked` = tie to scroll position from `from_scroll_y` to `to_scroll_y` (`useScroll`), never a timed animation; siblings start `stagger_scroll_px` apart; `loops` = keep running at `speed_per_second` (or `duration_ms`).
    - `controls.carousels`: match type, snap, slides visible, gap and how far one swipe moves.
    - Use `motion/react`, honor reduced motion. Only when a site has no `motion.json`: add motion with the installed motion skills (Emil Kowalski's); less is better.
 6. Run `npm run build` in `web/` and fix every error until it passes.

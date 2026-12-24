@@ -2,6 +2,7 @@
 
     python3 tools/pipeline/factory.py            # full run
     python3 tools/pipeline/factory.py --no-push  # everything except git commit + push
+    python3 tools/pipeline/factory.py --record-only  # free check: no Codex, links stay in the list
     python3 tools/pipeline/factory.py --specs-only
 
 Steps per run:
@@ -41,6 +42,7 @@ CODEX_PROMPTS = [
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--specs-only", action="store_true", help="stop after the specs")
+    parser.add_argument("--record-only", action="store_true", help="only record; look at .work/<site>/ before using Codex")
     parser.add_argument("--no-push", action="store_true", help="skip git commit and push")
     args = parser.parse_args()
 
@@ -49,6 +51,9 @@ def main() -> None:
         sys.exit("Install Codex (npm i -g @openai/codex), then run: codex login")
 
     _git("pull", "--ff-only")
+    if args.record_only:
+        _record_new_urls()
+        return
     new_sites = _write_specs_for_new_urls()
     if not new_sites:
         print("No new URLs in urls.txt. Running the queue anyway.")
@@ -63,14 +68,32 @@ def main() -> None:
     print("\nDone. Review queue.md rows marked `built`, then run `npm run dev` in web/.")
 
 
+def _new_urls(lines: list[str]) -> list[tuple[int, str, str]]:
+    """(line number, url, note) for every line that is not blank, a comment, or done."""
+    found = []
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#"):
+            url, _, note = (part.strip() for part in stripped.partition("|"))
+            found.append((index, url, note))
+    return found
+
+
+def _record_new_urls() -> None:
+    for _, url, _ in _new_urls(URLS_PATH.read_text().splitlines()):
+        print(f"\n=== {url}")
+        work_dir = WORK_DIR / _domain(url)
+        try:
+            record_site(url, work_dir)
+            print(f"recorded: {work_dir.relative_to(REPO_ROOT)}/")
+        except Exception as error:
+            print(f"!! {url}: {error}")
+
+
 def _write_specs_for_new_urls() -> list[str]:
     lines = URLS_PATH.read_text().splitlines()
     names = []
-    for index, line in enumerate(lines):
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        url, _, note = (part.strip() for part in stripped.partition("|"))
+    for index, url, note in _new_urls(lines):
         print(f"\n=== {url}")
         work_dir = WORK_DIR / _domain(url)
         try:
@@ -81,7 +104,7 @@ def _write_specs_for_new_urls() -> list[str]:
             continue
         print(f"spec written: sites/{name}/spec.md")
         names.append(name)
-        lines[index] = f"# done {date.today()} -> {name} | {stripped}"
+        lines[index] = f"# done {date.today()} -> {name} | {lines[index].strip()}"
         URLS_PATH.write_text("\n".join(lines) + "\n")
     return names
 

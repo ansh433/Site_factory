@@ -5,7 +5,7 @@ Text is recorded as length and line count only, so no reference copy enters the 
 
 from playwright.sync_api import Page
 
-MAX_ITEMS_PER_SECTION = 80
+MAX_ITEMS_PER_SECTION = 140
 
 MEASURE_LAYOUT_JS = r"""
 (maxItems) => {
@@ -20,9 +20,12 @@ MEASURE_LAYOUT_JS = r"""
   const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) =>
     v && v !== 'none' && v !== 'normal' && v !== '0px' && v !== 'rgba(0, 0, 0, 0)' && v !== 'static'));
 
+  // Elements with display: contents (Astro islands, some React wrappers) have no box; use what is inside them.
+  const childrenOf = (el) => [...el.children].flatMap(k => getComputedStyle(k).display === 'contents' ? childrenOf(k) : [k]);
+
   // Walk down through page wrappers until the children are the real sections.
   const split = (el, depth = 0) => {
-    const kids = [...el.children].filter(k => visible(k) && !['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(k.tagName));
+    const kids = childrenOf(el).filter(k => visible(k) && !['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(k.tagName));
     const isSection = ['HEADER', 'FOOTER', 'SECTION', 'NAV'].includes(el.tagName);
     const isPageWrapper = !isSection && depth < 7 && el.getBoundingClientRect().height > innerHeight * 1.6
       && kids.some(k => k.getBoundingClientRect().width > innerWidth * 0.9);
@@ -46,7 +49,7 @@ MEASURE_LAYOUT_JS = r"""
     const innerHeightPx = el.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
     return {
       kind: isMedia ? tag : isControl ? 'control' : ownText ? 'text' : 'panel', tag, ...boxOf(el),
-      ...(ownText && { chars: ownText.length, lines: Math.max(1, Math.round(innerHeightPx / lineHeight)),
+      ...(ownText && { chars: ownText.length, lines: lineHeight > 0 ? Math.max(1, Math.round(innerHeightPx / lineHeight)) : 0,
         font: `${s.fontWeight} ${s.fontSize}/${s.lineHeight}`, align: s.textAlign,
         ...compact({ tracking: s.letterSpacing, case: s.textTransform }) }),
       ...compact({ radius: s.borderRadius, padding: s.padding, shadow: s.boxShadow, position: s.position,

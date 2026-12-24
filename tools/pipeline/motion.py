@@ -17,7 +17,11 @@ from playwright.sync_api import Page
 FRAME_MS = 1000 / 60
 FRAME_GAP_MS = 120  # a longer pause than this splits two movements of one element
 MIN_SAMPLES = 4
-MIN_SCROLL_LINKED_PX = 150
+MIN_SCROLL_LINKED_PX = 40
+MIN_SCROLL_CORRELATION = 0.93
+MAX_CHANGE_WHILE_STILL = 0.15  # a scroll effect may settle a little after the finger stops
+STILL_AFTER_MS = 60
+MAX_KEYFRAMES_LISTED = 8
 MAX_MOVEMENTS_PER_PHASE = 150
 LOOP_MIN_MS = 4000
 LOOP_MIN_REPEATS = 4
@@ -48,8 +52,7 @@ MOTION_PROBE_JS = r"""
     if (!elementIds.has(el)) {
       const box = el.getBoundingClientRect();
       elementIds.set(el, elements.length);
-      elements.push({ path: pathOf(el), parent: el.parentElement ? pathOf(el.parentElement) : '',
-                      tag: el.tagName.toLowerCase(), page_y: Math.round(box.top + scrollY),
+      elements.push({ path: pathOf(el), page_y: Math.round(box.top + scrollY),
                       size: `${Math.round(box.width)}x${Math.round(box.height)}` });
     }
     return elementIds.get(el);
@@ -64,12 +67,13 @@ MOTION_PROBE_JS = r"""
     const frames = effect.getKeyframes();
     const skip = ['offset', 'computedOffset', 'easing', 'composite'];
     const props = [...new Set(frames.flatMap(f => Object.keys(f)))].filter(k => !skip.includes(k));
-    const first = frames[0] || {}, last = frames[frames.length - 1] || {};
+    const first = frames[0] || {};
     const frameEasing = first.easing && first.easing !== 'linear' ? first.easing : null;
     probe.animations.push({
       phase: probe.phase, at: performance.now(), element: idOf(effect.target),
       pseudo: effect.pseudoElement || null, kind: animation.constructor.name,
-      props, from: props.map(p => first[p] ?? null), to: props.map(p => last[p] ?? null), steps: frames.length,
+      props, frames: props.map(p => frames.map(f => f[p] ?? null).filter(v => v !== null)), steps: frames.length,
+      offsets: frames.map(f => +f.computedOffset.toFixed(3)),
       duration: typeof timing.duration === 'number' ? timing.duration : null,
       delay: timing.delay, easing: timing.easing !== 'linear' ? timing.easing : (frameEasing || 'linear'),
       loops: timing.iterations === Infinity, direction: timing.direction,
@@ -139,7 +143,7 @@ def read_motion(page: Page) -> dict[str, list[dict]]:
     movements = _without_background_motion(exact + sampled)
 
     by_phase = defaultdict(list)
-    for movement in _merge_siblings(_merge_properties(movements)):
+    for movement in _merge_siblings(_agree_with_siblings(_merge_properties(movements))):
         by_phase[movement.pop("phase")].append(movement)
     return {phase: found[:MAX_MOVEMENTS_PER_PHASE] for phase, found in by_phase.items()}
 
@@ -150,14 +154,13 @@ def _from_animation(animation: dict, elements: list[dict]) -> dict:
     return {
         "phase": animation["phase"],
         "element": element["path"] + (animation["pseudo"] or ""),
-        "parent": element["parent"], "tag": element["tag"],
         "page_y": element["page_y"], "size": element["size"],
         "changes": {
-            prop: f"{start} → {end}"
-            for prop, start, end in zip(animation["props"], animation["from"], animation["to"])
-            if start != end or animation["steps"] > 2
+            prop: " → ".join(values[:MAX_KEYFRAMES_LISTED])
+            for prop, values in zip(animation["props"], animation["frames"])
+            if len(set(values)) > 1
         },
-        "keyframes": animation["steps"],
+        **({"keyframe_offsets": animation["offsets"][:MAX_KEYFRAMES_LISTED]} if animation["steps"] > 2 else {}),
         "duration_ms": round(duration) if duration is not None else None,
         "easing": animation["easing"],
         "loops": animation["loops"],
@@ -196,7 +199,7 @@ def _merge_properties(movements: list[dict]) -> list[dict]:
         partner = next((
             m for m in reversed(merged)
             if movement["_start"] - m["_start"] <= SAME_START_MS
-            and all(m.get(k) == movement.get(k) for k in ("phase", "element", "duration_ms", "easing", "behaviour", "source"))
+            and all(m.get(k) == movement.get(k) for k in ("phase", "element", "duration_ms", "easing", "behaviour", "source", "from_scroll_y", "to_scroll_y"))
             and not set(m["changes"]) & set(movement["changes"])
         ), None)
         if partner:
@@ -224,12 +227,11 @@ def _from_samples(samples: list, elements: list[dict]) -> list[dict]:
         linked = [d for d in described if d["behaviour"] == "scroll-linked"]
         if linked:  # one scroll effect, cut into pieces by pauses between swipes
             described = []  # leftovers are the same effect during a short scroll
-            described.append({**linked[0], "changes": {prop: _range_text(linked)},
-                              "scroll_range_px": sum(d["scroll_range_px"] for d in linked)})
+            described.append({**linked[0], "changes": {prop: _range_text(linked)}, "to_scroll_y": linked[-1]["to_scroll_y"]})
         for movement in described:
             movements.append({
-                "phase": phase, "element": element["path"], "parent": element["parent"],
-                "tag": element["tag"], "page_y": element["page_y"], "size": element["size"], **movement,
+                "phase": phase, "element": element["path"],
+                "page_y": element["page_y"], "size": element["size"], **movement,
             })
     return movements
 
@@ -268,8 +270,12 @@ def _describe_segment(prop: str, segment: list[tuple]) -> dict | None:
     }
 
     travelled = max(scrolls) - min(scrolls)
-    if travelled >= MIN_SCROLL_LINKED_PX and abs(_correlation(scrolls, values)) > 0.985:
-        return {**movement, "behaviour": "scroll-linked", "scroll_range_px": round(travelled)}
+    if (
+        travelled >= MIN_SCROLL_LINKED_PX
+        and abs(_correlation(scrolls, values)) > MIN_SCROLL_CORRELATION
+        and _share_changed_while_still(times, scrolls, values) < MAX_CHANGE_WHILE_STILL
+    ):
+        return {**movement, "behaviour": "scroll-linked", "from_scroll_y": round(scrolls[0]), "to_scroll_y": round(scrolls[-1])}
 
     change = values[-1] - values[0]
     span = max(values) - min(values)
@@ -290,6 +296,19 @@ def _describe_segment(prop: str, segment: list[tuple]) -> dict | None:
     return {**movement, "behaviour": "plays once triggered", "duration_ms": round(duration / 10) * 10, "easing": easing}
 
 
+def _agree_with_siblings(movements: list[dict]) -> list[dict]:
+    """When most of a family is scroll-linked, one member read as a timed animation is a misreading."""
+    families = defaultdict(list)
+    for m in movements:
+        families[(m["phase"], _family(m["element"]), tuple(sorted(m["changes"])))].append(m)
+    kept = []
+    for family in families.values():
+        linked = [m for m in family if m["behaviour"] == "scroll-linked"]
+        mostly_linked = len(linked) >= 3 and len(linked) > len(family) / 2
+        kept += linked if mostly_linked else family
+    return kept
+
+
 def _merge_siblings(movements: list[dict]) -> list[dict]:
     """Fold a staggered list of identical siblings into one entry with a count and stagger."""
     groups = defaultdict(list)
@@ -297,7 +316,7 @@ def _merge_siblings(movements: list[dict]) -> list[dict]:
         exact = movement["source"] == "exact"
         duration = movement.get("duration_ms") or 0
         groups[(
-            movement["phase"], movement["parent"], movement["tag"], movement["behaviour"], movement["source"],
+            movement["phase"], _family(movement["element"]), movement["behaviour"], movement["source"],
             tuple(sorted(movement["changes"].items() if exact else movement["changes"])),
             duration if exact else round(duration / 100), movement.get("easing") if exact else None,
         )].append(movement)
@@ -310,7 +329,12 @@ def _merge_siblings(movements: list[dict]) -> list[dict]:
         distinct = {m["element"] for m in group}
         if len(distinct) > 1:
             entry["siblings"] = len(distinct)
-            entry["stagger_ms"] = round(median(b - a for a, b in zip(starts, starts[1:])))
+            if entry["behaviour"] == "scroll-linked":
+                positions = sorted(m["from_scroll_y"] for m in group)
+                entry["stagger_scroll_px"] = round(median(b - a for a, b in zip(positions, positions[1:])))
+                entry["last_ends_at_scroll_y"] = max(m["to_scroll_y"] for m in group)
+            else:
+                entry["stagger_ms"] = round(median(b - a for a, b in zip(starts, starts[1:])))
         if len(group) > len(distinct):
             entry["times_seen"] = len(group)
             if len(group) >= LOOP_MIN_REPEATS * len(distinct) and entry["behaviour"] == "plays once triggered":
@@ -321,9 +345,27 @@ def _merge_siblings(movements: list[dict]) -> list[dict]:
 
     merged.sort(key=lambda m: m["_start"])
     for entry in merged:
-        for internal in ("_start", "parent", "tag"):
-            entry.pop(internal)
+        entry.pop("_start")
     return merged
+
+
+def _family(path: str) -> str:
+    """The path without positions on its last two levels, so "p > span[3] > span" matches its neighbours."""
+    levels = path.split(" > ")
+    return " > ".join(levels[:-2] + [re.sub(r"\[\d+\]", "", level) for level in levels[-2:]])
+
+
+def _share_changed_while_still(times: list[float], scrolls: list[float], values: list[float]) -> float:
+    total = still = 0.0
+    last_scroll_at = times[0]
+    for i in range(1, len(values)):
+        if abs(scrolls[i] - scrolls[i - 1]) > 0.5:
+            last_scroll_at = times[i]
+        change = abs(values[i] - values[i - 1])
+        total += change
+        if times[i] - last_scroll_at > STILL_AFTER_MS:
+            still += change
+    return still / total if total else 0.0
 
 
 def _numbers(value: str) -> list[float]:

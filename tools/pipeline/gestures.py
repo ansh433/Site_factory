@@ -9,10 +9,12 @@ from pathlib import Path
 from playwright.sync_api import CDPSession, Page
 
 from motion import set_phase
+from popups import close_popups
 
 SETTLE_MS = 1200  # long enough for a menu or slide to finish moving
 SWIPE_STEPS = 24
 STEP_MS = 16
+HOLD_MS = 220  # scroll effects freeze while the finger rests; timed animations keep going
 PAUSE_BETWEEN_SWIPES_MS = 550
 SCROLL_SWIPE_PX = 420
 MAX_SCROLL_SWIPES = 120  # stops endless feeds
@@ -89,12 +91,14 @@ class Thumb:
         self._page = page
         self._devtools: CDPSession = page.context.new_cdp_session(page)
 
-    def swipe(self, start: tuple[float, float], end: tuple[float, float]) -> None:
+    def swipe(self, start: tuple[float, float], end: tuple[float, float], hold_halfway: bool = False) -> None:
         self._touch("touchStart", start)
         for step in range(1, SWIPE_STEPS + 1):
             share = step / SWIPE_STEPS
             self._touch("touchMove", (start[0] + (end[0] - start[0]) * share, start[1] + (end[1] - start[1]) * share))
             self._page.wait_for_timeout(STEP_MS)
+            if hold_halfway and step == SWIPE_STEPS // 2:
+                self._page.wait_for_timeout(HOLD_MS)
         self._touch("touchEnd", None)
 
     def _touch(self, event: str, point: tuple[float, float] | None) -> None:
@@ -108,8 +112,9 @@ def swipe_to_bottom(page: Page, thumb: Thumb) -> None:
     x, start_y = size["width"] - 12, size["height"] * 0.78
     unmoved_swipes = 0
     for _ in range(MAX_SCROLL_SWIPES):
+        close_popups(page)
         before = page.evaluate("scrollY")
-        thumb.swipe((x, start_y), (x, start_y - SCROLL_SWIPE_PX))
+        thumb.swipe((x, start_y), (x, start_y - SCROLL_SWIPE_PX), hold_halfway=True)
         page.wait_for_timeout(PAUSE_BETWEEN_SWIPES_MS)
         after = page.evaluate("scrollY")
         at_bottom = page.evaluate("innerHeight + scrollY >= document.documentElement.scrollHeight - 4")
@@ -123,6 +128,7 @@ def try_controls(page: Page, thumb: Thumb, output_dir: Path) -> tuple[dict, list
     start_url = page.url
     page.evaluate("scrollTo({ top: 0, behavior: 'instant' })")
     page.wait_for_timeout(600)
+    close_popups(page)
     found = page.evaluate(FIND_CONTROLS_JS)
     report = {"menu": None, "accordions": [], "tabs": [], "carousels": []}
     screenshots = []
@@ -158,6 +164,7 @@ def try_controls(page: Page, thumb: Thumb, output_dir: Path) -> tuple[dict, list
 def _press(page: Page, name: str, phase: str, output_dir: Path) -> tuple[dict, Path | None]:
     control = page.locator(f'[data-factory-target="{name}"]').first
     try:
+        close_popups(page)
         control.scroll_into_view_if_needed(timeout=2000)
         page.wait_for_timeout(500)
         set_phase(page, phase)
@@ -188,6 +195,7 @@ def _close_menu(page: Page) -> None:
 def _swipe_carousel(page: Page, thumb: Thumb, name: str) -> dict | None:
     carousel = page.locator(f'[data-factory-target="{name}"]').first
     try:
+        close_popups(page)
         carousel.scroll_into_view_if_needed(timeout=2000)
         page.wait_for_timeout(600)
         box = carousel.bounding_box()

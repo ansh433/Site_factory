@@ -15,6 +15,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from gestures import Thumb, swipe_to_bottom, try_controls
 from layout import measure_layout
 from motion import MOTION_PROBE_JS, read_motion, set_phase
+from popups import accept_cookies, close_popups
 
 DESKTOP_VIEWPORT = {"width": 1440, "height": 900}
 PHONE_DEVICE = "iPhone 14"
@@ -29,6 +30,7 @@ MAX_DESKTOP_SCREENS = 12
 IGNORED_PHASE = "ignore"  # movement caused by our own jumping around for screenshots
 
 PAGE_LOAD_TIMEOUT_MS = 45_000
+LATE_POPUP_MS = 2_500  # offers and newsletter popups often open a moment after the page
 QUIET_TIMEOUT_MS = 8_000  # chat widgets and analytics never go quiet; do not wait for them forever
 
 TOP_VALUES_PER_PROPERTY = 12
@@ -86,7 +88,9 @@ MEASURE_STYLES_JS = """
 }
 """
 
-COOKIE_BUTTON_LABELS = ["Accept all", "Accept", "I agree", "Agree", "Got it", "Allow all"]
+
+class BlockedPageError(Exception):
+    """Something covers the page, so the recording would be useless. Raised before Codex is used."""
 
 
 @dataclass
@@ -133,11 +137,13 @@ def _record_phone(browser: Browser, device: dict, url: str, output_dir: Path) ->
     set_phase(page, IGNORED_PHASE)
     page.evaluate("scrollTo({ top: 0, behavior: 'instant' })")  # sticky headers must be measured at the top
     page.wait_for_timeout(600)
+    close_popups(page)
     styles_path = _save_json(output_dir / "styles-phone.json", _measure_styles(page))
     layout_path = _save_json(output_dir / "layout-phone.json", measure_layout(page))
     images = _screenshot_screens(page, output_dir, "phone", MAX_PHONE_SCREENS)
 
     controls, state_images = try_controls(page, thumb, output_dir)
+    _check_page_was_usable(controls, output_dir)
     movements = read_motion(page)
     movements.pop(IGNORED_PHASE, None)
     motion_path = _save_json(output_dir / "motion.json", {
@@ -145,6 +151,12 @@ def _record_phone(browser: Browser, device: dict, url: str, output_dir: Path) ->
     })
     _finish_video(context, page, output_dir / "phone.webm")
     return {"images": images + state_images, "layout": layout_path, "styles": styles_path, "motion": motion_path}
+
+
+def _check_page_was_usable(controls: dict, output_dir: Path) -> None:
+    presses = [p for p in [controls["menu"], *controls["accordions"], *controls["tabs"]] if p]
+    if presses and not any(p["pressed"] for p in presses):
+        raise BlockedPageError(f"every tap failed, so something covers the page. Look at {output_dir}/phone-01.png")
 
 
 def _record_desktop(browser: Browser, url: str, output_dir: Path) -> dict:
@@ -168,8 +180,9 @@ def _open_page(page: Page, url: str) -> None:
             page.wait_for_load_state(state, timeout=QUIET_TIMEOUT_MS)
         except PlaywrightTimeoutError:
             pass  # the page is usable; something in the background is still loading
-    _dismiss_cookie_banner(page)
-    page.wait_for_timeout(1500)
+    accept_cookies(page)
+    page.wait_for_timeout(LATE_POPUP_MS)
+    close_popups(page)
 
 
 def _measure_styles(page: Page) -> dict:
@@ -192,6 +205,7 @@ def _screenshot_screens(page: Page, output_dir: Path, label: str, limit: int) ->
             break
         page.evaluate("top => scrollTo({ top, behavior: 'instant' })", top)
         page.wait_for_timeout(350)
+        close_popups(page)
         path = output_dir / f"{label}-{index + 1:02d}.png"
         page.screenshot(path=str(path), scale="css")
         paths.append(path)
@@ -204,17 +218,6 @@ def _finish_video(context: BrowserContext, page: Page, video_path: Path) -> None
     temporary_path = Path(page.video.path())
     context.close()  # the video file is only finalised once the context closes
     temporary_path.replace(video_path)
-
-
-def _dismiss_cookie_banner(page: Page) -> None:
-    for label in COOKIE_BUTTON_LABELS:
-        button = page.get_by_role("button", name=label, exact=False).first
-        try:
-            if button.is_visible(timeout=500):
-                button.click(timeout=1000)
-                return
-        except Exception:
-            continue
 
 
 def _hover_navigation(page: Page) -> None:
