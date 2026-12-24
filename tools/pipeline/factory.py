@@ -5,8 +5,9 @@
     python3 tools/pipeline/factory.py --specs-only
 
 Steps per run:
-  1. Record every new URL in urls.txt (desktop + phone video, full-page screenshots).
-  2. Gemini (system/gem.md) writes sites/<name>/spec.md and adds a queue row.
+  1. Record every new URL in urls.txt: phone (swipes, taps, layout, motion) + desktop.
+  2. codex exec reads the screenshots and measurements, writes sites/<name>/spec.md
+     (rules: system/gem.md) and adds a queue row. motion.json and layout-phone.json sit next to it.
   3. codex exec "run queue"   -> images      (spec -> assets)
   4. codex exec "build queue" -> web/ demos  (assets -> built)
   5. git commit + push to main.
@@ -15,18 +16,20 @@ Processed lines in urls.txt are marked "# done <date> -> <name>".
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+from codex import codex_command
 from director import write_spec
 from record import record_site
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 URLS_PATH = REPO_ROOT / "urls.txt"
-WORK_DIR = REPO_ROOT / ".work"  # recordings and raw Gemini answers; git-ignored
+WORK_DIR = REPO_ROOT / ".work"  # recordings and raw Codex answers; git-ignored
 
 CODEX_PROMPTS = [
     "Read AGENTS.md and system/lessons.md. run queue",
@@ -37,13 +40,13 @@ CODEX_PROMPTS = [
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--specs-only", action="store_true", help="stop after Gemini specs")
+    parser.add_argument("--specs-only", action="store_true", help="stop after the specs")
     parser.add_argument("--no-push", action="store_true", help="skip git commit and push")
     args = parser.parse_args()
 
     _load_env_file()
-    if "GEMINI_API_KEY" not in os.environ:
-        sys.exit("Set GEMINI_API_KEY in .env (see .env.example).")
+    if not shutil.which("codex"):
+        sys.exit("Install Codex (npm i -g @openai/codex), then run: codex login")
 
     _git("pull", "--ff-only")
     new_sites = _write_specs_for_new_urls()
@@ -53,7 +56,7 @@ def main() -> None:
         return
 
     for prompt in CODEX_PROMPTS:
-        _run(_codex_command(prompt))
+        _run(codex_command(prompt, sandbox="workspace-write"))
 
     if not args.no_push:
         _commit_and_push(new_sites)
@@ -71,8 +74,8 @@ def _write_specs_for_new_urls() -> list[str]:
         print(f"\n=== {url}")
         work_dir = WORK_DIR / _domain(url)
         try:
-            recordings = record_site(url, work_dir)
-            name = write_spec(recordings, url, note or None, work_dir / "gemini-answer.txt")
+            recording = record_site(url, work_dir)
+            name = write_spec(recording, url, note or None, work_dir / "spec-answer.txt")
         except Exception as error:  # one bad site must not stop the batch
             print(f"!! skipped {url}: {error}")
             continue
@@ -81,19 +84,6 @@ def _write_specs_for_new_urls() -> list[str]:
         lines[index] = f"# done {date.today()} -> {name} | {stripped}"
         URLS_PATH.write_text("\n".join(lines) + "\n")
     return names
-
-
-def _codex_command(prompt: str) -> list[str]:
-    """Model and effort come from .env; unset means your ~/.codex/config.toml defaults."""
-    command = ["codex", "exec", "--sandbox", "workspace-write",
-               # network on: next/font downloads Google Fonts during `npm run build`
-               "-c", "sandbox_workspace_write.network_access=true",
-               "--cd", str(REPO_ROOT)]
-    if model := os.environ.get("CODEX_MODEL"):
-        command += ["--model", model]
-    if effort := os.environ.get("CODEX_REASONING_EFFORT"):
-        command += ["-c", f'model_reasoning_effort="{effort}"']
-    return command + [prompt]
 
 
 def _commit_and_push(new_sites: list[str]) -> None:

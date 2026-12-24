@@ -1,4 +1,4 @@
-# One reference site per line:  URL | optional note for Gemini (vertical, tone, what you liked)
+# One reference site per line:  URL | optional note for the director (vertical, tone, what you liked)
 # The pipeline marks each line "# done <date> -> <site name>" after its spec is written.
 # done 2026-12-13 -> architectural-surfaces-ceragres | https://ceragres.ca | liked the clean simple look , good typography and images and text content, suitable for a small business needing to display images
 

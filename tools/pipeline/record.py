@@ -1,23 +1,35 @@
-"""Record a website at phone and desktop sizes with Playwright.
+"""Record a website with Playwright, phone first.
 
-Each viewport gets a slow-scroll video (.webm) plus a full-page screenshot,
-so nobody has to screen-record anything by hand. The desktop pass also
-reads the page's real CSS values (colors, fonts, sizes, radius, shadows)
-into styles.json, so Gemini copies tokens instead of guessing from pixels.
+Phone: loads like a phone, swipes to the bottom, opens the menu and accordions, swipes
+carousels, and measures the layout, styles and every movement along the way.
+Desktop: slow scroll, screenshots and styles.
 """
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
-from playwright.sync_api import Browser, Page, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
+from gestures import Thumb, swipe_to_bottom, try_controls
+from layout import measure_layout
+from motion import MOTION_PROBE_JS, read_motion, set_phase
 
 DESKTOP_VIEWPORT = {"width": 1440, "height": 900}
 PHONE_DEVICE = "iPhone 14"
+PHONE_VIEWPORT = {"width": 390, "height": 844}  # full screen; Playwright's preset subtracts Safari's bars
 
-SCROLL_STEP_PX = 250
-SCROLL_PAUSE_MS = 700
-MAX_SCROLL_STEPS = 80  # caps a single recording at roughly one minute
+DESKTOP_SCROLL_STEP_PX = 250
+DESKTOP_SCROLL_PAUSE_MS = 700
+MAX_DESKTOP_SCROLL_STEPS = 160
+MAX_PHONE_SCREENS = 24  # screenshots sent to Codex
+MAX_DESKTOP_SCREENS = 12
+
+IGNORED_PHASE = "ignore"  # movement caused by our own jumping around for screenshots
+
 PAGE_LOAD_TIMEOUT_MS = 45_000
+QUIET_TIMEOUT_MS = 8_000  # chat widgets and analytics never go quiet; do not wait for them forever
 
 TOP_VALUES_PER_PROPERTY = 12
 
@@ -77,67 +89,121 @@ MEASURE_STYLES_JS = """
 COOKIE_BUTTON_LABELS = ["Accept all", "Accept", "I agree", "Agree", "Got it", "Allow all"]
 
 
-def record_site(url: str, output_dir: Path) -> dict[str, Path]:
-    """Record `url` at both viewports. Returns paths to the videos and screenshots."""
+@dataclass
+class Recording:
+    images: list[Path]  # phone screens, opened states, then desktop screens
+    phone_layout: Path
+    phone_styles: Path
+    desktop_styles: Path
+    motion: Path
+
+
+def record_site(url: str, output_dir: Path) -> Recording:
+    """Record `url` on phone and desktop into `output_dir`."""
     output_dir.mkdir(parents=True, exist_ok=True)
+    for old_file in [*output_dir.glob("*.png"), *output_dir.glob("*.webm")]:
+        old_file.unlink()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        phone_device = playwright.devices[PHONE_DEVICE]
+        phone_device = {**playwright.devices[PHONE_DEVICE], "viewport": PHONE_VIEWPORT}
+        phone_device.pop("default_browser_type", None)
         try:
-            desktop = _record_viewport(
-                browser, url, output_dir, "desktop",
-                {"viewport": DESKTOP_VIEWPORT},
-                video_size=DESKTOP_VIEWPORT,
-            )
-            phone = _record_viewport(
-                browser, url, output_dir, "phone",
-                dict(phone_device),
-                video_size=phone_device["viewport"],
-            )
+            phone = _record_phone(browser, phone_device, url, output_dir)
+            desktop = _record_desktop(browser, url, output_dir)
         finally:
             browser.close()
-    return {**desktop, **phone}
+    return Recording(
+        images=phone["images"] + desktop["images"],
+        phone_layout=phone["layout"],
+        phone_styles=phone["styles"],
+        desktop_styles=desktop["styles"],
+        motion=phone["motion"],
+    )
 
 
-def _measure_styles(page: Page, output_dir: Path) -> Path:
-    styles = page.evaluate(MEASURE_STYLES_JS, TOP_VALUES_PER_PROPERTY)
-    styles_path = output_dir / "styles.json"
-    styles_path.write_text(json.dumps(styles, indent=2))
-    return styles_path
+def _record_phone(browser: Browser, device: dict, url: str, output_dir: Path) -> dict:
+    context = browser.new_context(**device, record_video_dir=str(output_dir), record_video_size=PHONE_VIEWPORT)
+    context.add_init_script(MOTION_PROBE_JS)
+    page = context.new_page()
+    _open_page(page, url)
+    set_phase(page, "scroll")
+
+    thumb = Thumb(page)
+    swipe_to_bottom(page, thumb)
+    set_phase(page, IGNORED_PHASE)
+    page.evaluate("scrollTo({ top: 0, behavior: 'instant' })")  # sticky headers must be measured at the top
+    page.wait_for_timeout(600)
+    styles_path = _save_json(output_dir / "styles-phone.json", _measure_styles(page))
+    layout_path = _save_json(output_dir / "layout-phone.json", measure_layout(page))
+    images = _screenshot_screens(page, output_dir, "phone", MAX_PHONE_SCREENS)
+
+    controls, state_images = try_controls(page, thumb, output_dir)
+    movements = read_motion(page)
+    movements.pop(IGNORED_PHASE, None)
+    motion_path = _save_json(output_dir / "motion.json", {
+        "screen": PHONE_VIEWPORT, "controls": controls, "movements": movements,
+    })
+    _finish_video(context, page, output_dir / "phone.webm")
+    return {"images": images + state_images, "layout": layout_path, "styles": styles_path, "motion": motion_path}
 
 
-def _record_viewport(
-    browser: Browser,
-    url: str,
-    output_dir: Path,
-    label: str,
-    context_options: dict,
-    video_size: dict,
-) -> dict[str, Path]:
+def _record_desktop(browser: Browser, url: str, output_dir: Path) -> dict:
     context = browser.new_context(
-        **context_options,
-        record_video_dir=str(output_dir),
-        record_video_size=video_size,
+        viewport=DESKTOP_VIEWPORT, record_video_dir=str(output_dir), record_video_size=DESKTOP_VIEWPORT,
     )
     page = context.new_page()
-    page.goto(url, wait_until="networkidle", timeout=PAGE_LOAD_TIMEOUT_MS)
-    _dismiss_cookie_banner(page)
-    page.wait_for_timeout(1500)
-    measured = {}
-    if label == "desktop":
-        measured["styles"] = _measure_styles(page, output_dir)
+    _open_page(page, url)
+    styles_path = _save_json(output_dir / "styles-desktop.json", _measure_styles(page))
     _hover_navigation(page)
     _slow_scroll_to_bottom(page)
+    images = _screenshot_screens(page, output_dir, "desktop", MAX_DESKTOP_SCREENS)
+    _finish_video(context, page, output_dir / "desktop.webm")
+    return {"images": images, "styles": styles_path}
 
-    screenshot_path = output_dir / f"{label}-fullpage.png"
-    page.screenshot(path=str(screenshot_path), full_page=True)
 
-    temporary_video_path = Path(page.video.path())
+def _open_page(page: Page, url: str) -> None:
+    page.goto(url, wait_until="domcontentloaded", timeout=PAGE_LOAD_TIMEOUT_MS)
+    for state in ("load", "networkidle"):
+        try:
+            page.wait_for_load_state(state, timeout=QUIET_TIMEOUT_MS)
+        except PlaywrightTimeoutError:
+            pass  # the page is usable; something in the background is still loading
+    _dismiss_cookie_banner(page)
+    page.wait_for_timeout(1500)
+
+
+def _measure_styles(page: Page) -> dict:
+    return page.evaluate(MEASURE_STYLES_JS, TOP_VALUES_PER_PROPERTY)
+
+
+def _save_json(path: Path, data: dict) -> Path:
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    return path
+
+
+def _screenshot_screens(page: Page, output_dir: Path, label: str, limit: int) -> list[Path]:
+    """One screenshot per screen height. A single full-page image gets shrunk until it is unreadable."""
+    screen_height = page.viewport_size["height"]
+    page_height = page.evaluate("document.documentElement.scrollHeight")
+    paths = []
+    for index in range(limit):
+        top = index * screen_height
+        if top >= page_height:
+            break
+        page.evaluate("top => scrollTo({ top, behavior: 'instant' })", top)
+        page.wait_for_timeout(350)
+        path = output_dir / f"{label}-{index + 1:02d}.png"
+        page.screenshot(path=str(path), scale="css")
+        paths.append(path)
+    if limit * screen_height < page_height:
+        print(f"   {label}: page is longer than {limit} screens; the rest is not in the screenshots")
+    return paths
+
+
+def _finish_video(context: BrowserContext, page: Page, video_path: Path) -> None:
+    temporary_path = Path(page.video.path())
     context.close()  # the video file is only finalised once the context closes
-
-    video_path = output_dir / f"{label}.webm"
-    temporary_video_path.rename(video_path)
-    return {f"{label}_video": video_path, f"{label}_screenshot": screenshot_path, **measured}
+    temporary_path.replace(video_path)
 
 
 def _dismiss_cookie_banner(page: Page) -> None:
@@ -163,9 +229,9 @@ def _hover_navigation(page: Page) -> None:
 
 
 def _slow_scroll_to_bottom(page: Page) -> None:
-    for _ in range(MAX_SCROLL_STEPS):
-        page.mouse.wheel(0, SCROLL_STEP_PX)
-        page.wait_for_timeout(SCROLL_PAUSE_MS)
+    for _ in range(MAX_DESKTOP_SCROLL_STEPS):
+        page.mouse.wheel(0, DESKTOP_SCROLL_STEP_PX)
+        page.wait_for_timeout(DESKTOP_SCROLL_PAUSE_MS)
         reached_bottom = page.evaluate(
             "window.innerHeight + window.scrollY >= document.body.scrollHeight - 2"
         )

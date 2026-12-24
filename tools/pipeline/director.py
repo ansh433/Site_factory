@@ -1,56 +1,41 @@
-"""Gemini as Visual Director: recordings in, sites/<name>/spec.md + queue row out.
+"""Codex as Visual Director: screenshots and measurements in, sites/<name>/spec.md + queue row out.
 
-Uses system/gem.md as the system instruction, so the Gem and the API
-always follow the same rules. The File API takes files up to 2 GB on the
-free tier, so recordings never need to be cut into chunks.
+Codex reads images, not video, so it gets the page as screen-by-screen screenshots
+plus the measured layout and styles. Motion skips the spec: motion.json goes straight
+to the build step. Rules for the spec live in system/gem.md.
 """
 
-import os
 import re
-import time
+import shutil
+import subprocess
 from pathlib import Path
 
-from google import genai
-from google.genai import types
+from codex import codex_command
+from record import Recording
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-GEM_PATH = REPO_ROOT / "system" / "gem.md"
 QUEUE_PATH = REPO_ROOT / "queue.md"
 SITES_DIR = REPO_ROOT / "sites"
 
-DEFAULT_MODEL = "gemini-flash-latest"
-MAX_OUTPUT_TOKENS = 32_768
-MAX_CONTINUATIONS = 3  # if a spec is cut off, ask Gemini to carry on this many times
-FILE_POLL_SECONDS = 3
 SPEC_PATTERN = re.compile(r"===SPEC START===.*?===SPEC END===", re.S)
 
 
 class SpecMissingError(Exception):
-    """Gemini's answer had no complete ===SPEC START=== ... ===SPEC END=== block."""
+    """Codex's answer had no complete ===SPEC START=== ... ===SPEC END=== block."""
 
 
-def write_spec(recordings: dict[str, Path], url: str, note: str | None, raw_output_path: Path) -> str:
-    """Ask Gemini for a spec, save it, queue it. Returns the site name."""
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
-
-    inputs = [
-        _upload_and_wait(client, recordings["desktop_video"]),
-        _upload_and_wait(client, recordings["phone_video"]),
-        _upload_and_wait(client, recordings["desktop_screenshot"]),
-        _upload_and_wait(client, recordings["phone_screenshot"]),
-        _request_text(url, note, recordings.get("styles")),
-    ]
-    chat = client.chats.create(
-        model=model,
-        config=types.GenerateContentConfig(
-            system_instruction=GEM_PATH.read_text(),
-            max_output_tokens=MAX_OUTPUT_TOKENS,
-        ),
+def write_spec(recording: Recording, url: str, note: str | None, raw_output_path: Path) -> str:
+    """Ask Codex for a spec, save it with the measurements, queue it. Returns the site name."""
+    raw_output_path.unlink(missing_ok=True)  # never mistake an earlier run's answer for this one
+    command = codex_command(
+        _request_text(recording, url, note),
+        sandbox="read-only",
+        images=recording.images,
+        answer_path=raw_output_path,
     )
-    answer = _complete_answer(chat, inputs)
-    raw_output_path.write_text(answer)  # kept locally for debugging a bad spec
+    subprocess.run(command, cwd=REPO_ROOT, check=True, stdin=subprocess.DEVNULL)
 
+    answer = raw_output_path.read_text() if raw_output_path.exists() else ""
     spec_match = SPEC_PATTERN.search(answer)
     if not spec_match:
         raise SpecMissingError(f"no complete spec block; raw answer saved to {raw_output_path}")
@@ -59,44 +44,35 @@ def write_spec(recordings: dict[str, Path], url: str, note: str | None, raw_outp
     site_dir = SITES_DIR / name
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "spec.md").write_text(spec_text + "\n")
+    shutil.copy(recording.motion, site_dir / "motion.json")
+    shutil.copy(recording.phone_layout, site_dir / "layout-phone.json")
     _add_queue_row(name)
     return name
 
 
-def _complete_answer(chat, inputs: list) -> str:
-    """Send the request; if the answer stops before ===SPEC END===, ask it to continue."""
-    answer = chat.send_message(inputs).text or ""
-    for _ in range(MAX_CONTINUATIONS):
-        if "===SPEC END===" in answer:
-            break
-        print("   spec was cut off, asking Gemini to continue...")
-        answer += chat.send_message(
-            "Continue exactly where you stopped. No repetition, no preamble."
-        ).text or ""
-    return answer
-
-
-def _request_text(url: str, note: str | None, styles_path: Path | None) -> str:
+def _request_text(recording: Recording, url: str, note: str | None) -> str:
+    image_list = "\n".join(f"{i}. {path.stem}" for i, path in enumerate(recording.images, start=1))
     lines = [
-        "Attached: (1) desktop recording 1440x900, (2) phone recording 390x844,",
-        "(3) desktop full-page screenshot, (4) phone full-page screenshot. Same site.",
+        "Act as the Visual Director. Follow system/gem.md exactly. Do not edit any file and do not open the site.",
+        "Your final message must be the complete spec, from ===SPEC START=== to ===SPEC END===, and nothing else.",
+        "",
+        "The phone version is the priority. Attached screenshots, in order (NN = scroll position, top to bottom):",
+        image_list,
+        "",
+        "Read these measurements first; they are ground truth:",
+        f"- {_relative(recording.phone_layout)}: every phone section and the exact box of each item",
+        f"- {_relative(recording.phone_styles)}: MEASURED STYLES, phone",
+        f"- {_relative(recording.desktop_styles)}: MEASURED STYLES, desktop",
+        "",
         f"URL: {url}",
     ]
     if note:
         lines.append(f"Notes: {note}")
-    if styles_path and styles_path.exists():
-        lines += ["", "MEASURED STYLES (desktop, from the live CSS):", styles_path.read_text()]
     return "\n".join(lines)
 
 
-def _upload_and_wait(client: genai.Client, path: Path):
-    uploaded = client.files.upload(file=str(path))
-    while uploaded.state.name == "PROCESSING":
-        time.sleep(FILE_POLL_SECONDS)
-        uploaded = client.files.get(name=uploaded.name)
-    if uploaded.state.name != "ACTIVE":
-        raise RuntimeError(f"Gemini could not process {path.name}: {uploaded.state.name}")
-    return uploaded
+def _relative(path: Path) -> str:
+    return str(path.relative_to(REPO_ROOT))
 
 
 def _with_unique_name(spec_text: str) -> tuple[str, str]:

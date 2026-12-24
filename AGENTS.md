@@ -1,4 +1,4 @@
-# SITE FACTORY — shared rules for every agent (Codex, Gemini, Opus)
+# SITE FACTORY — shared rules for every agent (Codex, Opus)
 
 This file is the single source of truth. Read it fully before any task. Never ask the human to re-explain the workflow.
 
@@ -11,7 +11,7 @@ Reference sites are inspiration for style, motion and feeling only. Never copy t
 2. **Tokens** (`tokens/`): swappable skins (palette, fonts, radius, spacing, shadow, motion speed). They are ORIGINAL: never reuse a reference site's exact palette or font pairing.
 3. **Compositions** (`themes/`, `demos/`): a theme = one token set + an ordered list of primitives (they may come from different references). A demo = a theme + vertical content and images.
 
-What must survive from a reference: the primitives. What must change: colors, fonts and content.
+What must survive from a reference, 1:1 on phone: structure, spacing, sizes, motion, gestures. What must change: brand, colors, fonts, copy and images.
 
 ## 1c. Stack (decided by the human, 2026-12-05)
 - **Production stack: Next.js (App Router) + Tailwind CSS v4 + Motion** in `web/`. This is the source of truth for primitives from now on.
@@ -24,12 +24,12 @@ What must survive from a reference: the primitives. What must change: colors, fo
 | Agent | Role | Writes to |
 |---|---|---|
 | Human | Adds reference URLs to `urls.txt`, runs `python3 tools/pipeline/factory.py`, approves demos, does outreach | `urls.txt` |
-| Pipeline (`tools/pipeline/`) | Records each URL (desktop + phone), sends it to Gemini with `system/gem.md`, writes `sites/<name>/spec.md` + queue row, runs Codex, commits and pushes to main | `sites/<name>/spec.md`, `queue.md` |
-| Gemini | Visual Director: watches the recordings, writes the spec (emotion, audience, tokens, structure, states, fit PROPOSAL, asset list; no motion) | spec text only (the pipeline saves it) |
-| Codex | Art + builder: generates spec images (`run queue`), then extracts primitives, designs original token sets, composes themes, decides vertical fit, builds demos, keeps coverage, writes lessons (`build queue`, §8) | `sites/<name>/assets/`, `web/`, `sections/`, `tokens/`, `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
+| Pipeline (`tools/pipeline/`) | Records each URL (phone first: swipes, taps, layout, motion; then desktop), runs Codex, saves the spec + measurements + queue row, commits and pushes to main | `sites/<name>/spec.md`, `motion.json`, `layout-phone.json`, `queue.md` |
+| Codex (director) | Visual Director: reads the screenshots and measurements, follows `system/gem.md`, writes the spec (emotion, audience, tokens, structure, states, fit PROPOSAL, asset list; no motion) | spec text only (the pipeline saves it) |
+| Codex (builder) | Art + builder: generates spec images (`run queue`), then extracts primitives, designs original token sets, composes themes, decides vertical fit, builds demos, keeps coverage, writes lessons (`build queue`, §8) | `sites/<name>/assets/`, `web/`, `sections/`, `tokens/`, `themes/`, `demos/`, `coverage.md`, `system/lessons.md`, `queue.md` |
 | Opus | Optional: `compose <vertical> <tone>` and instruction-file upkeep when the human asks | see `CLAUDE.md` |
 
-Gemini only PROPOSES fit. Codex (builder) DECIDES fit and owns `coverage.md`.
+The director only PROPOSES fit. The builder DECIDES fit and owns `coverage.md`.
 
 ## 3. Status flow (`queue.md`)
 `spec` → `assets` → `built` → `live`
@@ -54,7 +54,9 @@ Do not invent new verticals or tones. The builder may propose additions in `syst
 
 ## 5. Folder layout and naming
 ```
-sites/<name>/spec.md          reference spec from Gemini (<name> = short slug, e.g. calm-studio-01)
+sites/<name>/spec.md          reference spec from Codex (<name> = short slug, e.g. calm-studio-01)
+sites/<name>/layout-phone.json  measured phone layout: every section, every item's box (px)
+sites/<name>/motion.json      measured phone motion + how menu, accordions, tabs, carousels behave
 sites/<name>/assets/          images from Codex (exact filenames from the spec)
 web/                          Next.js app (production): src/sections, src/tokens, src/content, public/img
 sections/<type>/<id>/         primitive catalog entry: meta.md (+ frozen v0 section.html / index.html)
@@ -63,13 +65,13 @@ sections/index.md             catalog of all primitives: id | type | emphasis | 
 tokens/<token-set>.css        :root CSS variables only (e.g. tokens/sage-serif.css); catalogued in tokens/index.md
 themes/<theme>/               composition: recipe.md (token set + ordered primitive ids) + built index.html
 demos/<vertical>-<tone>/      theme + vertical content/images (e.g. dental-clinic-premium)
-system/gem.md                 Gemini skill instructions (copy into Gemini skill "visual-director")
+system/gem.md                 Visual Director instructions
 system/spec-template.md       spec format
 system/lessons.md             what worked / what to avoid (all agents read; builder writes)
 queue.md                      work queue
 coverage.md                   vertical x tone matrix (builder owns)
 urls.txt                      reference URLs for the pipeline (`URL | note`)
-tools/pipeline/               record → Gemini spec → Codex → push (`factory.py`)
+tools/pipeline/               record → Codex spec → Codex build → push (`factory.py`)
 ```
 Slugs: lowercase, digits, hyphens only.
 
@@ -92,11 +94,16 @@ Slugs: lowercase, digits, hyphens only.
 
 ## 8. Build queue (Codex as builder)
 On "build queue", for every `queue.md` row with status `assets`:
-1. Build each spec section as a React primitive in `web/src/sections/<id>.tsx`, register it in `registry.ts`, add `sections/<type>/<id>/meta.md` + `content.json` and a row in `sections/index.md`.
+1. Phone first: match `sites/<name>/layout-phone.json` at 390x844 (section heights, item boxes, gaps, font sizes). Build each spec section as a React primitive in `web/src/sections/<id>.tsx`, register it in `registry.ts`, add `sections/<type>/<id>/meta.md` + `content.json` and a row in `sections/index.md`.
 2. Token set: use the one created in `run queue` (if missing, create an original set in `web/src/tokens/` and list it in `tokens/index.md`).
 3. Write `themes/<theme>/recipe.md`, then demo recipes `demos/<vertical>-<tone>/recipe.md` for the verticals you decide fit.
 4. Copy images as webp to `web/public/img/<site>/`, add the new recipes to the `content` script in `web/package.json`, run `python3 tools/export_next_content.py <dirs>`.
-5. Motion: specs describe no motion. Add it with the installed motion skills (Emil Kowalski's) wherever it helps the section's purpose and the site's emotion; less is better. Use `motion/react`, honor reduced motion.
+5. Motion: `sites/<name>/motion.json` is ground truth. Reproduce every movement in it; do not add, drop or restyle any.
+   - `movements` is grouped by trigger: `load`, `scroll`, then one group per press or swipe (`menu-open`, `accordion-1`, `carousel-1`…). Match elements by `page_y` + `size` against `layout-phone.json`.
+   - Copy `changes`, `duration_ms`, `delay_ms`, `easing`, `stagger_ms` (between `siblings`) and `starts_when_top_at` exactly. `~` marks a fitted value: use it, rounded to the nearest sensible number.
+   - `behaviour`: `scroll-linked` = tie to scroll position over `scroll_range_px` (`useScroll`), never a timed animation; `loops` = keep running at `speed_per_second` (or `duration_ms`).
+   - `controls.carousels`: match type, snap, slides visible, gap and how far one swipe moves.
+   - Use `motion/react`, honor reduced motion. Only when a site has no `motion.json`: add motion with the installed motion skills (Emil Kowalski's); less is better.
 6. Run `npm run build` in `web/` and fix every error until it passes.
 7. Set the row to `built`, update `coverage.md`, append to `system/lessons.md`.
 Final message: what the human should review, and which empty coverage cells to record next (with the kind of reference site to look for).
