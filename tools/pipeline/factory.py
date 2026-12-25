@@ -4,6 +4,7 @@
     python3 tools/pipeline/factory.py --no-push  # everything except git commit + push
     python3 tools/pipeline/factory.py --record-only  # free check: no Codex, links stay in the list
     python3 tools/pipeline/factory.py --specs-only
+    python3 tools/pipeline/factory.py --add-section "pricing, 3 plans" --to saas-premium   # new section, same design
 
 Steps per run:
   1. Record every new URL in urls.txt: phone (swipes, taps, layout, motion) + desktop.
@@ -44,12 +45,19 @@ def main() -> None:
     parser.add_argument("--specs-only", action="store_true", help="stop after the specs")
     parser.add_argument("--record-only", action="store_true", help="only record; look at .work/<site>/ before using Codex")
     parser.add_argument("--no-push", action="store_true", help="skip git commit and push")
+    parser.add_argument("--add-section", metavar="WHAT", help='add one section in the page\'s own design, e.g. "pricing, 3 plans"')
+    parser.add_argument("--to", metavar="PAGE", help="demo or theme folder that --add-section changes")
     args = parser.parse_args()
+    if bool(args.add_section) != bool(args.to):
+        parser.error("--add-section and --to go together")
 
     _load_env_file()
     if not shutil.which("codex"):
         sys.exit("Install Codex (npm i -g @openai/codex), then run: codex login")
 
+    if args.add_section:
+        _add_section(args.add_section, args.to)
+        return
     _git("pull", "--ff-only")
     if args.record_only:
         _record_new_urls()
@@ -66,6 +74,18 @@ def main() -> None:
     if not args.no_push:
         _commit_and_push(new_sites)
     print("\nDone. Review queue.md rows marked `built`, then run `npm run dev` in web/.")
+
+
+def _add_section(what: str, page: str) -> None:
+    folders = [folder for folder in (REPO_ROOT / "demos" / page, REPO_ROOT / "themes" / page) if (folder / "recipe.md").exists()]
+    if not folders:
+        sys.exit(f"No recipe found for {page}. Look in demos/ and themes/ for the right name.")
+    recipe = folders[0].relative_to(REPO_ROOT)
+    _run(codex_command(
+        f"Read AGENTS.md and system/lessons.md. add section to {recipe}: {what}. Follow AGENTS.md section 12.",
+        sandbox="workspace-write",
+    ))
+    print(f"\nDone. Nothing was pushed. Run `npm run dev` in web/ and open /{page}/.")
 
 
 def _new_urls(lines: list[str]) -> list[tuple[int, str, str]]:

@@ -1,0 +1,50 @@
+/* The kit: every size, colour and shape comes from the token set, so a new section matches the site.
+   Each variable falls back to the basic token contract, so older token sets keep working. */
+
+@utility t-display { font: var(--t-display-weight, 400) var(--t-display-size, clamp(38px, 6.4vw, 72px)) / var(--t-display-line, 1.04) var(--t-display-font, var(--font-display)); letter-spacing: var(--t-display-track, -.025em); text-transform: var(--t-display-case, none); }
+@utility t-h2 { font: var(--t-h2-weight, 400) var(--t-h2-size, clamp(28px, 4.2vw, 48px)) / var(--t-h2-line, 1.12) var(--t-h2-font, var(--font-display)); letter-spacing: var(--t-h2-track, -.02em); text-transform: var(--t-h2-case, none); }
+@utility t-h3 { font: var(--t-h3-weight, 500) var(--t-h3-size, clamp(20px, 2vw, 25px)) / var(--t-h3-line, 1.22) var(--t-h3-font, var(--font-display)); letter-spacing: var(--t-h3-track, -.01em); text-transform: var(--t-h3-case, none); }
+@utility t-lead { font: var(--t-lead-weight, 400) var(--t-lead-size, 18px) / var(--t-lead-line, 1.5) var(--t-lead-font, var(--font-body)); letter-spacing: var(--t-lead-track, 0); }
+@utility t-body { font: var(--t-body-weight, 400) var(--t-body-size, 16px) / var(--t-body-line, 1.55) var(--t-body-font, var(--font-body)); letter-spacing: var(--t-body-track, 0); }
+@utility t-small { font: var(--t-small-weight, 400) var(--t-small-size, 14px) / var(--t-small-line, 1.5) var(--t-small-font, var(--font-body)); letter-spacing: var(--t-small-track, 0); }
+@utility t-label { font: var(--t-label-weight, 600) var(--t-label-size, 12px) / var(--t-label-line, 1.5) var(--t-label-font, var(--font-body)); letter-spacing: var(--t-label-track, .08em); text-transform: var(--t-label-case, uppercase); }
+@utility t-button { font: var(--t-button-weight, 600) var(--t-button-size, 15px) / 1 var(--t-button-font, var(--font-body)); letter-spacing: var(--t-button-track, 0); text-transform: var(--t-button-case, none); }
+
+@layer components {
+  .kit-section { padding-block: var(--section-y, clamp(64px, 9vw, 112px)); background: var(--bg); color: var(--text); }
+  .kit-container { max-width: var(--container, 1200px); margin-inline: auto; padding-inline: var(--gutter, 20px); }
+  @media (min-width: 900px) { .kit-container { padding-inline: var(--gutter-wide, 40px); } }
+  .kit-section[data-tone="surface"] { background: var(--surface); }
+  .kit-section[data-tone="dark"] {
+    --bg: var(--dark-bg, var(--accent-2)); --surface: var(--dark-surface, color-mix(in srgb, var(--dark-bg, var(--accent-2)) 90%, white));
+    --text: var(--dark-text, #fff); --muted: var(--dark-muted, var(--muted-on-dark, rgba(255, 255, 255, .7))); --border: var(--dark-border, rgba(255, 255, 255, .14));
+    --badge-bg: var(--dark-badge-bg, rgba(255, 255, 255, .12)); --badge-text: var(--dark-text, #fff); --card-featured-border: 2px solid var(--dark-text, #fff);
+    background: var(--dark-bg, var(--accent-2));
+  }
+  .kit-section[data-tone="accent"] {
+    --text: var(--on-accent, #fff); --muted: color-mix(in srgb, var(--on-accent, #fff) 78%, transparent); --border: color-mix(in srgb, var(--on-accent, #fff) 22%, transparent);
+    background: var(--accent);
+  }
+
+  .kit-heading { display: grid; gap: var(--heading-gap, 16px); margin-bottom: var(--heading-below, clamp(32px, 5vw, 56px)); text-align: var(--heading-align, left); justify-items: var(--heading-align, left); }
+  .kit-heading > :is(h1, h2) { max-width: 20ch; text-wrap: balance; }
+  .kit-heading > p { max-width: 56ch; color: var(--muted); }
+
+  .kit-grid { display: grid; gap: var(--gap, 20px); }
+  @media (min-width: 760px) { .kit-grid { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); } }
+
+  .kit-card { background: var(--card-bg, var(--surface)); border: var(--card-border, 1px solid var(--border)); border-radius: var(--card-radius, var(--radius-lg)); box-shadow: var(--card-shadow, var(--shadow)); padding: var(--card-pad, 24px); }
+  .kit-card[data-featured] { border: var(--card-featured-border, 2px solid var(--accent)); }
+  .kit-section[data-tone="accent"] .kit-card { --text: var(--card-text, var(--ink-on-surface, #17171a)); --muted: color-mix(in srgb, var(--text) 66%, transparent); --border: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
+
+  .kit-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--btn-height, 48px); padding: var(--btn-pad, 0 20px); border-radius: var(--btn-radius, var(--radius-sm)); border: var(--btn-border, 1px solid transparent); background: var(--btn-bg, var(--accent)); color: var(--btn-text, var(--on-accent, #fff)); box-shadow: var(--btn-shadow, none); transition: background-color .18s var(--ease), transform .18s var(--ease); }
+  .kit-button:active { transform: scale(.98); }
+  @media (hover: hover) { .kit-button:hover { background: color-mix(in srgb, var(--btn-bg, var(--accent)) 90%, var(--text)); } }
+  .kit-button[data-variant="secondary"] { background: var(--btn2-bg, transparent); color: var(--btn2-text, var(--text)); border: var(--btn2-border, 1px solid var(--border)); box-shadow: var(--btn2-shadow, none); }
+  .kit-section[data-tone="accent"] .kit-button:not([data-variant]) { background: var(--on-accent, #fff); color: var(--accent); }
+
+  .kit-badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: var(--badge-height, 26px); padding: var(--badge-pad, 0 10px); border-radius: var(--badge-radius, 999px); border: var(--badge-border, none); background: var(--badge-bg, color-mix(in srgb, var(--accent) 12%, var(--surface))); color: var(--badge-text, var(--accent)); }
+
+  .kit-field { display: grid; gap: 8px; }
+  .kit-field :is(input, textarea, select) { width: 100%; min-height: var(--field-height, 48px); padding: var(--field-pad, 12px 14px); border: var(--field-border, 1px solid var(--border)); border-radius: var(--field-radius, var(--radius-sm)); background: var(--field-bg, var(--surface)); color: var(--text); font: var(--t-body-weight, 400) max(16px, var(--t-body-size, 16px)) / 1.4 var(--font-body); }
+}

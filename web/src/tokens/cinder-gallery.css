@@ -19,4 +19,6 @@
   --surface-deep: #DED8CE;
   --on-accent: #FBFAF7;
   --muted-on-dark: #C9C1B5;
+  --container: 1790px;
+  --gutter-wide: 48px;
 }

@@ -45,7 +45,7 @@ def write_spec(recording: Recording, url: str, note: str | None, raw_output_path
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "spec.md").write_text(spec_text + "\n")
     for measurement in (recording.phone_layout, recording.phone_design, recording.desktop_design,
-                        recording.phone_assets, recording.motion):
+                        recording.phone_assets, recording.phone_system, recording.motion):
         shutil.copy(measurement, site_dir / measurement.name)
     _add_queue_row(name)
     return name
@@ -63,6 +63,7 @@ def _request_text(recording: Recording, url: str, note: str | None) -> str:
         "Read these measurements first; they are ground truth:",
         f"- {_relative(recording.phone_design)}: phone colours by visible area, fonts, every text style, buttons",
         f"- {_relative(recording.phone_assets)}: every image and video (R01, R02… match the asset sheets)",
+        f"- {_relative(recording.phone_system)}: spacing, cards, badges, fields, buttons, section rhythm",
         f"- {_relative(recording.phone_layout)}: every phone section, the exact box and colours of each item",
         f"- {_relative(recording.desktop_design)}: the same colour and type measurements on desktop",
         "",

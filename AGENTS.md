@@ -58,6 +58,7 @@ sites/<name>/spec.md          reference spec from Codex (<name> = short slug, e.
 sites/<name>/layout-phone.json  measured phone layout: every section, every item's box (px)
 sites/<name>/design-phone.json  measured colours (by visible area), fonts, every text style, buttons (design-desktop.json: same for desktop)
 sites/<name>/assets-phone.json  every reference image and video: ref (R01…), section, box, crop, radius
+sites/<name>/system-phone.json  measured spacing, cards, badges, fields, buttons, section rhythm (§11)
 sites/<name>/motion.json      measured phone motion + how menu, accordions, tabs, carousels behave (a hint, §8 step 5)
 sites/<name>/assets/          images from Codex (exact filenames from the spec)
 web/                          Next.js app (production): src/sections, src/tokens, src/content, public/img
@@ -65,6 +66,10 @@ sections/<type>/<id>/         primitive catalog entry: meta.md (+ frozen v0 sect
                               <type> = spec section type (faq, hero, cards…); <id> = <type>-<source name>-<nn>, e.g. faq-calm-studio-01-01
 sections/index.md             catalog of all primitives: id | type | emphasis | tone fit | source | must-preserve summary
 tokens/<token-set>.css        :root CSS variables only (e.g. tokens/sage-serif.css); catalogued in tokens/index.md
+tokens/<token-set>.md         design system guide for people and agents (§11)
+web/src/components/kit.tsx    building blocks for sections; looks come from web/src/app/kit.css + the token set
+web/src/app/system/[set]/     page showing each token set's whole system (/system/<token-set>/)
+tools/check_system.py         finds values that bypass the system
 themes/<theme>/               composition: recipe.md (token set + ordered primitive ids) + built index.html
 demos/<vertical>-<tone>/      theme + vertical content/images (e.g. dental-clinic-premium)
 system/gem.md                 Visual Director instructions
@@ -101,7 +106,7 @@ On "build queue", for every `queue.md` row with status `assets`:
 3. Write `themes/<theme>/recipe.md`, then demo recipes `demos/<vertical>-<tone>/recipe.md` for the verticals you decide fit.
 4. Copy images as webp to `web/public/img/<site>/`, add the new recipes to the `content` script in `web/package.json`, run `python3 tools/export_next_content.py <dirs>`.
 5. Motion comes last, after type, colour, assets and layout are right. Add it with the installed animation skills (Emil Kowalski's); less is better. Use `motion.json` only as a hint for what moves, what triggers it and roughly how fast. Menus, accordions, tabs and carousels must work as in `controls`. Use `motion/react`, honor reduced motion.
-6. Run `npm run build` in `web/` and fix every error until it passes.
+6. Run `python3 tools/check_system.py <section ids>` on every section you wrote and fix all problems. Then run `npm run build` in `web/` and fix every error until it passes.
 7. Set the row to `built`, update `coverage.md`, append to `system/lessons.md`.
 Final message: what the human should review, and which empty coverage cells to record next (with the kind of reference site to look for).
 
@@ -118,3 +123,19 @@ Final message: what the human should review, and which empty coverage cells to r
 - Skip logos (set the business name in type), flags, payment marks and app icons. Draw icons as SVG in the measured size and stroke.
 - Generate at most 20 images per site, largest and highest on the page first. Assets showing the same subject may share one image with a different crop. A video becomes a still image.
 - Keep one look across the whole set: write one style line (light, lens, grade, materials) and put it in every prompt.
+
+## 11. Design system (one per token set)
+Build it from `system-phone.json` + `design-phone.json` while creating the token set, before any section:
+1. **Variables** in `web/src/tokens/<set>.css`. Fill the text styles `--t-<display|h2|h3|lead|body|small|label|button>-<size|weight|line|track|case|font>` (phone values first, desktop in a `min-width: 900px` query), spacing (`--section-y --gutter --gutter-wide --container --gap --heading-gap --heading-below --heading-align`) and the kit parts (`--btn-* --btn2-* --card-* --badge-* --field-* --dark-*`). `web/src/app/kit.css` lists them all. Use the most-used measured pattern as the standard one.
+2. **Guide** in `tokens/<set>.md`, at most one page: the idea in one line; where the brand colour may appear and where not; which text style does which job; section rhythm (order of tones, vertical spacing); card, badge and icon rules; signature pieces (e.g. a button with an arrow box) with the component that draws each; three things that would break the look.
+3. **Check** `/system/<set>/` at phone size against the reference screenshots before building sections.
+
+Every section is composed from `kit.tsx` (`Section Heading Grid Card Button Badge Field`), the text styles `t-*`, token colours and the signature pieces. Tailwind is for layout only (grid, flex, gap, width, position). If a reference section needs something the kit lacks, add a variable to `kit.css` (with a fallback) or a named signature component; never a one-off value in the section. Text inside product mockups is the only exception: mark the file's mockup part as its own component in `web/src/components/mockups/`.
+
+## 12. Add a section ("add section to <recipe>: <what>")
+1. Read `tokens/<set>.md`, `/system/<set>/` and two neighbouring sections of the page. If the token set has no guide, write it first (§11) from its CSS and existing sections.
+2. Reuse a fitting section from `sections/index.md` if there is one. Otherwise build `web/src/sections/<type>-<source>-<nn>.tsx` from the kit; content comes in through props.
+3. Place it where the page's story needs it. Do not repeat the tone of both neighbours, use the brand colour no more than they do, and match their heading alignment and density.
+4. Register it, add `meta.md`, `content.json`, the index row and the recipe entry, then export the content.
+5. Run `tools/check_system.py <id>` and `npm run build`. Screenshot the page at 390px and 1440px: the new section must look like the same designer made it.
+Final message: the page to open and what was added.

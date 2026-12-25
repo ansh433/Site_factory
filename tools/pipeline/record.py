@@ -19,6 +19,7 @@ from gestures import Thumb, swipe_to_bottom, try_controls
 from layout import mark_sections, measure_layout
 from motion import MOTION_PROBE_JS, read_motion, set_phase
 from popups import accept_cookies, close_popups
+from system import describe_system
 
 DESKTOP_VIEWPORT = {"width": 1440, "height": 900}
 PHONE_DEVICE = "iPhone 14"
@@ -48,6 +49,7 @@ class Recording:
     phone_design: Path
     desktop_design: Path
     phone_assets: Path
+    phone_system: Path
     motion: Path
 
 
@@ -71,6 +73,7 @@ def record_site(url: str, output_dir: Path) -> Recording:
         phone_design=phone["design"],
         desktop_design=desktop["design"],
         phone_assets=phone["assets"],
+        phone_system=phone["system"],
         motion=phone["motion"],
     )
 
@@ -88,9 +91,12 @@ def _record_phone(browser: Browser, device: dict, url: str, output_dir: Path) ->
     page.evaluate("scrollTo({ top: 0, behavior: 'instant' })")  # sticky headers must be measured at the top
     page.wait_for_timeout(600)
     close_popups(page)
-    layout_path = _save_json(output_dir / "layout-phone.json", measure_layout(page))
+    layout = measure_layout(page)
+    layout_path = _save_json(output_dir / "layout-phone.json", layout)
     images, screen_colors = _screenshot_screens(page, output_dir, "phone", MAX_PHONE_SCREENS)
-    design_path = _save_json(output_dir / "design-phone.json", measure_design(page, screen_colors))
+    design = measure_design(page, screen_colors)
+    design_path = _save_json(output_dir / "design-phone.json", design)
+    system_path = _save_json(output_dir / "system-phone.json", describe_system(layout, design))
     crops_dir = output_dir / "assets"
     found_assets = list_assets(page, crops_dir)
     assets_path = save_assets(found_assets, output_dir / "assets-phone.json")
@@ -105,7 +111,7 @@ def _record_phone(browser: Browser, device: dict, url: str, output_dir: Path) ->
     })
     _finish_video(context, page, output_dir / "phone.webm")
     return {"images": images + state_images + sheets, "layout": layout_path, "design": design_path,
-            "assets": assets_path, "motion": motion_path}
+            "assets": assets_path, "system": system_path, "motion": motion_path}
 
 
 def _check_page_was_usable(controls: dict, output_dir: Path) -> None:

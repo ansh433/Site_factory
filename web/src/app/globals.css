@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../tokens/dawn-ridge.css";
 @import "../tokens/cinder-gallery.css";
+@import "./kit.css";
 
 /* Tailwind utilities mapped onto token variables. Theme keys use distinct names to avoid
    self-referencing the token variables (e.g. font-head → --font-display). */
