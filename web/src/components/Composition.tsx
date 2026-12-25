@@ -17,7 +17,7 @@ export default function Composition({ page }: { page: Page }) {
         {page.sections.map((s) => {
           const C = registry[s.id];
           if (!C) throw new Error(`Unknown primitive: ${s.id}`);
-          return <C key={s.id} c={s.content} />;
+          return <div key={s.id} data-ref-order={s.ref} className="contents"><C c={s.content} /></div>;
         })}
       </ImagesProvider>
     </div>

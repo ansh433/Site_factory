@@ -15,6 +15,12 @@ python3 tools/pipeline/factory.py
 ```
 It opens each site as a phone (swipes, taps, measures layout and motion) and on desktop, Codex writes `sites/<name>/spec.md` with `system/gem.md`, then runs `run queue` (images) and `build queue` (demos in `web/`), then it commits and pushes to main. 
 
+Compare a built page with its reference (free), or let Codex fix the differences once:
+```
+python3 tools/pipeline/factory.py --compare <site name>
+python3 tools/pipeline/factory.py --fix <site name>
+```
+
 Add a section in a page's own design:
 ```
 python3 tools/pipeline/factory.py --add-section "pricing, 3 plans" --to saas-premium

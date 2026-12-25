@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_playwright
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from assets import draw_asset_sheets, list_assets, save_assets
@@ -55,15 +55,11 @@ class Recording:
 
 def record_site(url: str, output_dir: Path) -> Recording:
     """Record `url` on phone and desktop into `output_dir`."""
-    output_dir.mkdir(parents=True, exist_ok=True)
-    for old_file in [*output_dir.glob("*.png"), *output_dir.glob("*.webm")]:
-        old_file.unlink()
+    _empty(output_dir)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        phone_device = {**playwright.devices[PHONE_DEVICE], "viewport": PHONE_VIEWPORT}
-        phone_device.pop("default_browser_type", None)
         try:
-            phone = _record_phone(browser, phone_device, url, output_dir)
+            phone = _record_phone(browser, _phone_device(playwright), url, output_dir)
             desktop = _record_desktop(browser, url, output_dir)
         finally:
             browser.close()
@@ -76,6 +72,29 @@ def record_site(url: str, output_dir: Path) -> Recording:
         phone_system=phone["system"],
         motion=phone["motion"],
     )
+
+
+def record_phone(url: str, output_dir: Path) -> None:
+    """Phone only: how compare.py measures a page we built."""
+    _empty(output_dir)
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            _record_phone(browser, _phone_device(playwright), url, output_dir)
+        finally:
+            browser.close()
+
+
+def _phone_device(playwright: Playwright) -> dict:
+    device = {**playwright.devices[PHONE_DEVICE], "viewport": PHONE_VIEWPORT}
+    device.pop("default_browser_type", None)
+    return device
+
+
+def _empty(output_dir: Path) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for old_file in [*output_dir.glob("*.png"), *output_dir.glob("*.webm")]:
+        old_file.unlink()
 
 
 def _record_phone(browser: Browser, device: dict, url: str, output_dir: Path) -> dict:

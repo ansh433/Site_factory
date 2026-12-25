@@ -76,7 +76,8 @@ MEASURE_LAYOUT_JS = r"""
       const s = getComputedStyle(el);
       const items = [...el.querySelectorAll('*')].filter(k => visible(k) && !k.closest('svg svg, svg > *'));
       const described = items.map(describe).filter(Boolean);
-      return { order: i + 1, tag: el.tagName.toLowerCase(), ...boxOf(el),
+      const ref = el.closest('[data-ref-order]')?.dataset.refOrder;
+      return { order: i + 1, tag: el.tagName.toLowerCase(), ...(ref && { ref }), ...boxOf(el),
         ...compact({ background: s.backgroundImage !== 'none' ? s.backgroundImage.replace(/url\([^)]*\)/g, 'image').slice(0, 160) : s.backgroundColor, position: s.position, padding: s.padding, display: s.display, gap: s.gap }),
         items: described.slice(0, maxItems), ...(described.length > maxItems && { items_left_out: described.length - maxItems }) };
     }),

@@ -60,6 +60,7 @@ sites/<name>/design-phone.json  measured colours (by visible area), fonts, every
 sites/<name>/assets-phone.json  every reference image and video: ref (R01…), section, box, crop, radius
 sites/<name>/system-phone.json  measured spacing, cards, badges, fields, buttons, section rhythm (§11)
 sites/<name>/motion.json      measured phone motion + how menu, accordions, tabs, carousels behave (a hint, §8 step 5)
+sites/<name>/page.txt         slug of the built theme page, for the comparison (§13)
 sites/<name>/assets/          images from Codex (exact filenames from the spec)
 web/                          Next.js app (production): src/sections, src/tokens, src/content, public/img
 sections/<type>/<id>/         primitive catalog entry: meta.md (+ frozen v0 section.html / index.html)
@@ -97,13 +98,15 @@ Slugs: lowercase, digits, hyphens only.
 - Read `system/lessons.md` before working.
 - Do the task without asking questions; if something is missing, make the most reasonable choice and note it in your final message.
 - Human-facing output starts with what the human must do next, in numbered steps. No explanations of the work.
+- No browser runs inside the Codex sandbox: do not install or start one. The pipeline takes the screenshots and compares the page afterwards (§13).
 - Placeholder business names and copy must be invented and generic. No invented scarcity (countdowns, "3 left"), reviews, awards, customer numbers or partner names; keep the layout and fill it with something true.
 
 ## 8. Build queue (Codex as builder)
 On "build queue", for every `queue.md` row with status `assets`:
+0. Work top to bottom in batches of about five sections. After each batch write the finished section ids and what is left to `sites/<name>/progress.md`. If that file exists, continue from it; never rebuild finished sections. Leave the row at `assets` until all sections are done, then delete the file.
 1. Phone first: match `sites/<name>/layout-phone.json` at 390x844 (section heights, item boxes, gaps, font sizes). Build each spec section as a React primitive in `web/src/sections/<id>.tsx`, register it in `registry.ts`, add `sections/<type>/<id>/meta.md` + `content.json` and a row in `sections/index.md`.
 2. Token set: use the one created in `run queue` (if missing, create it by §9). Every text must use one of the measured text styles: size, weight, line height, tracking, case.
-3. Write `themes/<theme>/recipe.md`, then demo recipes `demos/<vertical>-<tone>/recipe.md` for the verticals you decide fit.
+3. Write `themes/<theme>/recipe.md`: every section entry carries `"ref"`, the block numbers in `layout-phone.json` it rebuilds (`"ref": "9"`, or `"3,4"` when it covers two), including header, top bar and footer. Write the theme's slug to `sites/<name>/page.txt`. Then demo recipes `demos/<vertical>-<tone>/recipe.md` for the verticals you decide fit.
 4. Copy images as webp to `web/public/img/<site>/`, add the new recipes to the `content` script in `web/package.json`, run `python3 tools/export_next_content.py <dirs>`.
 5. Motion comes last, after type, colour, assets and layout are right. Add it with the installed animation skills (Emil Kowalski's); less is better. Use `motion.json` only as a hint for what moves, what triggers it and roughly how fast. Menus, accordions, tabs and carousels must work as in `controls`. Use `motion/react`, honor reduced motion.
 6. Run `python3 tools/check_system.py <section ids>` on every section you wrote and fix all problems. Then run `npm run build` in `web/` and fix every error until it passes.
@@ -131,7 +134,7 @@ Final message: what the human should review, and which empty coverage cells to r
 Build it from `system-phone.json` + `design-phone.json` while creating the token set, before any section:
 1. **Variables** in `web/src/tokens/<set>.css`. Fill the text styles `--t-<display|h2|h3|lead|body|small|label|button>-<size|weight|line|track|case|font>` (phone values first, desktop in a `min-width: 900px` query), spacing (`--section-y --gutter --gutter-wide --container --gap --heading-gap --heading-below --heading-align`) and the kit parts (`--btn-* --btn2-* --card-* --badge-* --field-* --dark-*`). `web/src/app/kit.css` lists them all. Use the most-used measured pattern as the standard one.
 2. **Guide** in `tokens/<set>.md`, at most one page: the idea in one line; where the brand colour may appear and where not; which text style does which job; section rhythm (order of tones, vertical spacing); card, badge and icon rules; signature pieces (e.g. a button with an arrow box) with the component that draws each; three things that would break the look.
-3. **Check** `/system/<set>/` at phone size against the reference screenshots before building sections.
+3. **Check** the variables against `text_styles`, `buttons` and `cards` once more before building sections.
 
 Every section is composed from `kit.tsx` (`Section Heading Grid Card Button Badge Field`), the text styles `t-*`, token colours and the signature pieces. Tailwind is for layout only (grid, flex, gap, width, position). If a reference section needs something the kit lacks, add a variable to `kit.css` (with a fallback) or a named signature component; never a one-off value in the section. Text inside product mockups is the only exception: mark the file's mockup part as its own component in `web/src/components/mockups/`.
 
@@ -140,5 +143,13 @@ Every section is composed from `kit.tsx` (`Section Heading Grid Card Button Badg
 2. Reuse a fitting section from `sections/index.md` if there is one. Otherwise build `web/src/sections/<type>-<source>-<nn>.tsx` from the kit; content comes in through props.
 3. Place it where the page's story needs it. Do not repeat the tone of both neighbours, use the brand colour no more than they do, and match their heading alignment and density.
 4. Register it, add `meta.md`, `content.json`, the index row and the recipe entry, then export the content.
-5. Run `tools/check_system.py <id>` and `npm run build`. Screenshot the page at 390px and 1440px: the new section must look like the same designer made it.
+5. Run `tools/check_system.py <id>` and `npm run build`. The new section must look like the same designer made it.
 Final message: the page to open and what was added.
+
+## 13. Fix differences ("fix differences for <site>")
+The pipeline measured the built page at 390px and drew side-by-side pictures (reference left, ours right).
+1. Read the report, then look at every picture. Write down what differs before editing.
+2. Fix in this order: text styles and font, colours and their share, image size, crop and position, section heights and gaps, details. Fix causes in the token set or kit first, single sections last.
+3. Leave alone what is meant to differ: words, business name, brand colour, characters, people, scarcity content. Do not add filler to reach a height.
+4. Run `tools/check_system.py` on the sections you touched and `npm run build` until both pass.
+Final message: what was fixed and what still differs, with the reason.

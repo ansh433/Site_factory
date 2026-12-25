@@ -18,7 +18,7 @@ for a in sys.argv[1:]:
     for it in r['sections']:
         sd = next(ROOT.glob(f"sections/*/{it['id']}"))
         c = json.loads((sd / 'content.json').read_text()); c.update(it.get('content', {})); c.update(r.get('global', {}))
-        secs.append({'id': it['id'], 'content': c})
+        secs.append({'id': it['id'], **({'ref': str(it['ref'])} if it.get('ref') else {}), 'content': c})
     src = r.get('images_from')
     imgs = {k: f'/img/{src}/{v}.webp' for k, v in IMAGE_MAP.get(src, {}).items()} if src else {}
     out = {'slug': d.name, 'title': r['title'], 'description': r.get('description', r['title']), 'tokens': r['tokens'], 'images': imgs, 'sections': secs}

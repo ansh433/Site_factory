@@ -5,7 +5,8 @@ import agency from "./agency-premium.json";
 import interiors from "./interiors-premium.json";
 import cinderGallery from "./cinder-gallery-01.json";
 
-export type SectionData = { id: string; content: Record<string, any> };
+// ref: the block numbers in the reference's layout-phone.json that this section rebuilds
+export type SectionData = { id: string; ref?: string; content: Record<string, any> };
 export type Page = {
   slug: string; title: string; description: string; tokens: string;
   images: Record<string, string>; sections: SectionData[];
