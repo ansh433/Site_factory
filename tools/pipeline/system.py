@@ -7,7 +7,7 @@ The builder turns this into a token set and the kit in web/src/components/kit.ts
 from collections import Counter, defaultdict
 
 MIN_CARD_WIDTH, MIN_CARD_HEIGHT = 120, 60
-MAX_BADGE_HEIGHT = 38
+MIN_BADGE_WIDTH, MIN_BADGE_HEIGHT, MAX_BADGE_HEIGHT = 28, 16, 38
 MAX_PATTERNS = 8
 BASE_UNITS = (8, 4)
 
@@ -89,7 +89,8 @@ def _is_card(item: dict) -> bool:
 
 def _is_badge(item: dict) -> bool:
     has_shape = item.get("background") or (item.get("border") and item.get("radius"))
-    return bool(item["kind"] == "text" and has_shape and item["h"] <= MAX_BADGE_HEIGHT and item.get("chars", 0) <= 32)
+    return bool(item["kind"] == "text" and has_shape
+                and item["w"] >= MIN_BADGE_WIDTH and MIN_BADGE_HEIGHT <= item["h"] <= MAX_BADGE_HEIGHT and item.get("chars", 0) <= 32)
 
 
 def _is_field(item: dict) -> bool:

@@ -5,6 +5,7 @@ so a tiny mockup with 40 purple boxes cannot outrank the brand colour. Text styl
 grouped from every visible text on the page, not from the first <p> found.
 """
 
+import re
 from collections import Counter, defaultdict
 
 from playwright.sync_api import Page
@@ -216,20 +217,21 @@ def _fonts(raw: dict) -> list[dict]:
         ink[text["style"]["family"]] += _ink(text)
         weights[text["style"]["family"]].add(text["style"]["weight"])
     total = sum(ink.values()) or 1
-    linked = " ".join(raw["links"])
     return [
         {"family": name, "share_of_text": f"{100 * v / total:.0f}%", "weights": sorted(weights[name]),
-         "loaded_from": _font_source(name, raw["sources"].get(name, ""), linked)}
+         "loaded_from": _font_source(name, raw["sources"].get(name, ""), raw["links"])}
         for name, v in ink.most_common(5)
     ]
 
 
-def _font_source(name: str, source: str, linked: str) -> str:
-    in_link = name.lower().replace(" ", "") in linked.lower().replace("+", "").replace("-", "").replace("%20", "")
-    if "gstatic" in source or "googleapis" in source or (in_link and "googleapis" in linked):
-        return "Google Fonts"
-    if "fontshare" in source or (in_link and "fontshare" in linked):
+def _font_source(name: str, source: str, links: list[str]) -> str:
+    plain_name = name.lower().replace(" ", "")
+    naming_links = [link for link in links if plain_name in re.sub(r"[+\-]|%20", "", link.lower())]
+    evidence = source + " ".join(naming_links)
+    if "fontshare" in evidence:
         return "Fontshare"
-    if "typekit" in source or "typekit" in linked:
+    if "gstatic" in evidence or "googleapis" in evidence:
+        return "Google Fonts"
+    if "typekit" in evidence:
         return "Adobe Fonts (paid)"
     return "the site's own files" if source else "unknown"

@@ -28,8 +28,8 @@ PHONE_VIEWPORT = {"width": 390, "height": 844}  # full screen; Playwright's pres
 DESKTOP_SCROLL_STEP_PX = 250
 DESKTOP_SCROLL_PAUSE_MS = 700
 MAX_DESKTOP_SCROLL_STEPS = 160
-MAX_PHONE_SCREENS = 24  # screenshots sent to Codex
-MAX_DESKTOP_SCREENS = 12
+MAX_PHONE_SCREENS = 32  # screenshots sent to Codex
+MAX_DESKTOP_SCREENS = 18
 
 IGNORED_PHASE = "ignore"  # movement caused by our own jumping around for screenshots
 

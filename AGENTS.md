@@ -121,7 +121,7 @@ Final message: what the human should review, and which empty coverage cells to r
 - Look at every asset sheet. Replace each reference asset (R01, R02…) with a NEW image of the same kind: same subject type, framing, camera angle, light, background and finish; same aspect ratio; at least 2x its box.
 - Never copy, trace, edit or upload a reference crop as an image input: write a fresh prompt. No recognizable people, characters, products or places from the reference.
 - Skip logos (set the business name in type), flags, payment marks and app icons. Draw icons as SVG in the measured size and stroke.
-- Generate at most 20 images per site, largest and highest on the page first. Assets showing the same subject may share one image with a different crop. A video becomes a still image.
+- Generate at most 20 images per site, largest and highest on the page first. Assets showing the same subject may share one image with a different crop. A video becomes a still image. `example_from_set_of: 27` means a wall of 27 similar items: make the 4 examples and repeat them.
 - Keep one look across the whole set: write one style line (light, lens, grade, materials) and put it in every prompt.
 
 ## 11. Design system (one per token set)

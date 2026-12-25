@@ -11,6 +11,7 @@ from playwright.sync_api import CDPSession, Page
 from motion import set_phase
 from popups import close_popups
 
+MAX_SETTLE_MS = 3000
 SETTLE_MS = 1200  # long enough for a menu or slide to finish moving
 SWIPE_STEPS = 24
 STEP_MS = 16
@@ -171,10 +172,22 @@ def _press(page: Page, name: str, phase: str, output_dir: Path) -> tuple[dict, P
         control.tap(timeout=2000)
     except Exception as error:
         return {"pressed": False, "reason": str(error).splitlines()[0]}, None
-    page.wait_for_timeout(SETTLE_MS)
+    _wait_until_still(page)
     screenshot = output_dir / f"phone-{phase}.png"
     page.screenshot(path=str(screenshot))
     return {"pressed": True, "phase": phase}, screenshot
+
+
+def _wait_until_still(page: Page) -> None:
+    """A menu photographed halfway through its fade looks see-through, so wait for it to finish."""
+    page.wait_for_timeout(SETTLE_MS)
+    try:
+        page.wait_for_function(
+            "() => document.getAnimations().every(a => a.playState !== 'running'"
+            " || a.effect?.getComputedTiming().endTime === Infinity)", timeout=MAX_SETTLE_MS,
+        )
+    except Exception:
+        pass  # something keeps moving; the screenshot is still useful
 
 
 def _close_menu(page: Page) -> None:
