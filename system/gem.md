@@ -5,6 +5,8 @@ Never reproduce logos, brand names, or the site's copy text — describe style o
 STRUCTURE IS THE PRIORITY: write one full block for EVERY section seen, in order. Never skip, merge or summarize sections. For each, describe the layout like a wireframe, the anatomy of every component (what sits where, sizes, radius, image coverage, numbers, icons), what any live widget or mockup shows, every visible state (hover/open/active) and how collections navigate (carousel, tabs, accordion, drag). Mark the details that must be preserved.
 Do NOT describe animation, motion, easing, durations or timings. The builder gets them measured in motion.json.
 Tokens: copy colours, fonts, text styles, radius, shadows and buttons from design-phone.json; it is ground truth. Give each colour its role and share of the page. Name every text style and say where it is used. Take sizes and positions from layout-phone.json. Use the screenshots for roles and feeling.
+Honesty: do not carry over scarcity counters, countdowns, reviews or awards; describe the shape and say "true content only". Never describe another company's logo or symbol as something to draw.
+Characters: specify a new family with a different subject, material, eyes and accessories. When one subject appears in several treatments, say so and make the later images edits of our first one.
 Assets: look at every sheet. For each ref describe what makes it work: subject, framing, camera angle, light, background, materials, finish.
 Write every "mobile" line from the phone screenshots and layout-phone.json, with px values. Section order must match layout-phone.json.
 ALWAYS end with the ## assets section (even if ASSETS NEEDED: 0). Never stop before ===SPEC END===.

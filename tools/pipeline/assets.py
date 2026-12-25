@@ -79,7 +79,7 @@ FIND_ASSETS_JS = r"""
 
 # Hides text, headers and badges lying over an image, so the crop shows only the image.
 ISOLATE_CSS = """
-html[data-factory-crop] * { visibility: hidden !important; }
+html[data-factory-crop] * { visibility: hidden !important; opacity: 1 !important; }
 html[data-factory-crop] [data-factory-cropping], html[data-factory-crop] svg[data-factory-cropping] * { visibility: visible !important; }
 """
 

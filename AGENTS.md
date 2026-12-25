@@ -97,7 +97,7 @@ Slugs: lowercase, digits, hyphens only.
 - Read `system/lessons.md` before working.
 - Do the task without asking questions; if something is missing, make the most reasonable choice and note it in your final message.
 - Human-facing output starts with what the human must do next, in numbered steps. No explanations of the work.
-- Placeholder business names and copy must be invented and generic.
+- Placeholder business names and copy must be invented and generic. No invented scarcity (countdowns, "3 left"), reviews, awards, customer numbers or partner names; keep the layout and fill it with something true.
 
 ## 8. Build queue (Codex as builder)
 On "build queue", for every `queue.md` row with status `assets`:
@@ -120,7 +120,10 @@ Final message: what the human should review, and which empty coverage cells to r
 ## 10. Assets from `assets-phone.json`
 - Look at every asset sheet. Replace each reference asset (R01, R02…) with a NEW image of the same kind: same subject type, framing, camera angle, light, background and finish; same aspect ratio; at least 2x its box.
 - Never copy, trace, edit or upload a reference crop as an image input: write a fresh prompt. No recognizable people, characters, products or places from the reference.
-- Skip logos (set the business name in type), flags, payment marks and app icons. Draw icons as SVG in the measured size and stroke.
+- **Characters:** give ours a different idea, not a variation: other subject, other material, other eyes, other accessories. Someone who knows the reference must not think of it.
+- **Same subject in several images** (before/after, one clip in many styles): make the first image, then use OUR OWN image as the input for the others so person, pose and room stay identical. Build the differences in code where possible (type, shapes, crops, colour washes) instead of more images.
+- Transparent background not supported by the image tool: generate on a flat, plain background and remove it with a script; check the edges.
+- Skip every company's logo or symbol, including in "works with" lists and inline in text (business names are set in type), flags, payment marks and app icons. Draw icons as SVG in the measured size and stroke.
 - Generate at most 20 images per site, largest and highest on the page first. Assets showing the same subject may share one image with a different crop. A video becomes a still image. `example_from_set_of: 27` means a wall of 27 similar items: make the 4 examples and repeat them.
 - Keep one look across the whole set: write one style line (light, lens, grade, materials) and put it in every prompt.
 

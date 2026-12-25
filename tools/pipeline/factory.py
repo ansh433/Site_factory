@@ -4,6 +4,7 @@
     python3 tools/pipeline/factory.py --no-push  # everything except git commit + push
     python3 tools/pipeline/factory.py --record-only  # free check: no Codex, links stay in the list
     python3 tools/pipeline/factory.py --specs-only
+    python3 tools/pipeline/factory.py --images-only  # token set + images, then stop so you can look at them
     python3 tools/pipeline/factory.py --add-section "pricing, 3 plans" --to saas-premium   # new section, same design
 
 Steps per run:
@@ -44,6 +45,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--specs-only", action="store_true", help="stop after the specs")
     parser.add_argument("--record-only", action="store_true", help="only record; look at .work/<site>/ before using Codex")
+    parser.add_argument("--images-only", action="store_true", help="stop after the images, before the build")
     parser.add_argument("--no-push", action="store_true", help="skip git commit and push")
     parser.add_argument("--add-section", metavar="WHAT", help='add one section in the page\'s own design, e.g. "pricing, 3 plans"')
     parser.add_argument("--to", metavar="PAGE", help="demo or theme folder that --add-section changes")
@@ -66,6 +68,11 @@ def main() -> None:
     if not new_sites:
         print("No new URLs in urls.txt. Running the queue anyway.")
     if args.specs_only:
+        return
+
+    if args.images_only:
+        _run(codex_command(CODEX_PROMPTS[0], sandbox="workspace-write"))
+        print("\nImages are in sites/<name>/assets/. Happy with them? Run factory.py again to build. Nothing was pushed.")
         return
 
     for prompt in CODEX_PROMPTS:
